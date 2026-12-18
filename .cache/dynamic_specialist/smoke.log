@@ -1,0 +1,5 @@
+preparing dynamic dealers...
+init seconds=10.2118012 bytes=1100820346
+fills=0 final dealer inventory=[0.0, 0.0, 0.0, 0.0]
+posterior=Main.FinalProject.DealerBeliefState(4.595936410802529, 0.0, 1.316780821917808e-7, 2, NaN, NaN, 3.657724505327244e-7, 0.0, 4.595936410802529)
+last diagnostic=(time = 2, agent = :dealer_1, asset = 1, inventory = 0.0, risk_capital = 30.000000000000004, noisy_log_observation = 4.595936410802529, filtered_reference = 99.08087252029193, posterior_log_variance = 0.0, estimated_gap = 3.657724505327244e-7, predicted_log_return = 1.316780821917808e-7, process_variance = 1.8633920242577408e-5, bid = 98.77, ask = NaN, expected_utility = 0.0005890049623600809, no_fill_value = 0.00048196154598227734, bid_marginal = 0.0001070434163778036, ask_marginal = 0.0, desired_quote_quantity = 2.0, feasible_bid_quantity = 2.0, feasible_ask_quantity = 2.0, quote_grid_boundary = false, boundary_expansions = 0, cache_hits = 4, cache_misses = 2, solver_seconds = 0.0004757)

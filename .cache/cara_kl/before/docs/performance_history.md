@@ -1,0 +1,7 @@
+# Historical performance records
+
+These measurements predate the frozen-plan/persistent-order refactor. They do not describe its current performance; see verification.md for fresh measurements.
+
+The December 9, 2026 substep-storage comparison, before the exchange-fee migration, used three factors, two pairs, seed 5010, 43,200 ticks, and 60 regular subdivisions per tick: 2,594,963 numerical intervals. Rolling-state generation reduced the retained reference path from 841 MB to 17.6 MB. Counting shared objects once, primitive draws and the reference path together fell from 1.05 GB to 264 MB. Every public diagnostic and all 180,742 fills in that comparison matched the prior storage implementation exactly; explicitly enabled full traces also matched every previous numerical state. The two substep CSVs alone occupied 1.86 GB in the earlier run.
+
+The exchange-fee refactor was checked separately against its saved predecessor with all fees set to zero in both versions. Every primitive draw, reference state, fill, closing quote, inventory, and final account matched across all 43,200 ticks (180,764 fills). The warmed trading stage took about 0.49 seconds in each version. At the new default fee rates it took about 0.52 seconds and produced 180,176 fills; fee-aware quotes and profitability decisions change trading as intended. Measurements apply to this machine and configuration; future dynamic-programming work is not included.

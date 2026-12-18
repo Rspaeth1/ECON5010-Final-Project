@@ -1,0 +1,118 @@
+[
+  {
+    "Path": "C:\\Users\\rjsyo\\Documents\\Grad Docs\\Fall 2026\\ECON5010\\Final Project\\outputs\\garch_ito_baseline\\config.toml",
+    "Hash": "E3CDCEAAA03048EF54230F02D645AD43AC57005AA9631A61A78E7EAF134BE09E"
+  },
+  {
+    "Path": "C:\\Users\\rjsyo\\Documents\\Grad Docs\\Fall 2026\\ECON5010\\Final Project\\outputs\\garch_ito_baseline\\flow_provenance.toml",
+    "Hash": "C577D44E42A2362DF4C442458DFDB8C917A9C646D102896D14076F1A84DB0DED"
+  },
+  {
+    "Path": "C:\\Users\\rjsyo\\Documents\\Grad Docs\\Fall 2026\\ECON5010\\Final Project\\outputs\\garch_ito_baseline\\Manifest.toml",
+    "Hash": "6A2B1EACF6A232B4B6F7655134460212EC4C6BF8BEE120295DFDDAB90C3950FB"
+  },
+  {
+    "Path": "C:\\Users\\rjsyo\\Documents\\Grad Docs\\Fall 2026\\ECON5010\\Final Project\\outputs\\garch_ito_baseline\\Project.toml",
+    "Hash": "B58978B37BC601F4FA1C5D24972A6D62AD9735FCF9950647EF658700D753B76B"
+  },
+  {
+    "Path": "C:\\Users\\rjsyo\\Documents\\Grad Docs\\Fall 2026\\ECON5010\\Final Project\\outputs\\garch_ito_baseline\\reference_provenance.toml",
+    "Hash": "E5D65AF3E2D7E100EC64D14DA7274FF9B1ED3FA732D26697A87186E540F862EE"
+  },
+  {
+    "Path": "C:\\Users\\rjsyo\\Documents\\Grad Docs\\Fall 2026\\ECON5010\\Final Project\\outputs\\garch_ito_baseline\\resolved_config.toml",
+    "Hash": "5876C06247009B811B88960FF2D17314D3DEB37B69AB0BE25974CAB6EF25BF29"
+  },
+  {
+    "Path": "C:\\Users\\rjsyo\\Documents\\Grad Docs\\Fall 2026\\ECON5010\\Final Project\\outputs\\garch_ito_baseline\\summary.txt",
+    "Hash": "1B97EB9979E4E2FF458988B02C1E65D353C44DE6CCDA5CD5D9393AE3F6E76AB4"
+  },
+  {
+    "Path": "C:\\Users\\rjsyo\\Documents\\Grad Docs\\Fall 2026\\ECON5010\\Final Project\\outputs\\garch_ito_baseline\\unit_metadata.toml",
+    "Hash": "8553228CA047EDD7E6437BF4919D44FF126C659EAB3FF1FCF1692BF546293633"
+  },
+  {
+    "Path": "C:\\Users\\rjsyo\\Documents\\Grad Docs\\Fall 2026\\ECON5010\\Final Project\\outputs\\garch_ito_baseline\\data\\account_constraints_terminal.csv",
+    "Hash": "2383F968398BFC2C7373B57FF94EACEF5E7D0DC1A6A7D29BCDD37BB32245DDFF"
+  },
+  {
+    "Path": "C:\\Users\\rjsyo\\Documents\\Grad Docs\\Fall 2026\\ECON5010\\Final Project\\outputs\\garch_ito_baseline\\data\\accounts_terminal.csv",
+    "Hash": "C1DA99DB2D95029A077C4DC1B71C41BC191808DCC7202FB60C23AE2EE5E9358D"
+  },
+  {
+    "Path": "C:\\Users\\rjsyo\\Documents\\Grad Docs\\Fall 2026\\ECON5010\\Final Project\\outputs\\garch_ito_baseline\\data\\dealer_inventory.csv",
+    "Hash": "0B8CA4844B2718C8345BAD5512171B3E42146E0F3CC59515BD5872663BC5EF08"
+  },
+  {
+    "Path": "C:\\Users\\rjsyo\\Documents\\Grad Docs\\Fall 2026\\ECON5010\\Final Project\\outputs\\garch_ito_baseline\\data\\factor_variance.csv",
+    "Hash": "A6FA6AE1D0547F8FDAA5203D7A7F6CDB160B6117EC0BAFB2B510125FB8393723"
+  },
+  {
+    "Path": "C:\\Users\\rjsyo\\Documents\\Grad Docs\\Fall 2026\\ECON5010\\Final Project\\outputs\\garch_ito_baseline\\data\\fill_ledger.csv",
+    "Hash": "C8637964DFD36F0B9E896119BAA91EB98518C7223DD45235FBD00ABBE66DD78E"
+  },
+  {
+    "Path": "C:\\Users\\rjsyo\\Documents\\Grad Docs\\Fall 2026\\ECON5010\\Final Project\\outputs\\garch_ito_baseline\\data\\latency_ranks.csv",
+    "Hash": "40A901F6CCA3664B5D0E277BAFD90CEABAA1F3C052CF764FD99A4B0A03E8A9B8"
+  },
+  {
+    "Path": "C:\\Users\\rjsyo\\Documents\\Grad Docs\\Fall 2026\\ECON5010\\Final Project\\outputs\\garch_ito_baseline\\data\\market_events.csv",
+    "Hash": "9C855AC6EE397E843DAFED52B854086771DEB47E2F4D20741A7BCCAB51FC704D"
+  },
+  {
+    "Path": "C:\\Users\\rjsyo\\Documents\\Grad Docs\\Fall 2026\\ECON5010\\Final Project\\outputs\\garch_ito_baseline\\data\\market_reference.csv",
+    "Hash": "E132E4AC58BA40388D141C21583466268E6886D1106769B7F0CD35C2B5C913E1"
+  },
+  {
+    "Path": "C:\\Users\\rjsyo\\Documents\\Grad Docs\\Fall 2026\\ECON5010\\Final Project\\outputs\\garch_ito_baseline\\data\\orders_terminal.csv",
+    "Hash": "4E154BB8A81ABB9FB837EAA2DFD6E4DEC0618139A3599EC2D235B944F64A9162"
+  },
+  {
+    "Path": "C:\\Users\\rjsyo\\Documents\\Grad Docs\\Fall 2026\\ECON5010\\Final Project\\outputs\\garch_ito_baseline\\data\\pair_spreads.csv",
+    "Hash": "E459075477B35E2823058837B39B2FCCA382BC96B1ED04E11A4EB506E84615D6"
+  },
+  {
+    "Path": "C:\\Users\\rjsyo\\Documents\\Grad Docs\\Fall 2026\\ECON5010\\Final Project\\outputs\\garch_ito_baseline\\data\\price_and_inventory_diagnostics.csv",
+    "Hash": "2088234739BD553A80AFF6066198879F79F35839D822D26288BB57889B1D7670"
+  },
+  {
+    "Path": "C:\\Users\\rjsyo\\Documents\\Grad Docs\\Fall 2026\\ECON5010\\Final Project\\outputs\\garch_ito_baseline\\data\\public_quotes.csv",
+    "Hash": "39C6C62A3A54B7B7509E5EF93B8D90623BC283677CE20D59405492EF910D5763"
+  },
+  {
+    "Path": "C:\\Users\\rjsyo\\Documents\\Grad Docs\\Fall 2026\\ECON5010\\Final Project\\outputs\\garch_ito_baseline\\data\\reference_prices.csv",
+    "Hash": "1CAB1F4E111F8CDF24E196D415F2BD184406A9C9B53E630B9E4DD2EB29CD1375"
+  },
+  {
+    "Path": "C:\\Users\\rjsyo\\Documents\\Grad Docs\\Fall 2026\\ECON5010\\Final Project\\outputs\\garch_ito_baseline\\data\\retention_events.csv",
+    "Hash": "4E8B74D39553153F881911625BE4986985BBFEC5CAD8C433253FECDD2A5018E4"
+  },
+  {
+    "Path": "C:\\Users\\rjsyo\\Documents\\Grad Docs\\Fall 2026\\ECON5010\\Final Project\\outputs\\garch_ito_baseline\\data\\spread_diagnostics.csv",
+    "Hash": "9B39542FAD2375714EA73F73477CA861FD883064C5FF94DF90308F4D3DA1B5F6"
+  },
+  {
+    "Path": "C:\\Users\\rjsyo\\Documents\\Grad Docs\\Fall 2026\\ECON5010\\Final Project\\outputs\\garch_ito_baseline\\figures\\dealer_inventories.png",
+    "Hash": "10D907F4F3EA9A275AC07AB501BF15CCC772287975EC5B903DE0896296C80DBE"
+  },
+  {
+    "Path": "C:\\Users\\rjsyo\\Documents\\Grad Docs\\Fall 2026\\ECON5010\\Final Project\\outputs\\garch_ito_baseline\\figures\\factor_variances.png",
+    "Hash": "302AED61755777ECB0A2EADA53F471C2BF53A23068C101D90C03AA47F306F8C7"
+  },
+  {
+    "Path": "C:\\Users\\rjsyo\\Documents\\Grad Docs\\Fall 2026\\ECON5010\\Final Project\\outputs\\garch_ito_baseline\\figures\\market_prices.png",
+    "Hash": "E3EC31CF589684E999063CE03685882FA6568A805C884F7539597271B7FD49FC"
+  },
+  {
+    "Path": "C:\\Users\\rjsyo\\Documents\\Grad Docs\\Fall 2026\\ECON5010\\Final Project\\outputs\\garch_ito_baseline\\figures\\market_reference.png",
+    "Hash": "AAA0AA13A596317357EC2EB116CE048F2B09E76824AB087DFFBCEDA051CB47AD"
+  },
+  {
+    "Path": "C:\\Users\\rjsyo\\Documents\\Grad Docs\\Fall 2026\\ECON5010\\Final Project\\outputs\\garch_ito_baseline\\figures\\spreads_and_targets.png",
+    "Hash": "628CEE4D7F7BE1CDC4EAEE179E7ECDDD70053D87971F9318600B1CA6487517DF"
+  },
+  {
+    "Path": "C:\\Users\\rjsyo\\Documents\\Grad Docs\\Fall 2026\\ECON5010\\Final Project\\outputs\\garch_ito_baseline\\figures\\variance_contributions.png",
+    "Hash": "FFC3DA6CA7174AB7B94675837D105330245D7BDE8F2D6877F6EE7362F237B8E4"
+  }
+]

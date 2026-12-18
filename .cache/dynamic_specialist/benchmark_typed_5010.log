@@ -1,0 +1,9 @@
+Julia=1.12.7 CPU=znver3 CPU_threads=12 Julia_threads=1 seed=5010
+Generating reference prices for 120 ticks...
+DGP seconds=0.1840952 allocated_bytes=35353950
+Initializing dynamic with H=10.0 and 4 dealers...
+dynamic initialization_seconds=5.2170509 initialization_allocated_bytes=260369729 simulation_seconds=15.6182931 simulation_allocated_bytes=985754725 median_tick_seconds=0.0178905 p95_tick_seconds=1.0641739 observation_seconds=0.0022783999999999994 planning_seconds=14.537389799999998 exchange_seconds=0.020834299999999983 closing_seconds=0.9882690000000002 fills=0 cached_bytes=7558672 cache_hits=955 cache_misses=17
+Measured-rate extrapolation to 43201 decisions: 5576.246943909917 seconds, plus initialization. This is not a completed long run; cache locality can change.
+Initializing legacy_as with H=10.0 and 4 dealers...
+legacy_as initialization_seconds=0.0024496 initialization_allocated_bytes=2651895 simulation_seconds=0.0101486 simulation_allocated_bytes=10936323 median_tick_seconds=6.9e-5 p95_tick_seconds=0.0001501 observation_seconds=0.0004662000000000005 planning_seconds=0.0087602 exchange_seconds=0.0005956999999999998 closing_seconds=0.00017829999999999992 fills=0 cached_bytes=632 cache_hits=0 cache_misses=0
+Measured-rate extrapolation to 43201 decisions: 3.6233856909090916 seconds, plus initialization. This is not a completed long run; cache locality can change.

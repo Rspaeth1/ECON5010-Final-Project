@@ -1,0 +1,33 @@
+Test Summary:                                   | Pass  Total  Time
+Run output grouping preserves data and metadata |   60     60  6.3s
+Wrote the sensitivity summary and case configs to C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\.cache\jl_7akh6T\sensitivity\sweep-IVxR3J
+Sensitivity CSV grouping preserves case configuration folders: Error During Test at C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\.cache\output_layout_validation\check.jl:64
+  Got exception outside of a @test
+  UndefVarError: `outdir` not defined in `Main.SensitivityCheck`
+  The binding may be too new: running in world age 39936, while current world is 39979.
+  Stacktrace:
+    [1] getproperty
+      @ .\Base_compiler.jl:47 [inlined]
+    [2] macro expansion
+      @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\.cache\output_layout_validation\check.jl:69 [inlined]
+    [3] macro expansion
+      @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:1777 [inlined]
+    [4] (::var"#53#54")(folder::String)
+      @ Main C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\.cache\output_layout_validation\check.jl:65
+    [5] mktempdir(fn::var"#53#54", parent::String; prefix::String)
+      @ Base.Filesystem .\file.jl:941
+    [6] mktempdir(fn::Function, parent::String)
+      @ Base.Filesystem .\file.jl:937
+    [7] top-level scope
+      @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\.cache\output_layout_validation\check.jl:18
+    [8] include(mod::Module, _path::String)
+      @ Base .\Base.jl:306
+    [9] exec_options(opts::Base.JLOptions)
+      @ Base .\client.jl:317
+   [10] _start()
+      @ Base .\client.jl:550
+Test Summary:                                                 | Error  Total  Time
+Sensitivity CSV grouping preserves case configuration folders |     1      1  2.7s
+RNG of the outermost testset: Xoshiro(0xc1c6ae86c9a7b9fe, 0x96873f9ec8c1b7af, 0xb6cf5d702310d892, 0xe6adc6c965bd14d8, 0x6629b0159b6cadcd)
+ERROR: LoadError: Some tests did not pass: 0 passed, 0 failed, 1 errored, 0 broken.
+in expression starting at C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\.cache\output_layout_validation\check.jl:18

@@ -1,0 +1,1234 @@
+MethodInstance for Main.FinalProject.var"#build_dealer_continuation#196"(::Bool, ::Float64, ::Int64, ::Int64, ::Float64, ::Float64, ::typeof(Main.FinalProject.build_dealer_continuation), ::Main.FinalProject.DealerProblem, ::Int64, ::Float64, ::Float64)
+  from var"#build_dealer_continuation#196"(local_reference::Bool, deviation::Float64, wealth_nodes::Int64, price_nodes::Int64, price_extent::Float64, base_wealth_extent::Float64, ::typeof(Main.FinalProject.build_dealer_continuation), problem::Main.FinalProject.DealerProblem, qcenter::Int64, log_center::Float64, gap_extent::Float64) @ Main.FinalProject C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\src\agents\agent_dealer_solver.jl:130
+Arguments
+  #build_dealer_continuation#196::Core.Const(Main.FinalProject.var"#build_dealer_continuation#196")
+  local_reference::Bool
+  deviation::Float64
+  wealth_nodes::Int64
+  price_nodes::Int64
+  price_extent::Float64
+  base_wealth_extent::Float64
+  @_8::Core.Const(Main.FinalProject.build_dealer_continuation)
+  problem::Main.FinalProject.DealerProblem
+  qcenter::Int64
+  log_center::Float64
+  gap_extent::Float64
+Locals
+  @_13::UNION{NOTHING, TUPLE{INT64, INT64}}
+  previous::UNION{NOTHING, MAIN.FINALPROJECT.DEALERVALUETABLE}
+  step_bound::Float64
+  carry_bound::Float64
+  cash_bound::Float64
+  fee::Float64
+  offset::Float64
+  span::Float64
+  maximum_price::Float64
+  rmax::Float64
+  rmin::Float64
+  domain::Float64
+  mu::Float64
+  c::Float64
+  sigma::Float64
+  weights::TUPLE{VARARG{FLOAT64}}
+  nodes::TUPLE{VARARG{FLOAT64}}
+  block::Int64
+  maxfill::Int64
+  H::Int64
+  @_33::UNION{NOTHING, TUPLE{INT64, INT64}}
+  @_34::UNION{NOTHING, TUPLE{INT64, INT64}}
+  h::Int64
+  current::Main.FinalProject.DealerValueTable
+  vhi::Int64
+  vlo::Int64
+  post::Main.FinalProject.DealerValueTable
+  qmax::Int64
+  qmin::Int64
+  postwealth::Vector{Float64}
+  wealth::Vector{Float64}
+  extent::Float64
+  prices::Vector{Float64}
+  deviations::Vector{Float64}
+  elapsed::Int64
+  @_48::UNION{NOTHING, TUPLE{INT64, INT64}}
+  di@_49::Int64
+  @_50::UNION{NOTHING, TUPLE{INT64, INT64}}
+  @_51::UNION{NOTHING, TUPLE{INT64, INT64}}
+  si@_52::Int64
+  brackets::Vector{Tuple{Int64, Float64, Int64, Float64}}
+  carries::Vector{Float64}
+  changes::Vector{Float64}
+  mean::Float64
+  S@_57::Float64
+  logS::Float64
+  d::Float64
+  di@_60::Int64
+  @_61::UNION{NOTHING, TUPLE{FLOAT64, INT64}}
+  @_62::Int64
+  node::Float64
+  @_64::UNION{NOTHING, TUPLE{FLOAT64, INT64}}
+  @_65::Int64
+  change::Float64
+  @_67::Int64
+  @_68::Int64
+  k@_69::Int64
+  dw::Float64
+  di_next::Int64
+  sw::Float64
+  si_next::Int64
+  @_74::UNION{NOTHING, TUPLE{INT64, INT64}}
+  wi@_75::Int64
+  @_76::UNION{NOTHING, TUPLE{INT64, INT64}}
+  q@_77::Int64
+  value::Float64
+  wi@_79::Int64
+  continuation::Float64
+  nextwealth::Float64
+  k@_82::Int64
+  @_83::UNION{NOTHING, TUPLE{INT64, INT64}}
+  di@_84::Int64
+  @_85::UNION{NOTHING, TUPLE{INT64, INT64}}
+  #198::Main.FinalProject.var"#201#202"{Main.FinalProject.DealerProblem, Float64}
+  #197::Main.FinalProject.var"#199#200"{Main.FinalProject.DealerProblem, Float64}
+  @_88::Int64
+  av::Vector{Float64}
+  bv::Vector{Float64}
+  ask_prob::Vector{Float64}
+  bid_prob::Vector{Float64}
+  asks::Vector{Float64}
+  bids::Vector{Float64}
+  si@_95::Int64
+  S@_96::Float64
+  di@_97::Int64
+  @_98::UNION{NOTHING, TUPLE{INT64, INT64}}
+  wi@_99::Int64
+  @_100::Int64
+  @_101::UNION{NOTHING, TUPLE{TUPLE{INT64, VECTOR{FLOAT64}, VECTOR{FLOAT64}, VECTOR{FLOAT64}}, INT64}}
+  increment::Float64
+  baseline::Float64
+  w::Float64
+  q@_105::Int64
+  wi@_106::Int64
+  @_107::UNION{NOTHING, TUPLE{INT64, INT64}}
+  @_108::Int64
+  valueside::Vector{Float64}
+  probabilities::Vector{Float64}
+  priceside::Vector{Float64}
+  side::Int64
+  outcomes::Main.FinalProject.DealerFillDistribution
+  @_114::UNION{NOTHING, TUPLE{INT64, INT64}}
+  a::Int64
+  f::Int64
+  gain::Float64
+  quantity::Int64
+  @_119::Int64
+  @_120::Vector{Float64}
+  @_121::Float64
+  @_122::Vector{Main.FinalProject.DealerFillDistribution}
+  @_123::Float64
+Body::Main.FinalProject.DealerValueTable
+1 ──         nothing
+│            Core.NewvarNode(:(@_13))
+│            Core.NewvarNode(:(previous))
+│            Core.NewvarNode(:(step_bound))
+│            Core.NewvarNode(:(carry_bound))
+│            Core.NewvarNode(:(cash_bound))
+│            Core.NewvarNode(:(fee))
+│            Core.NewvarNode(:(offset))
+│            Core.NewvarNode(:(span))
+│            Core.NewvarNode(:(maximum_price))
+│            Core.NewvarNode(:(rmax))
+│            Core.NewvarNode(:(rmin))
+│            Core.NewvarNode(:(domain))
+│            Core.NewvarNode(:(mu))
+│            Core.NewvarNode(:(c))
+│            Core.NewvarNode(:(sigma))
+│            Core.NewvarNode(:(weights))
+│            Core.NewvarNode(:(nodes))
+│            Core.NewvarNode(:(block))
+│            (H = Base.getproperty(problem, :horizon))
+│    %21   = Main.FinalProject.min::Core.Const(min)
+│    %22   = Base.getproperty(problem, :quote_ticks)::Int64
+│    %23   = Main.FinalProject.maximum::Core.Const(maximum)
+│    %24   = Base.getproperty(problem, :demand)::Main.FinalProject.LiquidityDemandStatistics
+│    %25   = Base.getproperty(%24, :quantities)::TUPLE{VARARG{INT64}}
+│    %26   = (%23)(%25)::Int64
+│            (maxfill = (%21)(%22, %26))
+└───         goto #3 if not local_reference
+2 ──         (@_119 = 0)
+└───         goto #4
+3 ── %31   = Main.FinalProject.cld::Core.Const(cld)
+│    %32   = Base.getproperty(problem, :model)::Main.FinalProject.DealerModelSpec
+│    %33   = Base.getproperty(%32, :inventory_block_ticks)::Int64
+└───         (@_119 = (%31)(%33, 2))
+4 ┄─ %35   = @_119::Int64
+│            (block = %35)
+│    %37   = Base.getproperty(problem, :nodes)::TUPLE{VARARG{FLOAT64}}
+│    %38   = Base.getproperty(problem, :weights)::TUPLE{VARARG{FLOAT64}}
+│            (nodes = %37)
+│            (weights = %38)
+│    %41   = Main.FinalProject.sqrt::Core.Const(sqrt)
+│    %42   = Base.getproperty(problem, :moments)::Main.FinalProject.DealerPairMoments
+│    %43   = Base.getproperty(%42, :process_variances)::Tuple{Float64, Float64}
+│    %44   = Base.getproperty(problem, :leg)::Int64
+│    %45   = Base.getindex(%43, %44)::Float64
+│            (sigma = (%41)(%45))
+│    %47   = Main.FinalProject.:*::Core.Const(*)
+│    %48   = Base.getproperty(problem, :moments)::Main.FinalProject.DealerPairMoments
+│    %49   = Base.getproperty(%48, :correction_coefficients)::Tuple{Float64, Float64}
+│    %50   = Base.getproperty(problem, :leg)::Int64
+│    %51   = Base.getindex(%49, %50)::Float64
+│    %52   = Base.getproperty(problem, :moments)::Main.FinalProject.DealerPairMoments
+│    %53   = Base.getproperty(%52, :integrated_decay)::Float64
+│            (c = (%47)(%51, %53))
+│    %55   = Base.getproperty(problem, :moments)::Main.FinalProject.DealerPairMoments
+│    %56   = Base.getproperty(%55, :unconditional_drifts)::Tuple{Float64, Float64}
+│    %57   = Base.getproperty(problem, :leg)::Int64
+│            (mu = Base.getindex(%56, %57))
+│    %59   = Main.FinalProject.max::Core.Const(max)
+│    %60   = Main.FinalProject.abs::Core.Const(abs)
+│    %61   = (%60)(deviation)::Float64
+│            (domain = (%59)(gap_extent, %61))
+│    %63   = Main.FinalProject.:+::Core.Const(+)
+│    %64   = Main.FinalProject.:-::Core.Const(-)
+│    %65   = mu::Float64
+│    %66   = Main.FinalProject.:*::Core.Const(*)
+│    %67   = Main.FinalProject.abs::Core.Const(abs)
+│    %68   = c::Float64
+│    %69   = (%67)(%68)::Float64
+│    %70   = domain::Float64
+│    %71   = (%66)(%69, %70)::Float64
+│    %72   = (%64)(%65, %71)::Float64
+│    %73   = Main.FinalProject.:*::Core.Const(*)
+│    %74   = sigma::Float64
+│    %75   = Main.FinalProject.minimum::Core.Const(minimum)
+│    %76   = nodes::TUPLE{VARARG{FLOAT64}}
+│    %77   = (%75)(%76)::Float64
+│    %78   = (%73)(%74, %77)::Float64
+│            (rmin = (%63)(%72, %78))
+│    %80   = Main.FinalProject.:+::Core.Const(+)
+│    %81   = mu::Float64
+│    %82   = Main.FinalProject.:*::Core.Const(*)
+│    %83   = Main.FinalProject.abs::Core.Const(abs)
+│    %84   = c::Float64
+│    %85   = (%83)(%84)::Float64
+│    %86   = domain::Float64
+│    %87   = (%82)(%85, %86)::Float64
+│    %88   = Main.FinalProject.:*::Core.Const(*)
+│    %89   = sigma::Float64
+│    %90   = Main.FinalProject.maximum::Core.Const(maximum)
+│    %91   = nodes::TUPLE{VARARG{FLOAT64}}
+│    %92   = (%90)(%91)::Float64
+│    %93   = (%88)(%89, %92)::Float64
+│            (rmax = (%80)(%81, %87, %93))
+│    %95   = Main.FinalProject.:*::Core.Const(*)
+│    %96   = Base.getproperty(problem, :initial_price)::Float64
+│    %97   = Main.FinalProject.exp::Core.Const(exp)
+│    %98   = Main.FinalProject.:+::Core.Const(+)
+│    %99   = Main.FinalProject.:*::Core.Const(*)
+│    %100  = H::Int64
+│    %101  = Main.FinalProject.max::Core.Const(max)
+│    %102  = rmax::Float64
+│    %103  = (%101)(0.0, %102)::Float64
+│    %104  = (%99)(%100, %103)::Float64
+│    %105  = (%98)(log_center, price_extent, %104)::Float64
+│    %106  = (%97)(%105)::Float64
+│            (maximum_price = (%95)(%96, %106))
+│    %108  = Main.FinalProject.max::Core.Const(max)
+│    %109  = Main.FinalProject.:*::Core.Const(*)
+│    %110  = Base.getproperty(problem, :model)::Main.FinalProject.DealerModelSpec
+│    %111  = Base.getproperty(%110, :quote_range_multiple)::Float64
+│    %112  = Base.getproperty(problem, :demand)::Main.FinalProject.LiquidityDemandStatistics
+│    %113  = Base.getproperty(%112, :tolerance_mean)::Float64
+│    %114  = (%109)(%111, %113)::Float64
+│    %115  = Main.FinalProject.:*::Core.Const(*)
+│    %116  = Base.getproperty(problem, :model)::Main.FinalProject.DealerModelSpec
+│    %117  = Base.getproperty(%116, :quote_range_multiple)::Float64
+│    %118  = sigma::Float64
+│    %119  = Main.FinalProject.sqrt::Core.Const(sqrt)
+│    %120  = H::Int64
+│    %121  = (%119)(%120)::Float64
+│    %122  = (%115)(%117, %118, %121)::Float64
+│    %123  = Main.FinalProject.:*::Core.Const(*)
+│    %124  = H::Int64
+│    %125  = Main.FinalProject.:+::Core.Const(+)
+│    %126  = Main.FinalProject.abs::Core.Const(abs)
+│    %127  = mu::Float64
+│    %128  = (%126)(%127)::Float64
+│    %129  = Main.FinalProject.:*::Core.Const(*)
+│    %130  = Main.FinalProject.abs::Core.Const(abs)
+│    %131  = c::Float64
+│    %132  = (%130)(%131)::Float64
+│    %133  = domain::Float64
+│    %134  = (%129)(%132, %133)::Float64
+│    %135  = (%125)(%128, %134)::Float64
+│    %136  = (%123)(%124, %135)::Float64
+│    %137  = Main.FinalProject.:/::Core.Const(/)
+│    %138  = Main.FinalProject.:*::Core.Const(*)
+│    %139  = Base.getproperty(problem, :price_tick)::Float64
+│    %140  = (%138)(2, %139)::Float64
+│    %141  = maximum_price::Float64
+│    %142  = (%137)(%140, %141)::Float64
+│            (span = (%108)(%114, %122, %136, %142))
+│    %144  = Main.FinalProject.:*::Core.Const(*)
+│    %145  = span::Float64
+│            (offset = (%144)(2, %145))
+│            (fee = Base.getproperty(problem, :maker_fee))
+│    %148  = Main.FinalProject.:*::Core.Const(*)
+│    %149  = Main.FinalProject.:/::Core.Const(/)
+│    %150  = Main.FinalProject.:*::Core.Const(*)
+│    %151  = maxfill::Int64
+│    %152  = Base.getproperty(problem, :quantity_tick)::Float64
+│    %153  = maximum_price::Float64
+│    %154  = (%150)(%151, %152, %153)::Float64
+│    %155  = Base.getproperty(problem, :capital)::Float64
+│    %156  = (%149)(%154, %155)::Float64
+│    %157  = Main.FinalProject.maximum::Core.Const(maximum)
+│    %158  = Main.FinalProject.abs::Core.Const(abs)
+│    %159  = Main.FinalProject.:-::Core.Const(-)
+│    %160  = Main.FinalProject.:*::Core.Const(*)
+│    %161  = Main.FinalProject.:+::Core.Const(+)
+│    %162  = fee::Float64
+│    %163  = (%161)(1, %162)::Float64
+│    %164  = Main.FinalProject.exp::Core.Const(exp)
+│    %165  = Main.FinalProject.:-::Core.Const(-)
+│    %166  = offset::Float64
+│    %167  = (%165)(%166)::Float64
+│    %168  = (%164)(%167)::Float64
+│    %169  = (%160)(%163, %168)::Float64
+│    %170  = (%159)(1, %169)::Float64
+│    %171  = Main.FinalProject.:-::Core.Const(-)
+│    %172  = Main.FinalProject.:*::Core.Const(*)
+│    %173  = Main.FinalProject.:+::Core.Const(+)
+│    %174  = fee::Float64
+│    %175  = (%173)(1, %174)::Float64
+│    %176  = Main.FinalProject.exp::Core.Const(exp)
+│    %177  = offset::Float64
+│    %178  = (%176)(%177)::Float64
+│    %179  = (%172)(%175, %178)::Float64
+│    %180  = (%171)(1, %179)::Float64
+│    %181  = Main.FinalProject.:-::Core.Const(-)
+│    %182  = Main.FinalProject.:*::Core.Const(*)
+│    %183  = Main.FinalProject.:-::Core.Const(-)
+│    %184  = fee::Float64
+│    %185  = (%183)(1, %184)::Float64
+│    %186  = Main.FinalProject.exp::Core.Const(exp)
+│    %187  = Main.FinalProject.:-::Core.Const(-)
+│    %188  = offset::Float64
+│    %189  = (%187)(%188)::Float64
+│    %190  = (%186)(%189)::Float64
+│    %191  = (%182)(%185, %190)::Float64
+│    %192  = (%181)(%191, 1)::Float64
+│    %193  = Main.FinalProject.:-::Core.Const(-)
+│    %194  = Main.FinalProject.:*::Core.Const(*)
+│    %195  = Main.FinalProject.:-::Core.Const(-)
+│    %196  = fee::Float64
+│    %197  = (%195)(1, %196)::Float64
+│    %198  = Main.FinalProject.exp::Core.Const(exp)
+│    %199  = offset::Float64
+│    %200  = (%198)(%199)::Float64
+│    %201  = (%194)(%197, %200)::Float64
+│    %202  = (%193)(%201, 1)::Float64
+│    %203  = Core.tuple(%170, %180, %192, %202)::NTuple{4, Float64}
+│    %204  = (%157)(%158, %203)::Float64
+│            (cash_bound = (%148)(%156, %204))
+│    %206  = Main.FinalProject.:*::Core.Const(*)
+│    %207  = Main.FinalProject.:/::Core.Const(/)
+│    %208  = Main.FinalProject.:*::Core.Const(*)
+│    %209  = Base.getproperty(problem, :limit)::Int64
+│    %210  = Base.getproperty(problem, :quantity_tick)::Float64
+│    %211  = maximum_price::Float64
+│    %212  = (%208)(%209, %210, %211)::Float64
+│    %213  = Base.getproperty(problem, :capital)::Float64
+│    %214  = (%207)(%212, %213)::Float64
+│    %215  = Main.FinalProject.max::Core.Const(max)
+│    %216  = Main.FinalProject.abs::Core.Const(abs)
+│    %217  = Main.FinalProject.expm1::Core.Const(expm1)
+│    %218  = rmin::Float64
+│    %219  = (%217)(%218)::Float64
+│    %220  = (%216)(%219)::Float64
+│    %221  = Main.FinalProject.abs::Core.Const(abs)
+│    %222  = Main.FinalProject.expm1::Core.Const(expm1)
+│    %223  = rmax::Float64
+│    %224  = (%222)(%223)::Float64
+│    %225  = (%221)(%224)::Float64
+│    %226  = (%215)(%220, %225)::Float64
+│            (carry_bound = (%206)(%214, %226))
+│    %228  = Main.FinalProject.:+::Core.Const(+)
+│    %229  = cash_bound::Float64
+│    %230  = carry_bound::Float64
+│    %231  = Main.FinalProject.:*::Core.Const(*)
+│    %232  = Main.FinalProject.eps::Core.Const(eps)
+│    %233  = Main.FinalProject.max::Core.Const(max)
+│    %234  = Main.FinalProject.:+::Core.Const(+)
+│    %235  = cash_bound::Float64
+│    %236  = carry_bound::Float64
+│    %237  = (%234)(%235, %236)::Float64
+│    %238  = (%233)(1.0, %237)::Float64
+│    %239  = (%232)(%238)::Float64
+│    %240  = (%231)(64, %239)::Float64
+│            (step_bound = (%228)(%229, %230, %240))
+│            (previous = Main.FinalProject.nothing)
+│    %243  = Main.FinalProject.:(:)::Core.Const(Colon())
+│    %244  = H::Int64
+│    %245  = (%243)(1, %244)::Core.PartialStruct(UnitRange{Int64}, Any[Core.Const(1), Int64])
+│            (@_13 = Base.iterate(%245))
+│    %247  = @_13::UNION{NOTHING, TUPLE{INT64, INT64}}
+│    %248  = (%247 === nothing)::Bool
+│    %249  = Base.not_int(%248)::Bool
+└───         goto #72 if not %249
+5 ┄─         Core.NewvarNode(:(@_33))
+│            Core.NewvarNode(:(@_34))
+│            Core.NewvarNode(:(current))
+│            Core.NewvarNode(:(vhi))
+│            Core.NewvarNode(:(vlo))
+│            Core.NewvarNode(:(post))
+│            Core.NewvarNode(:(qmax))
+│            Core.NewvarNode(:(qmin))
+│            Core.NewvarNode(:(postwealth))
+│            Core.NewvarNode(:(wealth))
+│            Core.NewvarNode(:(extent))
+│            Core.NewvarNode(:(prices))
+│            Core.NewvarNode(:(deviations))
+│    %264  = @_13::Tuple{Int64, Int64}
+│            (h = Core.getfield(%264, 1))
+│    %266  = Core.getfield(%264, 2)::Int64
+│    %267  = Main.FinalProject.:-::Core.Const(-)
+│    %268  = H::Int64
+│    %269  = h::Int64
+│            (elapsed = (%267)(%268, %269))
+└───         goto #7 if not local_reference
+6 ── %272  = Main.FinalProject.:*::Core.Const(*)
+│    %273  = Main.FinalProject.:^::Core.Const(^)
+│    %274  = Base.getproperty(problem, :moments)::Main.FinalProject.DealerPairMoments
+│    %275  = Base.getproperty(%274, :phi)::Float64
+│    %276  = elapsed::Int64
+│    %277  = (%273)(%275, %276)::Float64
+│    %278  = (%272)(deviation, %277)::Float64
+│            (@_120 = Base.vect(%278))
+└───         goto #8
+7 ── %281  = Main.FinalProject.collect::Core.Const(collect)
+│    %282  = Main.FinalProject.:-::Core.Const(-)
+│    %283  = (%282)(gap_extent)::Float64
+│    %284  = (:length,)::Core.Const((:length,))
+│    %285  = Core.apply_type(Core.NamedTuple, %284)::Core.Const(NamedTuple{(:length,)})
+│    %286  = Base.getproperty(problem, :model)::Main.FinalProject.DealerModelSpec
+│    %287  = Base.getproperty(%286, :gap_nodes)::Int64
+│    %288  = Core.tuple(%287)::Tuple{Int64}
+│    %289  = (%285)(%288)::@NamedTuple{length::Int64}
+│    %290  = Main.FinalProject.range::Core.Const(range)
+│    %291  = Core.kwcall(%289, %290, %283, gap_extent)::StepRangeLen{Float64, Base.TwicePrecision{Float64}, Base.TwicePrecision{Float64}, Int64}
+└───         (@_120 = (%281)(%291))
+8 ┄─ %293  = @_120::Vector{Float64}
+│            (deviations = %293)
+│    %295  = Main.FinalProject.:+::Core.Const(+)
+│    %296  = Main.FinalProject.collect::Core.Const(collect)
+│    %297  = Main.FinalProject.:+::Core.Const(+)
+│    %298  = Main.FinalProject.:-::Core.Const(-)
+│    %299  = (%298)(log_center, price_extent)::Float64
+│    %300  = Main.FinalProject.:*::Core.Const(*)
+│    %301  = elapsed::Int64
+│    %302  = Main.FinalProject.min::Core.Const(min)
+│    %303  = rmin::Float64
+│    %304  = (%302)(0.0, %303)::Float64
+│    %305  = (%300)(%301, %304)::Float64
+│    %306  = (%297)(%299, %305)::Float64
+│    %307  = Main.FinalProject.:+::Core.Const(+)
+│    %308  = Main.FinalProject.:*::Core.Const(*)
+│    %309  = elapsed::Int64
+│    %310  = Main.FinalProject.max::Core.Const(max)
+│    %311  = rmax::Float64
+│    %312  = (%310)(0.0, %311)::Float64
+│    %313  = (%308)(%309, %312)::Float64
+│    %314  = (%307)(log_center, price_extent, %313)::Float64
+│    %315  = (:length,)::Core.Const((:length,))
+│    %316  = Core.apply_type(Core.NamedTuple, %315)::Core.Const(NamedTuple{(:length,)})
+│    %317  = Core.tuple(price_nodes)::Tuple{Int64}
+│    %318  = (%316)(%317)::@NamedTuple{length::Int64}
+│    %319  = Main.FinalProject.range::Core.Const(range)
+│    %320  = Core.kwcall(%318, %319, %306, %314)::StepRangeLen{Float64, Base.TwicePrecision{Float64}, Base.TwicePrecision{Float64}, Int64}
+│    %321  = (%296)(%320)::Vector{Float64}
+│    %322  = Main.FinalProject.log::Core.Const(log)
+│    %323  = Base.getproperty(problem, :initial_price)::Float64
+│    %324  = (%322)(%323)::Float64
+│    %325  = Base.broadcasted(%295, %321, %324)::Base.Broadcast.Broadcasted{Base.Broadcast.DefaultArrayStyle{1}, Nothing, typeof(+), Tuple{Vector{Float64}, Float64}}
+│            (prices = Base.materialize(%325))
+│    %327  = Main.FinalProject.:+::Core.Const(+)
+│    %328  = Main.FinalProject.:*::Core.Const(*)
+│    %329  = elapsed::Int64
+│    %330  = step_bound::Float64
+│    %331  = (%328)(%329, %330)::Float64
+│            (extent = (%327)(base_wealth_extent, %331))
+│    %333  = Main.FinalProject.dealer_wealth_grid::Core.Const(Main.FinalProject.dealer_wealth_grid)
+│    %334  = extent::Float64
+│    %335  = Base.getproperty(problem, :model)::Main.FinalProject.DealerModelSpec
+│    %336  = Base.getproperty(%335, :utility_epsilon)::Float64
+│            (wealth = (%333)(%334, wealth_nodes, %336))
+│    %338  = Main.FinalProject.dealer_wealth_grid::Core.Const(Main.FinalProject.dealer_wealth_grid)
+│    %339  = Main.FinalProject.:+::Core.Const(+)
+│    %340  = extent::Float64
+│    %341  = cash_bound::Float64
+│    %342  = (%339)(%340, %341)::Float64
+│    %343  = Base.getproperty(problem, :model)::Main.FinalProject.DealerModelSpec
+│    %344  = Base.getproperty(%343, :utility_epsilon)::Float64
+│            (postwealth = (%338)(%342, wealth_nodes, %344))
+│    %346  = Main.FinalProject.max::Core.Const(max)
+│    %347  = Main.FinalProject.:-::Core.Const(-)
+│    %348  = Base.getproperty(problem, :limit)::Int64
+│    %349  = (%347)(%348)::Int64
+│    %350  = Main.FinalProject.:-::Core.Const(-)
+│    %351  = Main.FinalProject.:-::Core.Const(-)
+│    %352  = block::Int64
+│    %353  = (%351)(qcenter, %352)::Int64
+│    %354  = Main.FinalProject.:*::Core.Const(*)
+│    %355  = Main.FinalProject.:+::Core.Const(+)
+│    %356  = elapsed::Int64
+│    %357  = (%355)(%356, 1)::Int64
+│    %358  = maxfill::Int64
+│    %359  = (%354)(%357, %358)::Int64
+│    %360  = (%350)(%353, %359)::Int64
+│            (qmin = (%346)(%349, %360))
+│    %362  = Main.FinalProject.min::Core.Const(min)
+│    %363  = Base.getproperty(problem, :limit)::Int64
+│    %364  = Main.FinalProject.:+::Core.Const(+)
+│    %365  = block::Int64
+│    %366  = Main.FinalProject.:*::Core.Const(*)
+│    %367  = Main.FinalProject.:+::Core.Const(+)
+│    %368  = elapsed::Int64
+│    %369  = (%367)(%368, 1)::Int64
+│    %370  = maxfill::Int64
+│    %371  = (%366)(%369, %370)::Int64
+│    %372  = (%364)(qcenter, %365, %371)::Int64
+│            (qmax = (%362)(%363, %372))
+│    %374  = Main.FinalProject.DealerValueTable::Core.Const(Main.FinalProject.DealerValueTable)
+│    %375  = qmin::Int64
+│    %376  = postwealth::Vector{Float64}
+│    %377  = prices::Vector{Float64}
+│    %378  = deviations::Vector{Float64}
+│    %379  = Main.FinalProject.zeros::Core.Const(zeros)
+│    %380  = Main.FinalProject.:+::Core.Const(+)
+│    %381  = Main.FinalProject.:-::Core.Const(-)
+│    %382  = qmax::Int64
+│    %383  = qmin::Int64
+│    %384  = (%381)(%382, %383)::Int64
+│    %385  = (%380)(%384, 1)::Int64
+│    %386  = Main.FinalProject.length::Core.Const(length)
+│    %387  = deviations::Vector{Float64}
+│    %388  = (%386)(%387)::Int64
+│    %389  = (%379)(%385, wealth_nodes, price_nodes, %388)::Array{Float64, 4}
+│            (post = (%374)(%375, %376, %377, %378, %389))
+│    %391  = Main.FinalProject.eachindex::Core.Const(eachindex)
+│    %392  = deviations::Vector{Float64}
+│    %393  = (%391)(%392)::Base.OneTo{Int64}
+│            (@_34 = Base.iterate(%393))
+│    %395  = @_34::UNION{NOTHING, TUPLE{INT64, INT64}}
+│    %396  = (%395 === nothing)::Bool
+│    %397  = Base.not_int(%396)::Bool
+└───         goto #40 if not %397
+9 ┄─ %399  = @_34::Tuple{Int64, Int64}
+│            (di@_49 = Core.getfield(%399, 1))
+│    %401  = Core.getfield(%399, 2)::Int64
+│    %402  = Main.FinalProject.eachindex::Core.Const(eachindex)
+│    %403  = prices::Vector{Float64}
+│    %404  = (%402)(%403)::Base.OneTo{Int64}
+│            (@_48 = Base.iterate(%404))
+│    %406  = @_48::UNION{NOTHING, TUPLE{INT64, INT64}}
+│    %407  = (%406 === nothing)::Bool
+│    %408  = Base.not_int(%407)::Bool
+└───         goto #38 if not %408
+10 ┄ %410  = di@_49::Int64
+│            Core.NewvarNode(:(@_50))
+│            Core.NewvarNode(:(@_51))
+│            Core.NewvarNode(:(brackets))
+│            Core.NewvarNode(:(carries))
+│            Core.NewvarNode(:(changes))
+│            (di@_60 = %410)
+│    %417  = @_48::Tuple{Int64, Int64}
+│            (si@_52 = Core.getfield(%417, 1))
+│    %419  = Core.getfield(%417, 2)::Int64
+│    %420  = deviations::Vector{Float64}
+│    %421  = di@_60::Int64
+│            (d = Base.getindex(%420, %421))
+│    %423  = prices::Vector{Float64}
+│    %424  = si@_52::Int64
+│            (logS = Base.getindex(%423, %424))
+│    %426  = Main.FinalProject.exp::Core.Const(exp)
+│    %427  = logS::Float64
+│            (S@_57 = (%426)(%427))
+│    %429  = Main.FinalProject.:+::Core.Const(+)
+│    %430  = mu::Float64
+│    %431  = Main.FinalProject.:*::Core.Const(*)
+│    %432  = c::Float64
+│    %433  = d::Float64
+│    %434  = (%431)(%432, %433)::Float64
+│            (mean = (%429)(%430, %434))
+│    %436  = nodes::TUPLE{VARARG{FLOAT64}}
+│    %437  = Base.IteratorSize(%436)::Core.Const(Base.HasLength())
+│    %438  = (%437 isa Base.SizeUnknown)::Core.Const(false)
+│    %439  = Main.FinalProject.Float64::Core.Const(Float64)
+│    %440  = Base._array_for(%439, %436, %437)::Vector{Float64}
+│    %441  = Base.LinearIndices(%440)::LinearIndices{1, Tuple{Base.OneTo{Int64}}}
+│            (@_62 = Base.first(%441))
+│            (@_61 = Base.iterate(%436))
+│    %444  = @_61::UNION{NOTHING, TUPLE{FLOAT64, INT64}}
+│    %445  = (%444 === nothing)::Bool
+│    %446  = Base.not_int(%445)::Bool
+└───         goto #15 if not %446
+11 ┄ %448  = @_61::Tuple{Float64, Int64}
+│            (node = Core.getfield(%448, 1))
+│    %450  = Core.getfield(%448, 2)::Int64
+│    %451  = Main.FinalProject.:+::Core.Const(+)
+│    %452  = mean::Float64
+│    %453  = Main.FinalProject.:*::Core.Const(*)
+│    %454  = sigma::Float64
+│    %455  = node::Float64
+│    %456  = (%453)(%454, %455)::Float64
+│    %457  = (%451)(%452, %456)::Float64
+│            nothing
+└───         goto #13 if not %438
+12 ─         Core.Const(:(Base.push!(%440, %457)))
+└───         Core.Const(:(goto %464))
+13 ┄ %462  = @_62::Int64
+│            Base.setindex!(%440, %457, %462)
+│            nothing
+│    %465  = @_62::Int64
+│            (@_62 = Base.add_int(%465, 1))
+│            (@_61 = Base.iterate(%436, %450))
+│    %468  = @_61::UNION{NOTHING, TUPLE{FLOAT64, INT64}}
+│    %469  = (%468 === nothing)::Bool
+│    %470  = Base.not_int(%469)::Bool
+└───         goto #15 if not %470
+14 ─         goto #11
+15 ┄         (changes = %440)
+│    %474  = changes::Vector{Float64}
+│    %475  = Base.IteratorSize(%474)::Core.Const(Base.HasShape{1}())
+│    %476  = (%475 isa Base.SizeUnknown)::Core.Const(false)
+│    %477  = Main.FinalProject.Float64::Core.Const(Float64)
+│    %478  = Base._array_for(%477, %474, %475)::Vector{Float64}
+│    %479  = Base.LinearIndices(%478)::LinearIndices{1, Tuple{Base.OneTo{Int64}}}
+│            (@_65 = Base.first(%479))
+│            (@_64 = Base.iterate(%474))
+│    %482  = @_64::UNION{NOTHING, TUPLE{FLOAT64, INT64}}
+│    %483  = (%482 === nothing)::Bool
+│    %484  = Base.not_int(%483)::Bool
+└───         goto #20 if not %484
+16 ┄ %486  = @_64::Tuple{Float64, Int64}
+│            (change = Core.getfield(%486, 1))
+│    %488  = Core.getfield(%486, 2)::Int64
+│    %489  = Main.FinalProject.:/::Core.Const(/)
+│    %490  = Main.FinalProject.:*::Core.Const(*)
+│    %491  = Base.getproperty(problem, :quantity_tick)::Float64
+│    %492  = S@_57::Float64
+│    %493  = Main.FinalProject.expm1::Core.Const(expm1)
+│    %494  = change::Float64
+│    %495  = (%493)(%494)::Float64
+│    %496  = (%490)(%491, %492, %495)::Float64
+│    %497  = Base.getproperty(problem, :capital)::Float64
+│    %498  = (%489)(%496, %497)::Float64
+│            nothing
+└───         goto #18 if not %476
+17 ─         Core.Const(:(Base.push!(%478, %498)))
+└───         Core.Const(:(goto %505))
+18 ┄ %503  = @_65::Int64
+│            Base.setindex!(%478, %498, %503)
+│            nothing
+│    %506  = @_65::Int64
+│            (@_65 = Base.add_int(%506, 1))
+│            (@_64 = Base.iterate(%474, %488))
+│    %509  = @_64::UNION{NOTHING, TUPLE{FLOAT64, INT64}}
+│    %510  = (%509 === nothing)::Bool
+│    %511  = Base.not_int(%510)::Bool
+└───         goto #20 if not %511
+19 ─         goto #16
+20 ┄         (carries = %478)
+│    %515  = Main.FinalProject.Vector::Core.Const(Vector)
+│    %516  = Main.FinalProject.Tuple::Core.Const(Tuple)
+│    %517  = Main.FinalProject.Int::Core.Const(Int64)
+│    %518  = Main.FinalProject.Float64::Core.Const(Float64)
+│    %519  = Main.FinalProject.Int::Core.Const(Int64)
+│    %520  = Main.FinalProject.Float64::Core.Const(Float64)
+│    %521  = Core.apply_type(%516, %517, %518, %519, %520)::Core.Const(Tuple{Int64, Float64, Int64, Float64})
+│    %522  = Core.apply_type(%515, %521)::Core.Const(Vector{Tuple{Int64, Float64, Int64, Float64}})
+│    %523  = Main.FinalProject.undef::Core.Const(UndefInitializer())
+│    %524  = Main.FinalProject.length::Core.Const(length)
+│    %525  = changes::Vector{Float64}
+│    %526  = (%524)(%525)::Int64
+│            (brackets = (%522)(%523, %526))
+│    %528  = Main.FinalProject.:>::Core.Const(>)
+│    %529  = h::Int64
+│    %530  = (%528)(%529, 1)::Bool
+└───         goto #24 if not %530
+21 ─ %532  = Main.FinalProject.eachindex::Core.Const(eachindex)
+│    %533  = changes::Vector{Float64}
+│    %534  = (%532)(%533)::Base.OneTo{Int64}
+│            (@_51 = Base.iterate(%534))
+│    %536  = @_51::UNION{NOTHING, TUPLE{INT64, INT64}}
+│    %537  = (%536 === nothing)::Bool
+│    %538  = Base.not_int(%537)::Bool
+└───         goto #24 if not %538
+22 ┄ %540  = @_51::Tuple{Int64, Int64}
+│            (k@_69 = Core.getfield(%540, 1))
+│    %542  = Core.getfield(%540, 2)::Int64
+│    %543  = Main.FinalProject.dealer_grid_bracket::Core.Const(Main.FinalProject.dealer_grid_bracket)
+│    %544  = previous::UNION{NOTHING, MAIN.FINALPROJECT.DEALERVALUETABLE}
+│    %545  = Base.getproperty(%544, :log_prices)::Vector{Float64}
+│    %546  = Main.FinalProject.:+::Core.Const(+)
+│    %547  = logS::Float64
+│    %548  = changes::Vector{Float64}
+│    %549  = k@_69::Int64
+│    %550  = Base.getindex(%548, %549)::Float64
+│    %551  = (%546)(%547, %550)::Float64
+│    %552  = (%543)(%545, %551)::Tuple{Int64, Float64}
+│    %553  = Base.indexed_iterate(%552, 1)::Core.PartialStruct(Tuple{Int64, Int64}, Any[Int64, Core.Const(2)])
+│            (si_next = Core.getfield(%553, 1))
+│            (@_68 = Core.getfield(%553, 2))
+│    %556  = @_68::Core.Const(2)
+│    %557  = Base.indexed_iterate(%552, 2, %556)::Core.PartialStruct(Tuple{Float64, Int64}, Any[Float64, Core.Const(3)])
+│            (sw = Core.getfield(%557, 1))
+│    %559  = Main.FinalProject.dealer_grid_bracket::Core.Const(Main.FinalProject.dealer_grid_bracket)
+│    %560  = previous::UNION{NOTHING, MAIN.FINALPROJECT.DEALERVALUETABLE}
+│    %561  = Base.getproperty(%560, :deviations)::Vector{Float64}
+│    %562  = Main.FinalProject.:*::Core.Const(*)
+│    %563  = d::Float64
+│    %564  = Base.getproperty(problem, :moments)::Main.FinalProject.DealerPairMoments
+│    %565  = Base.getproperty(%564, :phi)::Float64
+│    %566  = (%562)(%563, %565)::Float64
+│    %567  = (%559)(%561, %566)::Tuple{Int64, Float64}
+│    %568  = Base.indexed_iterate(%567, 1)::Core.PartialStruct(Tuple{Int64, Int64}, Any[Int64, Core.Const(2)])
+│            (di_next = Core.getfield(%568, 1))
+│            (@_67 = Core.getfield(%568, 2))
+│    %571  = @_67::Core.Const(2)
+│    %572  = Base.indexed_iterate(%567, 2, %571)::Core.PartialStruct(Tuple{Float64, Int64}, Any[Float64, Core.Const(3)])
+│            (dw = Core.getfield(%572, 1))
+│    %574  = si_next::Int64
+│    %575  = sw::Float64
+│    %576  = di_next::Int64
+│    %577  = dw::Float64
+│    %578  = Core.tuple(%574, %575, %576, %577)::Tuple{Int64, Float64, Int64, Float64}
+│    %579  = brackets::Vector{Tuple{Int64, Float64, Int64, Float64}}
+│    %580  = k@_69::Int64
+│            Base.setindex!(%579, %578, %580)
+│            (@_51 = Base.iterate(%534, %542))
+│    %583  = @_51::UNION{NOTHING, TUPLE{INT64, INT64}}
+│    %584  = (%583 === nothing)::Bool
+│    %585  = Base.not_int(%584)::Bool
+└───         goto #24 if not %585
+23 ─         goto #22
+24 ┄ %588  = Main.FinalProject.eachindex::Core.Const(eachindex)
+│    %589  = postwealth::Vector{Float64}
+│    %590  = (%588)(%589)::Base.OneTo{Int64}
+│            (@_50 = Base.iterate(%590))
+│    %592  = @_50::UNION{NOTHING, TUPLE{INT64, INT64}}
+│    %593  = (%592 === nothing)::Bool
+│    %594  = Base.not_int(%593)::Bool
+└───         goto #36 if not %594
+25 ┄ %596  = @_50::Tuple{Int64, Int64}
+│            (wi@_75 = Core.getfield(%596, 1))
+│    %598  = Core.getfield(%596, 2)::Int64
+│    %599  = Main.FinalProject.:(:)::Core.Const(Colon())
+│    %600  = qmin::Int64
+│    %601  = qmax::Int64
+│    %602  = (%599)(%600, %601)::UnitRange{Int64}
+│            (@_74 = Base.iterate(%602))
+│    %604  = @_74::UNION{NOTHING, TUPLE{INT64, INT64}}
+│    %605  = (%604 === nothing)::Bool
+│    %606  = Base.not_int(%605)::Bool
+└───         goto #34 if not %606
+26 ┄ %608  = wi@_75::Int64
+│            (wi@_79 = %608)
+│    %610  = @_74::Tuple{Int64, Int64}
+│            (q@_77 = Core.getfield(%610, 1))
+│    %612  = Core.getfield(%610, 2)::Int64
+│            (value = 0.0)
+│    %614  = Main.FinalProject.eachindex::Core.Const(eachindex)
+│    %615  = nodes::TUPLE{VARARG{FLOAT64}}
+│    %616  = (%614)(%615)::Base.OneTo{Int64}
+│            (@_76 = Base.iterate(%616))
+│    %618  = @_76::UNION{NOTHING, TUPLE{INT64, INT64}}
+│    %619  = (%618 === nothing)::Bool
+│    %620  = Base.not_int(%619)::Bool
+└───         goto #32 if not %620
+27 ┄         Core.NewvarNode(:(continuation))
+│    %623  = @_76::Tuple{Int64, Int64}
+│            (k@_82 = Core.getfield(%623, 1))
+│    %625  = Core.getfield(%623, 2)::Int64
+│    %626  = Main.FinalProject.:+::Core.Const(+)
+│    %627  = postwealth::Vector{Float64}
+│    %628  = wi@_79::Int64
+│    %629  = Base.getindex(%627, %628)::Float64
+│    %630  = Main.FinalProject.:*::Core.Const(*)
+│    %631  = q@_77::Int64
+│    %632  = carries::Vector{Float64}
+│    %633  = k@_82::Int64
+│    %634  = Base.getindex(%632, %633)::Float64
+│    %635  = (%630)(%631, %634)::Float64
+│            (nextwealth = (%626)(%629, %635))
+│    %637  = Main.FinalProject.:(==)::Core.Const(==)
+│    %638  = h::Int64
+│    %639  = (%637)(%638, 1)::Bool
+└───         goto #29 if not %639
+28 ─ %641  = Main.FinalProject.dealer_utility::Core.Const(Main.FinalProject.dealer_utility)
+│    %642  = nextwealth::Float64
+│    %643  = Base.getproperty(problem, :model)::Main.FinalProject.DealerModelSpec
+│    %644  = Base.getproperty(%643, :utility_epsilon)::Float64
+│            (@_121 = (%641)(%642, %644))
+└───         goto #30
+29 ─ %647  = Main.FinalProject.dealer_value_at_price_gap::Core.Const(Main.FinalProject.dealer_value_at_price_gap)
+│    %648  = previous::UNION{NOTHING, MAIN.FINALPROJECT.DEALERVALUETABLE}
+│    %649  = q@_77::Int64
+│    %650  = nextwealth::Float64
+│    %651  = Core.tuple(%648, %649, %650)::TUPLE{UNION{NOTHING, MAIN.FINALPROJECT.DEALERVALUETABLE}, INT64, FLOAT64}
+│    %652  = brackets::Vector{Tuple{Int64, Float64, Int64, Float64}}
+│    %653  = k@_82::Int64
+│    %654  = Base.getindex(%652, %653)::Tuple{Int64, Float64, Int64, Float64}
+└───         (@_121 = Core._apply_iterate(Base.iterate, %647, %651, %654))
+30 ┄ %656  = @_121::Float64
+│            (continuation = %656)
+│    %658  = Main.FinalProject.:+::Core.Const(+)
+│    %659  = value::Float64
+│    %660  = Main.FinalProject.:*::Core.Const(*)
+│    %661  = weights::TUPLE{VARARG{FLOAT64}}
+│    %662  = k@_82::Int64
+│    %663  = Base.getindex(%661, %662)::Float64
+│    %664  = continuation::Float64
+│    %665  = (%660)(%663, %664)::Float64
+│            (value = (%658)(%659, %665))
+│            (@_76 = Base.iterate(%616, %625))
+│    %668  = @_76::UNION{NOTHING, TUPLE{INT64, INT64}}
+│    %669  = (%668 === nothing)::Bool
+│    %670  = Base.not_int(%669)::Bool
+└───         goto #32 if not %670
+31 ─         goto #27
+32 ┄ %673  = post::Main.FinalProject.DealerValueTable
+│    %674  = Base.getproperty(%673, :values)::Array{Float64, 4}
+│    %675  = value::Float64
+│    %676  = Main.FinalProject.:+::Core.Const(+)
+│    %677  = Main.FinalProject.:-::Core.Const(-)
+│    %678  = q@_77::Int64
+│    %679  = qmin::Int64
+│    %680  = (%677)(%678, %679)::Int64
+│    %681  = (%676)(%680, 1)::Int64
+│    %682  = wi@_79::Int64
+│    %683  = si@_52::Int64
+│    %684  = di@_60::Int64
+│            Base.setindex!(%674, %675, %681, %682, %683, %684)
+│            (@_74 = Base.iterate(%602, %612))
+│    %687  = @_74::UNION{NOTHING, TUPLE{INT64, INT64}}
+│    %688  = (%687 === nothing)::Bool
+│    %689  = Base.not_int(%688)::Bool
+└───         goto #34 if not %689
+33 ─         goto #26
+34 ┄         (@_50 = Base.iterate(%590, %598))
+│    %693  = @_50::UNION{NOTHING, TUPLE{INT64, INT64}}
+│    %694  = (%693 === nothing)::Bool
+│    %695  = Base.not_int(%694)::Bool
+└───         goto #36 if not %695
+35 ─         goto #25
+36 ┄         (@_48 = Base.iterate(%404, %419))
+│    %699  = @_48::UNION{NOTHING, TUPLE{INT64, INT64}}
+│    %700  = (%699 === nothing)::Bool
+│    %701  = Base.not_int(%700)::Bool
+└───         goto #38 if not %701
+37 ─         goto #10
+38 ┄         (@_34 = Base.iterate(%393, %401))
+│    %705  = @_34::UNION{NOTHING, TUPLE{INT64, INT64}}
+│    %706  = (%705 === nothing)::Bool
+│    %707  = Base.not_int(%706)::Bool
+└───         goto #40 if not %707
+39 ─         goto #9
+40 ┄ %710  = Main.FinalProject.:(==)::Core.Const(==)
+│    %711  = h::Int64
+│    %712  = H::Int64
+│    %713  = (%710)(%711, %712)::Bool
+└───         goto #43 if not %713
+41 ─ %715  = post::Main.FinalProject.DealerValueTable
+└───         return %715
+42 ─         Core.Const(:(goto %718))
+43 ┄ %718  = Main.FinalProject.max::Core.Const(max)
+│    %719  = Main.FinalProject.:-::Core.Const(-)
+│    %720  = Base.getproperty(problem, :limit)::Int64
+│    %721  = (%719)(%720)::Int64
+│    %722  = Main.FinalProject.:-::Core.Const(-)
+│    %723  = Main.FinalProject.:-::Core.Const(-)
+│    %724  = block::Int64
+│    %725  = (%723)(qcenter, %724)::Int64
+│    %726  = Main.FinalProject.:*::Core.Const(*)
+│    %727  = elapsed::Int64
+│    %728  = maxfill::Int64
+│    %729  = (%726)(%727, %728)::Int64
+│    %730  = (%722)(%725, %729)::Int64
+│            (vlo = (%718)(%721, %730))
+│    %732  = Main.FinalProject.min::Core.Const(min)
+│    %733  = Base.getproperty(problem, :limit)::Int64
+│    %734  = Main.FinalProject.:+::Core.Const(+)
+│    %735  = block::Int64
+│    %736  = Main.FinalProject.:*::Core.Const(*)
+│    %737  = elapsed::Int64
+│    %738  = maxfill::Int64
+│    %739  = (%736)(%737, %738)::Int64
+│    %740  = (%734)(qcenter, %735, %739)::Int64
+│            (vhi = (%732)(%733, %740))
+│    %742  = Main.FinalProject.DealerValueTable::Core.Const(Main.FinalProject.DealerValueTable)
+│    %743  = vlo::Int64
+│    %744  = wealth::Vector{Float64}
+│    %745  = prices::Vector{Float64}
+│    %746  = deviations::Vector{Float64}
+│    %747  = Main.FinalProject.zeros::Core.Const(zeros)
+│    %748  = Main.FinalProject.:+::Core.Const(+)
+│    %749  = Main.FinalProject.:-::Core.Const(-)
+│    %750  = vhi::Int64
+│    %751  = vlo::Int64
+│    %752  = (%749)(%750, %751)::Int64
+│    %753  = (%748)(%752, 1)::Int64
+│    %754  = Main.FinalProject.length::Core.Const(length)
+│    %755  = deviations::Vector{Float64}
+│    %756  = (%754)(%755)::Int64
+│    %757  = (%747)(%753, wealth_nodes, price_nodes, %756)::Array{Float64, 4}
+│            (current = (%742)(%743, %744, %745, %746, %757))
+│    %759  = Main.FinalProject.eachindex::Core.Const(eachindex)
+│    %760  = deviations::Vector{Float64}
+│    %761  = (%759)(%760)::Base.OneTo{Int64}
+│            (@_33 = Base.iterate(%761))
+│    %763  = @_33::UNION{NOTHING, TUPLE{INT64, INT64}}
+│    %764  = (%763 === nothing)::Bool
+│    %765  = Base.not_int(%764)::Bool
+└───         goto #70 if not %765
+44 ┄ %767  = @_33::Tuple{Int64, Int64}
+│            (di@_84 = Core.getfield(%767, 1))
+│    %769  = Core.getfield(%767, 2)::Int64
+│    %770  = Main.FinalProject.eachindex::Core.Const(eachindex)
+│    %771  = prices::Vector{Float64}
+│    %772  = (%770)(%771)::Base.OneTo{Int64}
+│            (@_83 = Base.iterate(%772))
+│    %774  = @_83::UNION{NOTHING, TUPLE{INT64, INT64}}
+│    %775  = (%774 === nothing)::Bool
+│    %776  = Base.not_int(%775)::Bool
+└───         goto #68 if not %776
+45 ┄ %778  = di@_84::Int64
+│            (di@_97 = %778)
+│    %780  = @_83::Tuple{Int64, Int64}
+│            (si@_95 = Core.getfield(%780, 1))
+│    %782  = Core.getfield(%780, 2)::Int64
+│    %783  = Main.FinalProject.exp::Core.Const(exp)
+│    %784  = prices::Vector{Float64}
+│    %785  = si@_95::Int64
+│    %786  = Base.getindex(%784, %785)::Float64
+│            (S@_96 = (%783)(%786))
+│    %788  = Main.FinalProject.dealer_quote_candidates::Core.Const(Main.FinalProject.dealer_quote_candidates)
+│    %789  = prices::Vector{Float64}
+│    %790  = si@_95::Int64
+│    %791  = Base.getindex(%789, %790)::Float64
+│    %792  = deviations::Vector{Float64}
+│    %793  = di@_97::Int64
+│    %794  = Base.getindex(%792, %793)::Float64
+│    %795  = h::Int64
+│    %796  = (%788)(problem, %791, %794, %795)::Tuple{Vector{Float64}, Vector{Float64}}
+│    %797  = Base.indexed_iterate(%796, 1)::Core.PartialStruct(Tuple{Vector{Float64}, Int64}, Any[Vector{Float64}, Core.Const(2)])
+│            (bids = Core.getfield(%797, 1))
+│            (@_88 = Core.getfield(%797, 2))
+│    %800  = @_88::Core.Const(2)
+│    %801  = Base.indexed_iterate(%796, 2, %800)::Core.PartialStruct(Tuple{Vector{Float64}, Int64}, Any[Vector{Float64}, Core.Const(3)])
+│            (asks = Core.getfield(%801, 1))
+│    %803  = Main.FinalProject.:(var"#199#200")::Core.Const(Main.FinalProject.var"#199#200")
+│    %804  = Core._typeof_captured_variable(problem)::Core.Const(Main.FinalProject.DealerProblem)
+│    %805  = S@_96::Float64
+│    %806  = Core._typeof_captured_variable(%805)::Core.Const(Float64)
+│    %807  = Core.apply_type(%803, %804, %806)::Core.Const(Main.FinalProject.var"#199#200"{Main.FinalProject.DealerProblem, Float64})
+│    %808  = S@_96::Float64
+│            (#197 = %new(%807, problem, %808))
+│    %810  = #197::Main.FinalProject.var"#199#200"{Main.FinalProject.DealerProblem, Float64}
+│    %811  = bids::Vector{Float64}
+│    %812  = Base.Generator(%810, %811)::Base.Generator{Vector{Float64}, Main.FinalProject.var"#199#200"{Main.FinalProject.DealerProblem, Float64}}
+│            (bid_prob = Base.collect(%812))
+│    %814  = Main.FinalProject.:(var"#201#202")::Core.Const(Main.FinalProject.var"#201#202")
+│    %815  = Core._typeof_captured_variable(problem)::Core.Const(Main.FinalProject.DealerProblem)
+│    %816  = S@_96::Float64
+│    %817  = Core._typeof_captured_variable(%816)::Core.Const(Float64)
+│    %818  = Core.apply_type(%814, %815, %817)::Core.Const(Main.FinalProject.var"#201#202"{Main.FinalProject.DealerProblem, Float64})
+│    %819  = S@_96::Float64
+│            (#198 = %new(%818, problem, %819))
+│    %821  = #198::Main.FinalProject.var"#201#202"{Main.FinalProject.DealerProblem, Float64}
+│    %822  = asks::Vector{Float64}
+│    %823  = Base.Generator(%821, %822)::Base.Generator{Vector{Float64}, Main.FinalProject.var"#201#202"{Main.FinalProject.DealerProblem, Float64}}
+│            (ask_prob = Base.collect(%823))
+│    %825  = Main.FinalProject.zeros::Core.Const(zeros)
+│    %826  = Main.FinalProject.length::Core.Const(length)
+│    %827  = bids::Vector{Float64}
+│    %828  = (%826)(%827)::Int64
+│    %829  = (%825)(%828)::Vector{Float64}
+│    %830  = Main.FinalProject.zeros::Core.Const(zeros)
+│    %831  = Main.FinalProject.length::Core.Const(length)
+│    %832  = asks::Vector{Float64}
+│    %833  = (%831)(%832)::Int64
+│    %834  = (%830)(%833)::Vector{Float64}
+│            (bv = %829)
+│            (av = %834)
+│    %837  = Main.FinalProject.eachindex::Core.Const(eachindex)
+│    %838  = wealth::Vector{Float64}
+│    %839  = (%837)(%838)::Base.OneTo{Int64}
+│            (@_85 = Base.iterate(%839))
+│    %841  = @_85::UNION{NOTHING, TUPLE{INT64, INT64}}
+│    %842  = (%841 === nothing)::Bool
+│    %843  = Base.not_int(%842)::Bool
+└───         goto #66 if not %843
+46 ┄ %845  = @_85::Tuple{Int64, Int64}
+│            (wi@_99 = Core.getfield(%845, 1))
+│    %847  = Core.getfield(%845, 2)::Int64
+│    %848  = Main.FinalProject.:(:)::Core.Const(Colon())
+│    %849  = vlo::Int64
+│    %850  = vhi::Int64
+│    %851  = (%848)(%849, %850)::UnitRange{Int64}
+│            (@_98 = Base.iterate(%851))
+│    %853  = @_98::UNION{NOTHING, TUPLE{INT64, INT64}}
+│    %854  = (%853 === nothing)::Bool
+│    %855  = Base.not_int(%854)::Bool
+└───         goto #64 if not %855
+47 ┄ %857  = wi@_99::Int64
+│            Core.NewvarNode(:(@_100))
+│            Core.NewvarNode(:(increment))
+│            (wi@_106 = %857)
+│    %861  = @_98::Tuple{Int64, Int64}
+│            (q@_105 = Core.getfield(%861, 1))
+│    %863  = Core.getfield(%861, 2)::Int64
+│    %864  = wealth::Vector{Float64}
+│    %865  = wi@_106::Int64
+│            (w = Base.getindex(%864, %865))
+│    %867  = Main.FinalProject.dealer_wealth_value::Core.Const(Main.FinalProject.dealer_wealth_value)
+│    %868  = post::Main.FinalProject.DealerValueTable
+│    %869  = q@_105::Int64
+│    %870  = w::Float64
+│    %871  = si@_95::Int64
+│    %872  = di@_97::Int64
+│            (baseline = (%867)(%868, %869, %870, %871, %872))
+│    %874  = bids::Vector{Float64}
+│    %875  = bid_prob::Vector{Float64}
+│    %876  = bv::Vector{Float64}
+│    %877  = Core.tuple(1, %874, %875, %876)::Core.PartialStruct(Tuple{Int64, Vector{Float64}, Vector{Float64}, Vector{Float64}}, Any[Core.Const(1), Vector{Float64}, Vector{Float64}, Vector{Float64}])
+│    %878  = asks::Vector{Float64}
+│    %879  = ask_prob::Vector{Float64}
+│    %880  = av::Vector{Float64}
+│    %881  = Core.tuple(-1, %878, %879, %880)::Core.PartialStruct(Tuple{Int64, Vector{Float64}, Vector{Float64}, Vector{Float64}}, Any[Core.Const(-1), Vector{Float64}, Vector{Float64}, Vector{Float64}])
+│    %882  = Core.tuple(%877, %881)::Core.PartialStruct(Tuple{Tuple{Int64, Vector{Float64}, Vector{Float64}, Vector{Float64}}, Tuple{Int64, Vector{Float64}, Vector{Float64}, Vector{Float64}}}, Any[Core.PartialStruct(Tuple{Int64, Vector{Float64}, Vector{Float64}, Vector{Float64}}, Any[Core.Const(1), Vector{Float64}, Vector{Float64}, Vector{Float64}]), Core.PartialStruct(Tuple{Int64, Vector{Float64}, Vector{Float64}, Vector{Float64}}, Any[Core.Const(-1), Vector{Float64}, Vector{Float64}, Vector{Float64}])])
+│            (@_101 = Base.iterate(%882))
+│    %884  = @_101::Core.PartialStruct(Tuple{Tuple{Int64, Vector{Float64}, Vector{Float64}, Vector{Float64}}, Int64}, Any[Core.PartialStruct(Tuple{Int64, Vector{Float64}, Vector{Float64}, Vector{Float64}}, Any[Core.Const(1), Vector{Float64}, Vector{Float64}, Vector{Float64}]), Core.Const(2)])
+│    %885  = (%884 === nothing)::Core.Const(false)
+│    %886  = Base.not_int(%885)::Core.Const(true)
+└───         goto #62 if not %886
+48 ┄         Core.NewvarNode(:(@_107))
+│            Core.NewvarNode(:(outcomes))
+│    %890  = @_101::Tuple{Tuple{Int64, Vector{Float64}, Vector{Float64}, Vector{Float64}}, Int64}
+│    %891  = Core.getfield(%890, 1)::Tuple{Int64, Vector{Float64}, Vector{Float64}, Vector{Float64}}
+│    %892  = Base.indexed_iterate(%891, 1)::Core.PartialStruct(Tuple{Int64, Int64}, Any[Int64, Core.Const(2)])
+│            (side = Core.getfield(%892, 1))
+│            (@_108 = Core.getfield(%892, 2))
+│    %895  = @_108::Core.Const(2)
+│    %896  = Base.indexed_iterate(%891, 2, %895)::Core.PartialStruct(Tuple{Vector{Float64}, Int64}, Any[Vector{Float64}, Core.Const(3)])
+│            (priceside = Core.getfield(%896, 1))
+│            (@_108 = Core.getfield(%896, 2))
+│    %899  = @_108::Core.Const(3)
+│    %900  = Base.indexed_iterate(%891, 3, %899)::Core.PartialStruct(Tuple{Vector{Float64}, Int64}, Any[Vector{Float64}, Core.Const(4)])
+│            (probabilities = Core.getfield(%900, 1))
+│            (@_108 = Core.getfield(%900, 2))
+│    %903  = @_108::Core.Const(4)
+│    %904  = Base.indexed_iterate(%891, 4, %903)::Core.PartialStruct(Tuple{Vector{Float64}, Int64}, Any[Vector{Float64}, Core.Const(5)])
+│            (valueside = Core.getfield(%904, 1))
+│    %906  = Core.getfield(%890, 2)::Int64
+│    %907  = Main.FinalProject.:>::Core.Const(>)
+│    %908  = side::Int64
+│    %909  = (%907)(%908, 0)::Bool
+└───         goto #50 if not %909
+49 ─         (@_122 = Base.getproperty(problem, :bids))
+└───         goto #51
+50 ─         (@_122 = Base.getproperty(problem, :asks))
+51 ┄ %914  = @_122::Vector{Main.FinalProject.DealerFillDistribution}
+│    %915  = Main.FinalProject.:+::Core.Const(+)
+│    %916  = q@_105::Int64
+│    %917  = Base.getproperty(problem, :limit)::Int64
+│    %918  = (%915)(%916, %917, 1)::Int64
+│            (outcomes = Base.getindex(%914, %918))
+│    %920  = Main.FinalProject.eachindex::Core.Const(eachindex)
+│    %921  = priceside::Vector{Float64}
+│    %922  = (%920)(%921)::Base.OneTo{Int64}
+│            (@_107 = Base.iterate(%922))
+│    %924  = @_107::UNION{NOTHING, TUPLE{INT64, INT64}}
+│    %925  = (%924 === nothing)::Bool
+│    %926  = Base.not_int(%925)::Bool
+└───         goto #60 if not %926
+52 ┄ %928  = @_107::Tuple{Int64, Int64}
+│            (a = Core.getfield(%928, 1))
+│    %930  = Core.getfield(%928, 2)::Int64
+│            (increment = 0.0)
+│    %932  = Main.FinalProject.eachindex::Core.Const(eachindex)
+│    %933  = outcomes::Main.FinalProject.DealerFillDistribution
+│    %934  = Base.getproperty(%933, :ticks)::Vector{Int64}
+│    %935  = (%932)(%934)::Base.OneTo{Int64}
+│            (@_114 = Base.iterate(%935))
+│    %937  = @_114::UNION{NOTHING, TUPLE{INT64, INT64}}
+│    %938  = (%937 === nothing)::Bool
+│    %939  = Base.not_int(%938)::Bool
+└───         goto #58 if not %939
+53 ┄         Core.NewvarNode(:(gain))
+│    %942  = @_114::Tuple{Int64, Int64}
+│            (f = Core.getfield(%942, 1))
+│    %944  = Core.getfield(%942, 2)::Int64
+│    %945  = outcomes::Main.FinalProject.DealerFillDistribution
+│    %946  = Base.getproperty(%945, :ticks)::Vector{Int64}
+│    %947  = f::Int64
+│            (quantity = Base.getindex(%946, %947))
+│    %949  = Main.FinalProject.:/::Core.Const(/)
+│    %950  = Main.FinalProject.:*::Core.Const(*)
+│    %951  = quantity::Int64
+│    %952  = Base.getproperty(problem, :quantity_tick)::Float64
+│    %953  = Main.FinalProject.:>::Core.Const(>)
+│    %954  = side::Int64
+│    %955  = (%953)(%954, 0)::Bool
+└───         goto #55 if not %955
+54 ─ %957  = Main.FinalProject.:-::Core.Const(-)
+│    %958  = S@_96::Float64
+│    %959  = Main.FinalProject.:*::Core.Const(*)
+│    %960  = Main.FinalProject.:+::Core.Const(+)
+│    %961  = fee::Float64
+│    %962  = (%960)(1, %961)::Float64
+│    %963  = priceside::Vector{Float64}
+│    %964  = a::Int64
+│    %965  = Base.getindex(%963, %964)::Float64
+│    %966  = (%959)(%962, %965)::Float64
+│            (@_123 = (%957)(%958, %966))
+└───         goto #56
+55 ─ %969  = Main.FinalProject.:-::Core.Const(-)
+│    %970  = Main.FinalProject.:*::Core.Const(*)
+│    %971  = Main.FinalProject.:-::Core.Const(-)
+│    %972  = fee::Float64
+│    %973  = (%971)(1, %972)::Float64
+│    %974  = priceside::Vector{Float64}
+│    %975  = a::Int64
+│    %976  = Base.getindex(%974, %975)::Float64
+│    %977  = (%970)(%973, %976)::Float64
+│    %978  = S@_96::Float64
+└───         (@_123 = (%969)(%977, %978))
+56 ┄ %980  = @_123::Float64
+│    %981  = (%950)(%951, %952, %980)::Float64
+│    %982  = Base.getproperty(problem, :capital)::Float64
+│            (gain = (%949)(%981, %982))
+│    %984  = Main.FinalProject.:+::Core.Const(+)
+│    %985  = increment::Float64
+│    %986  = Main.FinalProject.:*::Core.Const(*)
+│    %987  = outcomes::Main.FinalProject.DealerFillDistribution
+│    %988  = Base.getproperty(%987, :probabilities)::Vector{Float64}
+│    %989  = f::Int64
+│    %990  = Base.getindex(%988, %989)::Float64
+│    %991  = Main.FinalProject.:-::Core.Const(-)
+│    %992  = Main.FinalProject.dealer_wealth_value::Core.Const(Main.FinalProject.dealer_wealth_value)
+│    %993  = post::Main.FinalProject.DealerValueTable
+│    %994  = Main.FinalProject.:+::Core.Const(+)
+│    %995  = q@_105::Int64
+│    %996  = Main.FinalProject.:*::Core.Const(*)
+│    %997  = side::Int64
+│    %998  = quantity::Int64
+│    %999  = (%996)(%997, %998)::Int64
+│    %1000 = (%994)(%995, %999)::Int64
+│    %1001 = Main.FinalProject.:+::Core.Const(+)
+│    %1002 = w::Float64
+│    %1003 = gain::Float64
+│    %1004 = (%1001)(%1002, %1003)::Float64
+│    %1005 = si@_95::Int64
+│    %1006 = di@_97::Int64
+│    %1007 = (%992)(%993, %1000, %1004, %1005, %1006)::Float64
+│    %1008 = baseline::Float64
+│    %1009 = (%991)(%1007, %1008)::Float64
+│    %1010 = (%986)(%990, %1009)::Float64
+│            (increment = (%984)(%985, %1010))
+│            (@_114 = Base.iterate(%935, %944))
+│    %1013 = @_114::UNION{NOTHING, TUPLE{INT64, INT64}}
+│    %1014 = (%1013 === nothing)::Bool
+│    %1015 = Base.not_int(%1014)::Bool
+└───         goto #58 if not %1015
+57 ─         goto #53
+58 ┄ %1018 = Main.FinalProject.:*::Core.Const(*)
+│    %1019 = probabilities::Vector{Float64}
+│    %1020 = a::Int64
+│    %1021 = Base.getindex(%1019, %1020)::Float64
+│    %1022 = increment::Float64
+│    %1023 = (%1018)(%1021, %1022)::Float64
+│    %1024 = valueside::Vector{Float64}
+│    %1025 = a::Int64
+│            Base.setindex!(%1024, %1023, %1025)
+│            (@_107 = Base.iterate(%922, %930))
+│    %1028 = @_107::UNION{NOTHING, TUPLE{INT64, INT64}}
+│    %1029 = (%1028 === nothing)::Bool
+│    %1030 = Base.not_int(%1029)::Bool
+└───         goto #60 if not %1030
+59 ─         goto #52
+60 ┄         (@_101 = Base.iterate(%882, %906))
+│    %1034 = @_101::UNION{NOTHING, TUPLE{TUPLE{INT64, VECTOR{FLOAT64}, VECTOR{FLOAT64}, VECTOR{FLOAT64}}, INT64}}
+│    %1035 = (%1034 === nothing)::Bool
+│    %1036 = Base.not_int(%1035)::Bool
+└───         goto #62 if not %1036
+61 ─         goto #48
+62 ┄ %1039 = Main.FinalProject.dealer_best_pair::Core.Const(Main.FinalProject.dealer_best_pair)
+│    %1040 = bids::Vector{Float64}
+│    %1041 = bv::Vector{Float64}
+│    %1042 = asks::Vector{Float64}
+│    %1043 = av::Vector{Float64}
+│    %1044 = (%1039)(%1040, %1041, %1042, %1043)::Tuple{Int64, Int64, Float64}
+│    %1045 = Base.indexed_iterate(%1044, 1)::Core.PartialStruct(Tuple{Int64, Int64}, Any[Int64, Core.Const(2)])
+│            Core.getfield(%1045, 1)
+│            (@_100 = Core.getfield(%1045, 2))
+│    %1048 = @_100::Core.Const(2)
+│    %1049 = Base.indexed_iterate(%1044, 2, %1048)::Core.PartialStruct(Tuple{Int64, Int64}, Any[Int64, Core.Const(3)])
+│            Core.getfield(%1049, 1)
+│            (@_100 = Core.getfield(%1049, 2))
+│    %1052 = @_100::Core.Const(3)
+│    %1053 = Base.indexed_iterate(%1044, 3, %1052)::Core.PartialStruct(Tuple{Float64, Int64}, Any[Float64, Core.Const(4)])
+│            (increment = Core.getfield(%1053, 1))
+│    %1055 = Main.FinalProject.:+::Core.Const(+)
+│    %1056 = baseline::Float64
+│    %1057 = increment::Float64
+│    %1058 = (%1055)(%1056, %1057)::Float64
+│    %1059 = current::Main.FinalProject.DealerValueTable
+│    %1060 = Base.getproperty(%1059, :values)::Array{Float64, 4}
+│    %1061 = Main.FinalProject.:+::Core.Const(+)
+│    %1062 = Main.FinalProject.:-::Core.Const(-)
+│    %1063 = q@_105::Int64
+│    %1064 = vlo::Int64
+│    %1065 = (%1062)(%1063, %1064)::Int64
+│    %1066 = (%1061)(%1065, 1)::Int64
+│    %1067 = wi@_106::Int64
+│    %1068 = si@_95::Int64
+│    %1069 = di@_97::Int64
+│            Base.setindex!(%1060, %1058, %1066, %1067, %1068, %1069)
+│            (@_98 = Base.iterate(%851, %863))
+│    %1072 = @_98::UNION{NOTHING, TUPLE{INT64, INT64}}
+│    %1073 = (%1072 === nothing)::Bool
+│    %1074 = Base.not_int(%1073)::Bool
+└───         goto #64 if not %1074
+63 ─         goto #47
+64 ┄         (@_85 = Base.iterate(%839, %847))
+│    %1078 = @_85::UNION{NOTHING, TUPLE{INT64, INT64}}
+│    %1079 = (%1078 === nothing)::Bool
+│    %1080 = Base.not_int(%1079)::Bool
+└───         goto #66 if not %1080
+65 ─         goto #46
+66 ┄         (@_83 = Base.iterate(%772, %782))
+│    %1084 = @_83::UNION{NOTHING, TUPLE{INT64, INT64}}
+│    %1085 = (%1084 === nothing)::Bool
+│    %1086 = Base.not_int(%1085)::Bool
+└───         goto #68 if not %1086
+67 ─         goto #45
+68 ┄         (@_33 = Base.iterate(%761, %769))
+│    %1090 = @_33::UNION{NOTHING, TUPLE{INT64, INT64}}
+│    %1091 = (%1090 === nothing)::Bool
+│    %1092 = Base.not_int(%1091)::Bool
+└───         goto #70 if not %1092
+69 ─         goto #44
+70 ┄ %1095 = current::Main.FinalProject.DealerValueTable
+│            (previous = %1095)
+│            (@_13 = Base.iterate(%245, %266))
+│    %1098 = @_13::UNION{NOTHING, TUPLE{INT64, INT64}}
+│    %1099 = (%1098 === nothing)::Bool
+│    %1100 = Base.not_int(%1099)::Bool
+└───         goto #72 if not %1100
+71 ─         goto #5
+72 ┄ %1103 = Main.FinalProject.error::Core.Const(error)
+│            (%1103)("unreachable dealer horizon")
+└───         Core.Const(:(return %1104))
+

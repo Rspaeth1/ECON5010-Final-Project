@@ -1,0 +1,4 @@
+IV moment check mean=1.8412636568885646e-5 analytic=1.8400000000000027e-5 standard_error=5.500834982071152e-8
+Coupled mean absolute market errors coarse=1.8590601241306182e-5 medium=1.1074784787957389e-5
+Test Summary:                       |  Pass  Total   Time
+Exchange and simulation regressions | 67818  67818  36.8s

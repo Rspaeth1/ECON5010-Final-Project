@@ -1,0 +1,90 @@
+# exact source text
+[exchange]
+taker_fee_rate = 0.001
+maker_fee_rate = 0.0005
+
+[time]
+reporting_horizon_ticks = 1440.0
+parameter_horizon_ticks = 525600.0
+tick_duration_seconds = 60.0
+
+[output]
+write_substep_csv = false
+
+[latency]
+group_order = ["dealer", "liquidity", "informed", "arbitrageur"]
+mode = "fixed"
+
+[flow]
+arbitrageur_limit = 200.0
+liquidity_probability = 0.48
+liquidity_min_size = 1
+liquidity_max_size = 3
+liquidity_volume_distribution = "uniform"
+informed_enabled = true
+liquidity_limit = "unlimited"
+informed_lookahead = 1
+informed_limit = 200
+
+[dealer]
+sigma = 0.8
+quote_quantity = 10.0
+k = 1.35
+gamma = 0.06
+horizon = 4.0
+limit = 200
+
+[book]
+price_tick = 0.01
+quantity_tick = 1.0
+
+[run]
+seed = 5010
+periods = 3
+
+[fundamentals]
+max_substep = 0.05
+jump_rate = 36792.0
+model = "project_garch_ito"
+initial_price = 100.0
+log_growth = 52.56
+jump_up_probability = 0.5
+jump_magnitude_mean = 2.0
+jump_scale = 0.01
+
+    [[fundamentals.factors]]
+    weight = 1.0
+    omega = 0.21023999999999998
+    alpha = 0.05
+    id = "common_1"
+    drift = 0.0
+    zeta = 0.052559999999999996
+    eta = 0.01
+    beta = 0.9
+    [[fundamentals.factors]]
+    weight = 0.5
+    omega = 0.10511999999999999
+    alpha = 0.05
+    id = "common_2"
+    drift = 0.0
+    zeta = 0.026279999999999998
+    eta = 0.005
+    beta = 0.9
+
+[[pairs]]
+retention_probability = 0.0
+correction_1 = 21024.0
+correction_2 = 21024.0
+initial_gap = 0.0
+initial_price_1 = 100.0
+hedge_ratio = 1.0
+id = "pair_a"
+loading_1 = 1.0
+residual_model = "constant"
+initial_price_2 = 105.0
+residual_sigma_1 = 1.0874741376235115
+residual_sigma_2 = 1.0874741376235115
+loading_2 = 0.8
+
+[margin]
+unlimited = true

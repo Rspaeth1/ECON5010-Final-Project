@@ -1,0 +1,6 @@
+time,asset,incoming_side,quantity,price,buyer,seller,buyer_fee,seller_fee,buyer_inventory_before,buyer_inventory_after,seller_inventory_before,seller_inventory_after
+0,1,1,1.0,100.86,liquidity_1,dealer_1,0.1,0.05,0.0,1.0,0.0,-1.0
+1,1,-1,1.0,100.2,dealer_1,liquidity_1,0.05,0.1,-1.0,0.0,1.0,0.0
+2,1,1,1.0,101.88,liquidity_1,dealer_1,0.1,0.05,0.0,1.0,0.0,-1.0
+3,1,1,1.0,100.67,liquidity_1,dealer_1,0.1,0.05,1.0,2.0,-1.0,-2.0
+3,2,-1,1.0,103.83,dealer_2,liquidity_2,0.05,0.1,0.0,1.0,0.0,-1.0

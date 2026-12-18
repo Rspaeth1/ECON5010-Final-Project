@@ -1,0 +1,119 @@
+# Source horizon units preserve the previous per-tick model; these are not calibrated annual values.
+[time]
+tick_duration_seconds = 60.0
+parameter_horizon_ticks = 525600.0
+reporting_horizon_ticks = 525600.0
+
+# Fees are fractions of each fill's notional and apply equally to every account.
+[exchange]
+maker_fee_rate = 0.0005
+taker_fee_rate = 0.001
+
+[run]
+periods = 480
+seed = 5010
+
+# Inspection exports are optional; simulation calculations always use the full numerical mesh.
+[output]
+write_substep_csv = false
+plot_max_points = 5000  # Per-line display budget; zero plots every point.
+
+[fundamentals]
+model = "project_garch_ito"
+initial_price = 100.0
+log_growth = 52.56
+max_substep = 0.016667
+jump_rate = 36792.0
+jump_up_probability = 0.5
+jump_magnitude_mean = 2.0
+jump_scale = 0.01
+
+[[fundamentals.factors]]
+id = "common_1"
+weight = 1.0
+drift = 0.0
+omega = 0.21023999999999998
+alpha = 0.05
+beta = 0.90
+eta = 0.01
+zeta = 0.052559999999999996
+
+[[fundamentals.factors]]
+id = "common_2"
+weight = 0.5
+drift = 0.0
+omega = 0.10511999999999999
+alpha = 0.05
+beta = 0.90
+eta = 0.005
+zeta = 0.026279999999999998
+
+[[fundamentals.factors]]
+id = "common_3"
+weight = 0.5
+drift = 0.0
+omega = 0.42047999999999996
+alpha = 0.05
+beta = 0.90
+eta = 0.02
+zeta = 0.036792000000000005
+
+[dealer]
+gamma = 0.06
+sigma = 0.80
+k = 1.35
+horizon = 4.0
+limit = 24
+
+[book]
+depth = 1
+price_tick = 0.01
+quantity_tick = 1.0
+
+[flow]
+liquidity_probability = 1.0
+liquidity_min_size = 1
+liquidity_max_size = 3
+liquidity_price_distribution = "uniform"
+liquidity_volume_distribution = "uniform"
+liquidity_limit = 48
+informed_limit = 24
+informed_lookahead = 1
+
+[margin]
+unlimited = true
+
+[latency]
+mode = "fixed"
+group_order = ["dealer", "liquidity", "informed", "arbitrageur"]
+
+[[pairs]]
+id = "pair_a"
+initial_price_1 = 100.0
+initial_price_2 = 105.0
+hedge_ratio = 1.0
+loading_1 = 1.0  # Asset 1 coefficient on aggregate market dL
+loading_2 = 0.8  # Asset 2 coefficient on aggregate market dL
+correction_1 = 21024.0
+correction_2 = 21024.0
+residual_model = "constant"
+residual_sigma_1 = 1.0874741376235115
+residual_sigma_2 = 1.0874741376235115
+initial_gap = 0.0
+retention_probability = 0.0
+
+[[pairs]]
+id = "pair_b"
+initial_price_1 = 115.0
+initial_price_2 = 92.0
+hedge_ratio = 1.5
+loading_1 = 0.9  # Asset 1 coefficient on aggregate market dL
+loading_2 = 0.5  # Asset 2 coefficient on aggregate market dL
+correction_1 = 31536.0
+correction_2 = 21024.0
+residual_model = "constant"
+residual_sigma_1 = 1.4499655168313486
+residual_sigma_2 = 1.0874741376235115
+initial_gap = 0.0
+retention_probability = 0.0
+

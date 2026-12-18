@@ -1,0 +1,2 @@
+time,market_price,market_log_price,diffusion_variance_rate,jump_variance_rate,total_variance_rate,conditional_diffusion_iv,numerical_diffusion_iv,realized_jump_variation,net_jump_return,diffusion_variance_rate_per_horizon,jump_variance_rate_per_horizon,total_variance_rate_per_horizon
+0,100.00000000000004,4.605170185988092,2.9250000000000037e-5,4.2000000000000004e-5,7.125000000000004e-5,2.925000000000004e-5,0.0,0.0,0.0,15.373800000000019,22.075200000000002,37.44900000000002

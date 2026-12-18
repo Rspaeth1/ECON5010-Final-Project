@@ -1,0 +1,24 @@
+[[runs]]
+agent_allocated_bytes = 23834631
+agent_seconds = 0.0362281
+draw_allocated_bytes = 25447613
+draw_retained_bytes = 20040864
+draw_seconds = 0.0180015
+fills = 14842
+intervals = 216250
+path_retained_bytes = 69614724
+reference_allocated_bytes = 71698774
+reference_seconds = 0.0537148
+ticks = 3600
+[[runs]]
+agent_allocated_bytes = 291759039
+agent_seconds = 0.6736391
+draw_allocated_bytes = 323134865
+draw_retained_bytes = 246936938
+draw_seconds = 0.2381896
+fills = 180742
+intervals = 2594963
+path_retained_bytes = 841316790
+reference_allocated_bytes = 859856176
+reference_seconds = 0.6764881
+ticks = 43200

@@ -1,0 +1,3 @@
+Integrated latency export artifacts: .cache/tick_latency/integration\jl_mqkqHQ
+Test Summary:                                                       | Pass  Total   Time
+Per-tick rank exports use actual schedules and unequal asset counts |  666    666  27.4s

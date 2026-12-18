@@ -1,0 +1,1811 @@
+IV moment check mean=1.0146397430765505e-5 analytic=1.0150684931506861e-5 standard_error=1.282423938528643e-8
+Coupled mean absolute market errors coarse=1.392210114949055e-5 medium=8.123323619189845e-6
+Threshold search refines prices before using compulsory fallback: Test Failed at C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\mandatory_quoting.jl:98
+  Expression: selected.bid_fill_probability >= 0.45 && selected.ask_fill_probability >= 0.45
+
+Stacktrace:
+ [1] top-level scope
+   @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\mandatory_quoting.jl:84
+ [2] macro expansion
+   @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:1777 [inlined]
+ [3] macro expansion
+   @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\mandatory_quoting.jl:98 [inlined]
+ [4] macro expansion
+   @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:680 [inlined]
+Threshold search refines prices before using compulsory fallback: Test Failed at C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\mandatory_quoting.jl:99
+  Expression: !(selected.bid_threshold_conflict) && !(selected.ask_threshold_conflict)
+
+Stacktrace:
+ [1] top-level scope
+   @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\mandatory_quoting.jl:84
+ [2] macro expansion
+   @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:1777 [inlined]
+ [3] macro expansion
+   @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\mandatory_quoting.jl:99 [inlined]
+ [4] macro expansion
+   @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:680 [inlined]
+CARA elimination, exact monetary gains, joint factorization and common posterior action: Test Failed at C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:73
+  Expression: ≈(eu, factored, atol = 2.0e-14)
+   Evaluated: -26.99004392549152 ≈ -26.9900439254916 (atol=2.0e-14)
+
+Stacktrace:
+ [1] top-level scope
+   @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:61
+ [2] macro expansion
+   @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:1777 [inlined]
+ [3] macro expansion
+   @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:73 [inlined]
+ [4] macro expansion
+   @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:680 [inlined]
+CARA elimination, exact monetary gains, joint factorization and common posterior action: Test Failed at C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:73
+  Expression: ≈(eu, factored, atol = 2.0e-14)
+   Evaluated: -26.950541109905416 ≈ -26.950541109905483 (atol=2.0e-14)
+
+Stacktrace:
+ [1] top-level scope
+   @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:61
+ [2] macro expansion
+   @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:1777 [inlined]
+ [3] macro expansion
+   @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:73 [inlined]
+ [4] macro expansion
+   @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:680 [inlined]
+CARA elimination, exact monetary gains, joint factorization and common posterior action: Test Failed at C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:73
+  Expression: ≈(eu, factored, atol = 2.0e-14)
+   Evaluated: -27.051522464817992 ≈ -27.051522464818067 (atol=2.0e-14)
+
+Stacktrace:
+ [1] top-level scope
+   @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:61
+ [2] macro expansion
+   @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:1777 [inlined]
+ [3] macro expansion
+   @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:73 [inlined]
+ [4] macro expansion
+   @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:680 [inlined]
+CARA elimination, exact monetary gains, joint factorization and common posterior action: Test Failed at C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:73
+  Expression: ≈(eu, factored, atol = 2.0e-14)
+   Evaluated: -27.01201964923188 ≈ -27.01201964923194 (atol=2.0e-14)
+
+Stacktrace:
+ [1] top-level scope
+   @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:61
+ [2] macro expansion
+   @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:1777 [inlined]
+ [3] macro expansion
+   @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:73 [inlined]
+ [4] macro expansion
+   @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:680 [inlined]
+CARA elimination, exact monetary gains, joint factorization and common posterior action: Test Failed at C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:77
+  Expression: ≈(-(expm1(-P / p.capital + F.dealer_pair_log_loss(I, ib, ia))), maximum(expected), atol = 2.0e-14)
+   Evaluated: -26.950541109905483 ≈ -26.950541109905416 (atol=2.0e-14)
+
+Stacktrace:
+ [1] top-level scope
+   @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:61
+ [2] macro expansion
+   @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:1777 [inlined]
+ [3] macro expansion
+   @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:77 [inlined]
+ [4] macro expansion
+   @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:680 [inlined]
+CARA elimination, exact monetary gains, joint factorization and common posterior action: Test Failed at C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:73
+  Expression: ≈(eu, factored, atol = 2.0e-14)
+   Evaluated: -27.009169936536825 ≈ -27.009169936536775 (atol=2.0e-14)
+
+Stacktrace:
+ [1] top-level scope
+   @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:61
+ [2] macro expansion
+   @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:1777 [inlined]
+ [3] macro expansion
+   @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:73 [inlined]
+ [4] macro expansion
+   @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:680 [inlined]
+CARA elimination, exact monetary gains, joint factorization and common posterior action: Test Failed at C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:73
+  Expression: ≈(eu, factored, atol = 2.0e-14)
+   Evaluated: -26.947138075782753 ≈ -26.947138075782693 (atol=2.0e-14)
+
+Stacktrace:
+ [1] top-level scope
+   @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:61
+ [2] macro expansion
+   @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:1777 [inlined]
+ [3] macro expansion
+   @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:73 [inlined]
+ [4] macro expansion
+   @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:680 [inlined]
+CARA elimination, exact monetary gains, joint factorization and common posterior action: Test Failed at C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:73
+  Expression: ≈(eu, factored, atol = 2.0e-14)
+   Evaluated: -27.04833999864179 ≈ -27.04833999864174 (atol=2.0e-14)
+
+Stacktrace:
+ [1] top-level scope
+   @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:61
+ [2] macro expansion
+   @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:1777 [inlined]
+ [3] macro expansion
+   @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:73 [inlined]
+ [4] macro expansion
+   @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:680 [inlined]
+CARA elimination, exact monetary gains, joint factorization and common posterior action: Test Failed at C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:73
+  Expression: ≈(eu, factored, atol = 2.0e-14)
+   Evaluated: -26.98630813788771 ≈ -26.98630813788764 (atol=2.0e-14)
+
+Stacktrace:
+ [1] top-level scope
+   @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:61
+ [2] macro expansion
+   @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:1777 [inlined]
+ [3] macro expansion
+   @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:73 [inlined]
+ [4] macro expansion
+   @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:680 [inlined]
+CARA elimination, exact monetary gains, joint factorization and common posterior action: Test Failed at C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:77
+  Expression: ≈(-(expm1(-P / p.capital + F.dealer_pair_log_loss(I, ib, ia))), maximum(expected), atol = 2.0e-14)
+   Evaluated: -26.947138075782693 ≈ -26.947138075782753 (atol=2.0e-14)
+
+Stacktrace:
+ [1] top-level scope
+   @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:61
+ [2] macro expansion
+   @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:1777 [inlined]
+ [3] macro expansion
+   @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:77 [inlined]
+ [4] macro expansion
+   @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:680 [inlined]
+CARA elimination, exact monetary gains, joint factorization and common posterior action: Test Failed at C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:93
+  Expression: last(errors) < first(errors) && last(errors) < 0.001
+
+Stacktrace:
+ [1] top-level scope
+   @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:61
+ [2] macro expansion
+   @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:1777 [inlined]
+ [3] macro expansion
+   @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:93 [inlined]
+ [4] macro expansion
+   @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:680 [inlined]
+CARA two-stage absolute utility errors=[0.00014829539181742237, 0.00014844914365658244, 0.0001484177944486491]
+KL sufficient statistics, constrained batch reference, causality and missing observations: Error During Test at C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:130
+  Test threw exception
+  Expression: est.variance ≈ ((cc - 2 * dot(t, b)) + dot(t, A * t) + spec.reference_weight * (ref.innovation_variance + dot(t, ref.state_covariance * t))) / (98 + spec.reference_weight)
+  UndefVarError: `dot` not defined in `Main`
+  Suggestion: check for spelling errors or missing imports.
+  Hint: a global variable of this name also exists in LinearAlgebra.
+  Stacktrace:
+   [1] top-level scope
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:112
+   [2] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:1777 [inlined]
+   [3] macro expansion
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:130 [inlined]
+   [4] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:677 [inlined]
+KL sufficient statistics, constrained batch reference, causality and missing observations: Error During Test at C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:140
+  Test threw exception
+  Expression: objective(collect(t)) <= objective(trial) + 1.0e-10
+  UndefVarError: `dot` not defined in `Main`
+  Suggestion: check for spelling errors or missing imports.
+  Hint: a global variable of this name also exists in LinearAlgebra.
+  Stacktrace:
+   [1] (::var"#objective#objective##0"{Vector{Float64}, Matrix{Float64}})(x::Vector{Float64})
+     @ Main C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:137
+   [2] top-level scope
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:112
+   [3] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:1777 [inlined]
+   [4] macro expansion
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:140 [inlined]
+   [5] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:677 [inlined]
+KL sufficient statistics, constrained batch reference, causality and missing observations: Error During Test at C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:140
+  Test threw exception
+  Expression: objective(collect(t)) <= objective(trial) + 1.0e-10
+  UndefVarError: `dot` not defined in `Main`
+  Suggestion: check for spelling errors or missing imports.
+  Hint: a global variable of this name also exists in LinearAlgebra.
+  Stacktrace:
+   [1] (::var"#objective#objective##0"{Vector{Float64}, Matrix{Float64}})(x::Vector{Float64})
+     @ Main C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:137
+   [2] top-level scope
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:112
+   [3] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:1777 [inlined]
+   [4] macro expansion
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:140 [inlined]
+   [5] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:677 [inlined]
+KL sufficient statistics, constrained batch reference, causality and missing observations: Error During Test at C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:140
+  Test threw exception
+  Expression: objective(collect(t)) <= objective(trial) + 1.0e-10
+  UndefVarError: `dot` not defined in `Main`
+  Suggestion: check for spelling errors or missing imports.
+  Hint: a global variable of this name also exists in LinearAlgebra.
+  Stacktrace:
+   [1] (::var"#objective#objective##0"{Vector{Float64}, Matrix{Float64}})(x::Vector{Float64})
+     @ Main C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:137
+   [2] top-level scope
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:112
+   [3] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:1777 [inlined]
+   [4] macro expansion
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:140 [inlined]
+   [5] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:677 [inlined]
+KL sufficient statistics, constrained batch reference, causality and missing observations: Error During Test at C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:140
+  Test threw exception
+  Expression: objective(collect(t)) <= objective(trial) + 1.0e-10
+  UndefVarError: `dot` not defined in `Main`
+  Suggestion: check for spelling errors or missing imports.
+  Hint: a global variable of this name also exists in LinearAlgebra.
+  Stacktrace:
+   [1] (::var"#objective#objective##0"{Vector{Float64}, Matrix{Float64}})(x::Vector{Float64})
+     @ Main C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:137
+   [2] top-level scope
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:112
+   [3] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:1777 [inlined]
+   [4] macro expansion
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:140 [inlined]
+   [5] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:677 [inlined]
+KL sufficient statistics, constrained batch reference, causality and missing observations: Error During Test at C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:140
+  Test threw exception
+  Expression: objective(collect(t)) <= objective(trial) + 1.0e-10
+  UndefVarError: `dot` not defined in `Main`
+  Suggestion: check for spelling errors or missing imports.
+  Hint: a global variable of this name also exists in LinearAlgebra.
+  Stacktrace:
+   [1] (::var"#objective#objective##0"{Vector{Float64}, Matrix{Float64}})(x::Vector{Float64})
+     @ Main C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:137
+   [2] top-level scope
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:112
+   [3] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:1777 [inlined]
+   [4] macro expansion
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:140 [inlined]
+   [5] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:677 [inlined]
+KL sufficient statistics, constrained batch reference, causality and missing observations: Error During Test at C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:140
+  Test threw exception
+  Expression: objective(collect(t)) <= objective(trial) + 1.0e-10
+  UndefVarError: `dot` not defined in `Main`
+  Suggestion: check for spelling errors or missing imports.
+  Hint: a global variable of this name also exists in LinearAlgebra.
+  Stacktrace:
+   [1] (::var"#objective#objective##0"{Vector{Float64}, Matrix{Float64}})(x::Vector{Float64})
+     @ Main C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:137
+   [2] top-level scope
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:112
+   [3] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:1777 [inlined]
+   [4] macro expansion
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:140 [inlined]
+   [5] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:677 [inlined]
+KL sufficient statistics, constrained batch reference, causality and missing observations: Error During Test at C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:140
+  Test threw exception
+  Expression: objective(collect(t)) <= objective(trial) + 1.0e-10
+  UndefVarError: `dot` not defined in `Main`
+  Suggestion: check for spelling errors or missing imports.
+  Hint: a global variable of this name also exists in LinearAlgebra.
+  Stacktrace:
+   [1] (::var"#objective#objective##0"{Vector{Float64}, Matrix{Float64}})(x::Vector{Float64})
+     @ Main C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:137
+   [2] top-level scope
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:112
+   [3] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:1777 [inlined]
+   [4] macro expansion
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:140 [inlined]
+   [5] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:677 [inlined]
+KL sufficient statistics, constrained batch reference, causality and missing observations: Error During Test at C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:140
+  Test threw exception
+  Expression: objective(collect(t)) <= objective(trial) + 1.0e-10
+  UndefVarError: `dot` not defined in `Main`
+  Suggestion: check for spelling errors or missing imports.
+  Hint: a global variable of this name also exists in LinearAlgebra.
+  Stacktrace:
+   [1] (::var"#objective#objective##0"{Vector{Float64}, Matrix{Float64}})(x::Vector{Float64})
+     @ Main C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:137
+   [2] top-level scope
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:112
+   [3] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:1777 [inlined]
+   [4] macro expansion
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:140 [inlined]
+   [5] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:677 [inlined]
+KL sufficient statistics, constrained batch reference, causality and missing observations: Error During Test at C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:140
+  Test threw exception
+  Expression: objective(collect(t)) <= objective(trial) + 1.0e-10
+  UndefVarError: `dot` not defined in `Main`
+  Suggestion: check for spelling errors or missing imports.
+  Hint: a global variable of this name also exists in LinearAlgebra.
+  Stacktrace:
+   [1] (::var"#objective#objective##0"{Vector{Float64}, Matrix{Float64}})(x::Vector{Float64})
+     @ Main C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:137
+   [2] top-level scope
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:112
+   [3] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:1777 [inlined]
+   [4] macro expansion
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:140 [inlined]
+   [5] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:677 [inlined]
+KL sufficient statistics, constrained batch reference, causality and missing observations: Error During Test at C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:140
+  Test threw exception
+  Expression: objective(collect(t)) <= objective(trial) + 1.0e-10
+  UndefVarError: `dot` not defined in `Main`
+  Suggestion: check for spelling errors or missing imports.
+  Hint: a global variable of this name also exists in LinearAlgebra.
+  Stacktrace:
+   [1] (::var"#objective#objective##0"{Vector{Float64}, Matrix{Float64}})(x::Vector{Float64})
+     @ Main C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:137
+   [2] top-level scope
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:112
+   [3] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:1777 [inlined]
+   [4] macro expansion
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:140 [inlined]
+   [5] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:677 [inlined]
+KL sufficient statistics, constrained batch reference, causality and missing observations: Error During Test at C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:140
+  Test threw exception
+  Expression: objective(collect(t)) <= objective(trial) + 1.0e-10
+  UndefVarError: `dot` not defined in `Main`
+  Suggestion: check for spelling errors or missing imports.
+  Hint: a global variable of this name also exists in LinearAlgebra.
+  Stacktrace:
+   [1] (::var"#objective#objective##0"{Vector{Float64}, Matrix{Float64}})(x::Vector{Float64})
+     @ Main C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:137
+   [2] top-level scope
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:112
+   [3] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:1777 [inlined]
+   [4] macro expansion
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:140 [inlined]
+   [5] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:677 [inlined]
+KL sufficient statistics, constrained batch reference, causality and missing observations: Error During Test at C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:140
+  Test threw exception
+  Expression: objective(collect(t)) <= objective(trial) + 1.0e-10
+  UndefVarError: `dot` not defined in `Main`
+  Suggestion: check for spelling errors or missing imports.
+  Hint: a global variable of this name also exists in LinearAlgebra.
+  Stacktrace:
+   [1] (::var"#objective#objective##0"{Vector{Float64}, Matrix{Float64}})(x::Vector{Float64})
+     @ Main C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:137
+   [2] top-level scope
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:112
+   [3] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:1777 [inlined]
+   [4] macro expansion
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:140 [inlined]
+   [5] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:677 [inlined]
+KL sufficient statistics, constrained batch reference, causality and missing observations: Error During Test at C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:140
+  Test threw exception
+  Expression: objective(collect(t)) <= objective(trial) + 1.0e-10
+  UndefVarError: `dot` not defined in `Main`
+  Suggestion: check for spelling errors or missing imports.
+  Hint: a global variable of this name also exists in LinearAlgebra.
+  Stacktrace:
+   [1] (::var"#objective#objective##0"{Vector{Float64}, Matrix{Float64}})(x::Vector{Float64})
+     @ Main C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:137
+   [2] top-level scope
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:112
+   [3] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:1777 [inlined]
+   [4] macro expansion
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:140 [inlined]
+   [5] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:677 [inlined]
+KL sufficient statistics, constrained batch reference, causality and missing observations: Error During Test at C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:140
+  Test threw exception
+  Expression: objective(collect(t)) <= objective(trial) + 1.0e-10
+  UndefVarError: `dot` not defined in `Main`
+  Suggestion: check for spelling errors or missing imports.
+  Hint: a global variable of this name also exists in LinearAlgebra.
+  Stacktrace:
+   [1] (::var"#objective#objective##0"{Vector{Float64}, Matrix{Float64}})(x::Vector{Float64})
+     @ Main C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:137
+   [2] top-level scope
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:112
+   [3] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:1777 [inlined]
+   [4] macro expansion
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:140 [inlined]
+   [5] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:677 [inlined]
+KL sufficient statistics, constrained batch reference, causality and missing observations: Error During Test at C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:140
+  Test threw exception
+  Expression: objective(collect(t)) <= objective(trial) + 1.0e-10
+  UndefVarError: `dot` not defined in `Main`
+  Suggestion: check for spelling errors or missing imports.
+  Hint: a global variable of this name also exists in LinearAlgebra.
+  Stacktrace:
+   [1] (::var"#objective#objective##0"{Vector{Float64}, Matrix{Float64}})(x::Vector{Float64})
+     @ Main C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:137
+   [2] top-level scope
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:112
+   [3] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:1777 [inlined]
+   [4] macro expansion
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:140 [inlined]
+   [5] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:677 [inlined]
+KL sufficient statistics, constrained batch reference, causality and missing observations: Error During Test at C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:140
+  Test threw exception
+  Expression: objective(collect(t)) <= objective(trial) + 1.0e-10
+  UndefVarError: `dot` not defined in `Main`
+  Suggestion: check for spelling errors or missing imports.
+  Hint: a global variable of this name also exists in LinearAlgebra.
+  Stacktrace:
+   [1] (::var"#objective#objective##0"{Vector{Float64}, Matrix{Float64}})(x::Vector{Float64})
+     @ Main C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:137
+   [2] top-level scope
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:112
+   [3] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:1777 [inlined]
+   [4] macro expansion
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:140 [inlined]
+   [5] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:677 [inlined]
+KL sufficient statistics, constrained batch reference, causality and missing observations: Error During Test at C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:140
+  Test threw exception
+  Expression: objective(collect(t)) <= objective(trial) + 1.0e-10
+  UndefVarError: `dot` not defined in `Main`
+  Suggestion: check for spelling errors or missing imports.
+  Hint: a global variable of this name also exists in LinearAlgebra.
+  Stacktrace:
+   [1] (::var"#objective#objective##0"{Vector{Float64}, Matrix{Float64}})(x::Vector{Float64})
+     @ Main C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:137
+   [2] top-level scope
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:112
+   [3] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:1777 [inlined]
+   [4] macro expansion
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:140 [inlined]
+   [5] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:677 [inlined]
+KL sufficient statistics, constrained batch reference, causality and missing observations: Error During Test at C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:140
+  Test threw exception
+  Expression: objective(collect(t)) <= objective(trial) + 1.0e-10
+  UndefVarError: `dot` not defined in `Main`
+  Suggestion: check for spelling errors or missing imports.
+  Hint: a global variable of this name also exists in LinearAlgebra.
+  Stacktrace:
+   [1] (::var"#objective#objective##0"{Vector{Float64}, Matrix{Float64}})(x::Vector{Float64})
+     @ Main C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:137
+   [2] top-level scope
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:112
+   [3] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:1777 [inlined]
+   [4] macro expansion
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:140 [inlined]
+   [5] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:677 [inlined]
+KL sufficient statistics, constrained batch reference, causality and missing observations: Error During Test at C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:140
+  Test threw exception
+  Expression: objective(collect(t)) <= objective(trial) + 1.0e-10
+  UndefVarError: `dot` not defined in `Main`
+  Suggestion: check for spelling errors or missing imports.
+  Hint: a global variable of this name also exists in LinearAlgebra.
+  Stacktrace:
+   [1] (::var"#objective#objective##0"{Vector{Float64}, Matrix{Float64}})(x::Vector{Float64})
+     @ Main C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:137
+   [2] top-level scope
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:112
+   [3] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:1777 [inlined]
+   [4] macro expansion
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:140 [inlined]
+   [5] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:677 [inlined]
+KL sufficient statistics, constrained batch reference, causality and missing observations: Error During Test at C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:140
+  Test threw exception
+  Expression: objective(collect(t)) <= objective(trial) + 1.0e-10
+  UndefVarError: `dot` not defined in `Main`
+  Suggestion: check for spelling errors or missing imports.
+  Hint: a global variable of this name also exists in LinearAlgebra.
+  Stacktrace:
+   [1] (::var"#objective#objective##0"{Vector{Float64}, Matrix{Float64}})(x::Vector{Float64})
+     @ Main C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:137
+   [2] top-level scope
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:112
+   [3] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:1777 [inlined]
+   [4] macro expansion
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:140 [inlined]
+   [5] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:677 [inlined]
+KL sufficient statistics, constrained batch reference, causality and missing observations: Error During Test at C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:140
+  Test threw exception
+  Expression: objective(collect(t)) <= objective(trial) + 1.0e-10
+  UndefVarError: `dot` not defined in `Main`
+  Suggestion: check for spelling errors or missing imports.
+  Hint: a global variable of this name also exists in LinearAlgebra.
+  Stacktrace:
+   [1] (::var"#objective#objective##0"{Vector{Float64}, Matrix{Float64}})(x::Vector{Float64})
+     @ Main C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:137
+   [2] top-level scope
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:112
+   [3] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:1777 [inlined]
+   [4] macro expansion
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:140 [inlined]
+   [5] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:677 [inlined]
+KL sufficient statistics, constrained batch reference, causality and missing observations: Error During Test at C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:140
+  Test threw exception
+  Expression: objective(collect(t)) <= objective(trial) + 1.0e-10
+  UndefVarError: `dot` not defined in `Main`
+  Suggestion: check for spelling errors or missing imports.
+  Hint: a global variable of this name also exists in LinearAlgebra.
+  Stacktrace:
+   [1] (::var"#objective#objective##0"{Vector{Float64}, Matrix{Float64}})(x::Vector{Float64})
+     @ Main C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:137
+   [2] top-level scope
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:112
+   [3] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:1777 [inlined]
+   [4] macro expansion
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:140 [inlined]
+   [5] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:677 [inlined]
+KL sufficient statistics, constrained batch reference, causality and missing observations: Error During Test at C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:140
+  Test threw exception
+  Expression: objective(collect(t)) <= objective(trial) + 1.0e-10
+  UndefVarError: `dot` not defined in `Main`
+  Suggestion: check for spelling errors or missing imports.
+  Hint: a global variable of this name also exists in LinearAlgebra.
+  Stacktrace:
+   [1] (::var"#objective#objective##0"{Vector{Float64}, Matrix{Float64}})(x::Vector{Float64})
+     @ Main C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:137
+   [2] top-level scope
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:112
+   [3] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:1777 [inlined]
+   [4] macro expansion
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:140 [inlined]
+   [5] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:677 [inlined]
+KL sufficient statistics, constrained batch reference, causality and missing observations: Error During Test at C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:140
+  Test threw exception
+  Expression: objective(collect(t)) <= objective(trial) + 1.0e-10
+  UndefVarError: `dot` not defined in `Main`
+  Suggestion: check for spelling errors or missing imports.
+  Hint: a global variable of this name also exists in LinearAlgebra.
+  Stacktrace:
+   [1] (::var"#objective#objective##0"{Vector{Float64}, Matrix{Float64}})(x::Vector{Float64})
+     @ Main C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:137
+   [2] top-level scope
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:112
+   [3] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:1777 [inlined]
+   [4] macro expansion
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:140 [inlined]
+   [5] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:677 [inlined]
+KL sufficient statistics, constrained batch reference, causality and missing observations: Error During Test at C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:140
+  Test threw exception
+  Expression: objective(collect(t)) <= objective(trial) + 1.0e-10
+  UndefVarError: `dot` not defined in `Main`
+  Suggestion: check for spelling errors or missing imports.
+  Hint: a global variable of this name also exists in LinearAlgebra.
+  Stacktrace:
+   [1] (::var"#objective#objective##0"{Vector{Float64}, Matrix{Float64}})(x::Vector{Float64})
+     @ Main C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:137
+   [2] top-level scope
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:112
+   [3] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:1777 [inlined]
+   [4] macro expansion
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:140 [inlined]
+   [5] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:677 [inlined]
+KL sufficient statistics, constrained batch reference, causality and missing observations: Error During Test at C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:140
+  Test threw exception
+  Expression: objective(collect(t)) <= objective(trial) + 1.0e-10
+  UndefVarError: `dot` not defined in `Main`
+  Suggestion: check for spelling errors or missing imports.
+  Hint: a global variable of this name also exists in LinearAlgebra.
+  Stacktrace:
+   [1] (::var"#objective#objective##0"{Vector{Float64}, Matrix{Float64}})(x::Vector{Float64})
+     @ Main C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:137
+   [2] top-level scope
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:112
+   [3] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:1777 [inlined]
+   [4] macro expansion
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:140 [inlined]
+   [5] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:677 [inlined]
+KL sufficient statistics, constrained batch reference, causality and missing observations: Error During Test at C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:140
+  Test threw exception
+  Expression: objective(collect(t)) <= objective(trial) + 1.0e-10
+  UndefVarError: `dot` not defined in `Main`
+  Suggestion: check for spelling errors or missing imports.
+  Hint: a global variable of this name also exists in LinearAlgebra.
+  Stacktrace:
+   [1] (::var"#objective#objective##0"{Vector{Float64}, Matrix{Float64}})(x::Vector{Float64})
+     @ Main C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:137
+   [2] top-level scope
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:112
+   [3] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:1777 [inlined]
+   [4] macro expansion
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:140 [inlined]
+   [5] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:677 [inlined]
+KL sufficient statistics, constrained batch reference, causality and missing observations: Error During Test at C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:140
+  Test threw exception
+  Expression: objective(collect(t)) <= objective(trial) + 1.0e-10
+  UndefVarError: `dot` not defined in `Main`
+  Suggestion: check for spelling errors or missing imports.
+  Hint: a global variable of this name also exists in LinearAlgebra.
+  Stacktrace:
+   [1] (::var"#objective#objective##0"{Vector{Float64}, Matrix{Float64}})(x::Vector{Float64})
+     @ Main C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:137
+   [2] top-level scope
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:112
+   [3] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:1777 [inlined]
+   [4] macro expansion
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:140 [inlined]
+   [5] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:677 [inlined]
+KL sufficient statistics, constrained batch reference, causality and missing observations: Error During Test at C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:140
+  Test threw exception
+  Expression: objective(collect(t)) <= objective(trial) + 1.0e-10
+  UndefVarError: `dot` not defined in `Main`
+  Suggestion: check for spelling errors or missing imports.
+  Hint: a global variable of this name also exists in LinearAlgebra.
+  Stacktrace:
+   [1] (::var"#objective#objective##0"{Vector{Float64}, Matrix{Float64}})(x::Vector{Float64})
+     @ Main C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:137
+   [2] top-level scope
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:112
+   [3] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:1777 [inlined]
+   [4] macro expansion
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:140 [inlined]
+   [5] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:677 [inlined]
+KL sufficient statistics, constrained batch reference, causality and missing observations: Error During Test at C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:140
+  Test threw exception
+  Expression: objective(collect(t)) <= objective(trial) + 1.0e-10
+  UndefVarError: `dot` not defined in `Main`
+  Suggestion: check for spelling errors or missing imports.
+  Hint: a global variable of this name also exists in LinearAlgebra.
+  Stacktrace:
+   [1] (::var"#objective#objective##0"{Vector{Float64}, Matrix{Float64}})(x::Vector{Float64})
+     @ Main C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:137
+   [2] top-level scope
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:112
+   [3] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:1777 [inlined]
+   [4] macro expansion
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:140 [inlined]
+   [5] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:677 [inlined]
+KL sufficient statistics, constrained batch reference, causality and missing observations: Error During Test at C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:140
+  Test threw exception
+  Expression: objective(collect(t)) <= objective(trial) + 1.0e-10
+  UndefVarError: `dot` not defined in `Main`
+  Suggestion: check for spelling errors or missing imports.
+  Hint: a global variable of this name also exists in LinearAlgebra.
+  Stacktrace:
+   [1] (::var"#objective#objective##0"{Vector{Float64}, Matrix{Float64}})(x::Vector{Float64})
+     @ Main C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:137
+   [2] top-level scope
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:112
+   [3] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:1777 [inlined]
+   [4] macro expansion
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:140 [inlined]
+   [5] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:677 [inlined]
+KL sufficient statistics, constrained batch reference, causality and missing observations: Error During Test at C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:140
+  Test threw exception
+  Expression: objective(collect(t)) <= objective(trial) + 1.0e-10
+  UndefVarError: `dot` not defined in `Main`
+  Suggestion: check for spelling errors or missing imports.
+  Hint: a global variable of this name also exists in LinearAlgebra.
+  Stacktrace:
+   [1] (::var"#objective#objective##0"{Vector{Float64}, Matrix{Float64}})(x::Vector{Float64})
+     @ Main C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:137
+   [2] top-level scope
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:112
+   [3] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:1777 [inlined]
+   [4] macro expansion
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:140 [inlined]
+   [5] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:677 [inlined]
+KL sufficient statistics, constrained batch reference, causality and missing observations: Error During Test at C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:140
+  Test threw exception
+  Expression: objective(collect(t)) <= objective(trial) + 1.0e-10
+  UndefVarError: `dot` not defined in `Main`
+  Suggestion: check for spelling errors or missing imports.
+  Hint: a global variable of this name also exists in LinearAlgebra.
+  Stacktrace:
+   [1] (::var"#objective#objective##0"{Vector{Float64}, Matrix{Float64}})(x::Vector{Float64})
+     @ Main C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:137
+   [2] top-level scope
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:112
+   [3] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:1777 [inlined]
+   [4] macro expansion
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:140 [inlined]
+   [5] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:677 [inlined]
+KL sufficient statistics, constrained batch reference, causality and missing observations: Error During Test at C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:140
+  Test threw exception
+  Expression: objective(collect(t)) <= objective(trial) + 1.0e-10
+  UndefVarError: `dot` not defined in `Main`
+  Suggestion: check for spelling errors or missing imports.
+  Hint: a global variable of this name also exists in LinearAlgebra.
+  Stacktrace:
+   [1] (::var"#objective#objective##0"{Vector{Float64}, Matrix{Float64}})(x::Vector{Float64})
+     @ Main C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:137
+   [2] top-level scope
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:112
+   [3] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:1777 [inlined]
+   [4] macro expansion
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:140 [inlined]
+   [5] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:677 [inlined]
+KL sufficient statistics, constrained batch reference, causality and missing observations: Error During Test at C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:140
+  Test threw exception
+  Expression: objective(collect(t)) <= objective(trial) + 1.0e-10
+  UndefVarError: `dot` not defined in `Main`
+  Suggestion: check for spelling errors or missing imports.
+  Hint: a global variable of this name also exists in LinearAlgebra.
+  Stacktrace:
+   [1] (::var"#objective#objective##0"{Vector{Float64}, Matrix{Float64}})(x::Vector{Float64})
+     @ Main C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:137
+   [2] top-level scope
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:112
+   [3] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:1777 [inlined]
+   [4] macro expansion
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:140 [inlined]
+   [5] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:677 [inlined]
+KL sufficient statistics, constrained batch reference, causality and missing observations: Error During Test at C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:140
+  Test threw exception
+  Expression: objective(collect(t)) <= objective(trial) + 1.0e-10
+  UndefVarError: `dot` not defined in `Main`
+  Suggestion: check for spelling errors or missing imports.
+  Hint: a global variable of this name also exists in LinearAlgebra.
+  Stacktrace:
+   [1] (::var"#objective#objective##0"{Vector{Float64}, Matrix{Float64}})(x::Vector{Float64})
+     @ Main C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:137
+   [2] top-level scope
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:112
+   [3] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:1777 [inlined]
+   [4] macro expansion
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:140 [inlined]
+   [5] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:677 [inlined]
+KL sufficient statistics, constrained batch reference, causality and missing observations: Error During Test at C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:140
+  Test threw exception
+  Expression: objective(collect(t)) <= objective(trial) + 1.0e-10
+  UndefVarError: `dot` not defined in `Main`
+  Suggestion: check for spelling errors or missing imports.
+  Hint: a global variable of this name also exists in LinearAlgebra.
+  Stacktrace:
+   [1] (::var"#objective#objective##0"{Vector{Float64}, Matrix{Float64}})(x::Vector{Float64})
+     @ Main C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:137
+   [2] top-level scope
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:112
+   [3] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:1777 [inlined]
+   [4] macro expansion
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:140 [inlined]
+   [5] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:677 [inlined]
+KL sufficient statistics, constrained batch reference, causality and missing observations: Error During Test at C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:140
+  Test threw exception
+  Expression: objective(collect(t)) <= objective(trial) + 1.0e-10
+  UndefVarError: `dot` not defined in `Main`
+  Suggestion: check for spelling errors or missing imports.
+  Hint: a global variable of this name also exists in LinearAlgebra.
+  Stacktrace:
+   [1] (::var"#objective#objective##0"{Vector{Float64}, Matrix{Float64}})(x::Vector{Float64})
+     @ Main C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:137
+   [2] top-level scope
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:112
+   [3] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:1777 [inlined]
+   [4] macro expansion
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:140 [inlined]
+   [5] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:677 [inlined]
+KL sufficient statistics, constrained batch reference, causality and missing observations: Error During Test at C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:140
+  Test threw exception
+  Expression: objective(collect(t)) <= objective(trial) + 1.0e-10
+  UndefVarError: `dot` not defined in `Main`
+  Suggestion: check for spelling errors or missing imports.
+  Hint: a global variable of this name also exists in LinearAlgebra.
+  Stacktrace:
+   [1] (::var"#objective#objective##0"{Vector{Float64}, Matrix{Float64}})(x::Vector{Float64})
+     @ Main C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:137
+   [2] top-level scope
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:112
+   [3] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:1777 [inlined]
+   [4] macro expansion
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:140 [inlined]
+   [5] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:677 [inlined]
+KL sufficient statistics, constrained batch reference, causality and missing observations: Error During Test at C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:140
+  Test threw exception
+  Expression: objective(collect(t)) <= objective(trial) + 1.0e-10
+  UndefVarError: `dot` not defined in `Main`
+  Suggestion: check for spelling errors or missing imports.
+  Hint: a global variable of this name also exists in LinearAlgebra.
+  Stacktrace:
+   [1] (::var"#objective#objective##0"{Vector{Float64}, Matrix{Float64}})(x::Vector{Float64})
+     @ Main C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:137
+   [2] top-level scope
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:112
+   [3] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:1777 [inlined]
+   [4] macro expansion
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:140 [inlined]
+   [5] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:677 [inlined]
+KL sufficient statistics, constrained batch reference, causality and missing observations: Error During Test at C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:140
+  Test threw exception
+  Expression: objective(collect(t)) <= objective(trial) + 1.0e-10
+  UndefVarError: `dot` not defined in `Main`
+  Suggestion: check for spelling errors or missing imports.
+  Hint: a global variable of this name also exists in LinearAlgebra.
+  Stacktrace:
+   [1] (::var"#objective#objective##0"{Vector{Float64}, Matrix{Float64}})(x::Vector{Float64})
+     @ Main C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:137
+   [2] top-level scope
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:112
+   [3] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:1777 [inlined]
+   [4] macro expansion
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:140 [inlined]
+   [5] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:677 [inlined]
+KL sufficient statistics, constrained batch reference, causality and missing observations: Error During Test at C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:140
+  Test threw exception
+  Expression: objective(collect(t)) <= objective(trial) + 1.0e-10
+  UndefVarError: `dot` not defined in `Main`
+  Suggestion: check for spelling errors or missing imports.
+  Hint: a global variable of this name also exists in LinearAlgebra.
+  Stacktrace:
+   [1] (::var"#objective#objective##0"{Vector{Float64}, Matrix{Float64}})(x::Vector{Float64})
+     @ Main C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:137
+   [2] top-level scope
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:112
+   [3] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:1777 [inlined]
+   [4] macro expansion
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:140 [inlined]
+   [5] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:677 [inlined]
+KL sufficient statistics, constrained batch reference, causality and missing observations: Error During Test at C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:140
+  Test threw exception
+  Expression: objective(collect(t)) <= objective(trial) + 1.0e-10
+  UndefVarError: `dot` not defined in `Main`
+  Suggestion: check for spelling errors or missing imports.
+  Hint: a global variable of this name also exists in LinearAlgebra.
+  Stacktrace:
+   [1] (::var"#objective#objective##0"{Vector{Float64}, Matrix{Float64}})(x::Vector{Float64})
+     @ Main C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:137
+   [2] top-level scope
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:112
+   [3] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:1777 [inlined]
+   [4] macro expansion
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:140 [inlined]
+   [5] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:677 [inlined]
+KL sufficient statistics, constrained batch reference, causality and missing observations: Error During Test at C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:140
+  Test threw exception
+  Expression: objective(collect(t)) <= objective(trial) + 1.0e-10
+  UndefVarError: `dot` not defined in `Main`
+  Suggestion: check for spelling errors or missing imports.
+  Hint: a global variable of this name also exists in LinearAlgebra.
+  Stacktrace:
+   [1] (::var"#objective#objective##0"{Vector{Float64}, Matrix{Float64}})(x::Vector{Float64})
+     @ Main C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:137
+   [2] top-level scope
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:112
+   [3] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:1777 [inlined]
+   [4] macro expansion
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:140 [inlined]
+   [5] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:677 [inlined]
+KL sufficient statistics, constrained batch reference, causality and missing observations: Error During Test at C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:140
+  Test threw exception
+  Expression: objective(collect(t)) <= objective(trial) + 1.0e-10
+  UndefVarError: `dot` not defined in `Main`
+  Suggestion: check for spelling errors or missing imports.
+  Hint: a global variable of this name also exists in LinearAlgebra.
+  Stacktrace:
+   [1] (::var"#objective#objective##0"{Vector{Float64}, Matrix{Float64}})(x::Vector{Float64})
+     @ Main C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:137
+   [2] top-level scope
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:112
+   [3] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:1777 [inlined]
+   [4] macro expansion
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:140 [inlined]
+   [5] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:677 [inlined]
+KL sufficient statistics, constrained batch reference, causality and missing observations: Error During Test at C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:140
+  Test threw exception
+  Expression: objective(collect(t)) <= objective(trial) + 1.0e-10
+  UndefVarError: `dot` not defined in `Main`
+  Suggestion: check for spelling errors or missing imports.
+  Hint: a global variable of this name also exists in LinearAlgebra.
+  Stacktrace:
+   [1] (::var"#objective#objective##0"{Vector{Float64}, Matrix{Float64}})(x::Vector{Float64})
+     @ Main C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:137
+   [2] top-level scope
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:112
+   [3] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:1777 [inlined]
+   [4] macro expansion
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:140 [inlined]
+   [5] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:677 [inlined]
+KL sufficient statistics, constrained batch reference, causality and missing observations: Error During Test at C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:140
+  Test threw exception
+  Expression: objective(collect(t)) <= objective(trial) + 1.0e-10
+  UndefVarError: `dot` not defined in `Main`
+  Suggestion: check for spelling errors or missing imports.
+  Hint: a global variable of this name also exists in LinearAlgebra.
+  Stacktrace:
+   [1] (::var"#objective#objective##0"{Vector{Float64}, Matrix{Float64}})(x::Vector{Float64})
+     @ Main C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:137
+   [2] top-level scope
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:112
+   [3] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:1777 [inlined]
+   [4] macro expansion
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:140 [inlined]
+   [5] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:677 [inlined]
+KL sufficient statistics, constrained batch reference, causality and missing observations: Error During Test at C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:140
+  Test threw exception
+  Expression: objective(collect(t)) <= objective(trial) + 1.0e-10
+  UndefVarError: `dot` not defined in `Main`
+  Suggestion: check for spelling errors or missing imports.
+  Hint: a global variable of this name also exists in LinearAlgebra.
+  Stacktrace:
+   [1] (::var"#objective#objective##0"{Vector{Float64}, Matrix{Float64}})(x::Vector{Float64})
+     @ Main C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:137
+   [2] top-level scope
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:112
+   [3] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:1777 [inlined]
+   [4] macro expansion
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:140 [inlined]
+   [5] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:677 [inlined]
+KL sufficient statistics, constrained batch reference, causality and missing observations: Error During Test at C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:140
+  Test threw exception
+  Expression: objective(collect(t)) <= objective(trial) + 1.0e-10
+  UndefVarError: `dot` not defined in `Main`
+  Suggestion: check for spelling errors or missing imports.
+  Hint: a global variable of this name also exists in LinearAlgebra.
+  Stacktrace:
+   [1] (::var"#objective#objective##0"{Vector{Float64}, Matrix{Float64}})(x::Vector{Float64})
+     @ Main C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:137
+   [2] top-level scope
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:112
+   [3] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:1777 [inlined]
+   [4] macro expansion
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:140 [inlined]
+   [5] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:677 [inlined]
+KL sufficient statistics, constrained batch reference, causality and missing observations: Error During Test at C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:140
+  Test threw exception
+  Expression: objective(collect(t)) <= objective(trial) + 1.0e-10
+  UndefVarError: `dot` not defined in `Main`
+  Suggestion: check for spelling errors or missing imports.
+  Hint: a global variable of this name also exists in LinearAlgebra.
+  Stacktrace:
+   [1] (::var"#objective#objective##0"{Vector{Float64}, Matrix{Float64}})(x::Vector{Float64})
+     @ Main C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:137
+   [2] top-level scope
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:112
+   [3] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:1777 [inlined]
+   [4] macro expansion
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:140 [inlined]
+   [5] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:677 [inlined]
+KL sufficient statistics, constrained batch reference, causality and missing observations: Error During Test at C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:140
+  Test threw exception
+  Expression: objective(collect(t)) <= objective(trial) + 1.0e-10
+  UndefVarError: `dot` not defined in `Main`
+  Suggestion: check for spelling errors or missing imports.
+  Hint: a global variable of this name also exists in LinearAlgebra.
+  Stacktrace:
+   [1] (::var"#objective#objective##0"{Vector{Float64}, Matrix{Float64}})(x::Vector{Float64})
+     @ Main C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:137
+   [2] top-level scope
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:112
+   [3] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:1777 [inlined]
+   [4] macro expansion
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:140 [inlined]
+   [5] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:677 [inlined]
+KL sufficient statistics, constrained batch reference, causality and missing observations: Error During Test at C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:140
+  Test threw exception
+  Expression: objective(collect(t)) <= objective(trial) + 1.0e-10
+  UndefVarError: `dot` not defined in `Main`
+  Suggestion: check for spelling errors or missing imports.
+  Hint: a global variable of this name also exists in LinearAlgebra.
+  Stacktrace:
+   [1] (::var"#objective#objective##0"{Vector{Float64}, Matrix{Float64}})(x::Vector{Float64})
+     @ Main C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:137
+   [2] top-level scope
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:112
+   [3] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:1777 [inlined]
+   [4] macro expansion
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:140 [inlined]
+   [5] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:677 [inlined]
+KL sufficient statistics, constrained batch reference, causality and missing observations: Error During Test at C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:140
+  Test threw exception
+  Expression: objective(collect(t)) <= objective(trial) + 1.0e-10
+  UndefVarError: `dot` not defined in `Main`
+  Suggestion: check for spelling errors or missing imports.
+  Hint: a global variable of this name also exists in LinearAlgebra.
+  Stacktrace:
+   [1] (::var"#objective#objective##0"{Vector{Float64}, Matrix{Float64}})(x::Vector{Float64})
+     @ Main C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:137
+   [2] top-level scope
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:112
+   [3] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:1777 [inlined]
+   [4] macro expansion
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:140 [inlined]
+   [5] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:677 [inlined]
+KL sufficient statistics, constrained batch reference, causality and missing observations: Error During Test at C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:140
+  Test threw exception
+  Expression: objective(collect(t)) <= objective(trial) + 1.0e-10
+  UndefVarError: `dot` not defined in `Main`
+  Suggestion: check for spelling errors or missing imports.
+  Hint: a global variable of this name also exists in LinearAlgebra.
+  Stacktrace:
+   [1] (::var"#objective#objective##0"{Vector{Float64}, Matrix{Float64}})(x::Vector{Float64})
+     @ Main C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:137
+   [2] top-level scope
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:112
+   [3] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:1777 [inlined]
+   [4] macro expansion
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:140 [inlined]
+   [5] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:677 [inlined]
+KL sufficient statistics, constrained batch reference, causality and missing observations: Error During Test at C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:140
+  Test threw exception
+  Expression: objective(collect(t)) <= objective(trial) + 1.0e-10
+  UndefVarError: `dot` not defined in `Main`
+  Suggestion: check for spelling errors or missing imports.
+  Hint: a global variable of this name also exists in LinearAlgebra.
+  Stacktrace:
+   [1] (::var"#objective#objective##0"{Vector{Float64}, Matrix{Float64}})(x::Vector{Float64})
+     @ Main C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:137
+   [2] top-level scope
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:112
+   [3] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:1777 [inlined]
+   [4] macro expansion
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:140 [inlined]
+   [5] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:677 [inlined]
+KL sufficient statistics, constrained batch reference, causality and missing observations: Error During Test at C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:140
+  Test threw exception
+  Expression: objective(collect(t)) <= objective(trial) + 1.0e-10
+  UndefVarError: `dot` not defined in `Main`
+  Suggestion: check for spelling errors or missing imports.
+  Hint: a global variable of this name also exists in LinearAlgebra.
+  Stacktrace:
+   [1] (::var"#objective#objective##0"{Vector{Float64}, Matrix{Float64}})(x::Vector{Float64})
+     @ Main C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:137
+   [2] top-level scope
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:112
+   [3] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:1777 [inlined]
+   [4] macro expansion
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:140 [inlined]
+   [5] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:677 [inlined]
+KL sufficient statistics, constrained batch reference, causality and missing observations: Error During Test at C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:140
+  Test threw exception
+  Expression: objective(collect(t)) <= objective(trial) + 1.0e-10
+  UndefVarError: `dot` not defined in `Main`
+  Suggestion: check for spelling errors or missing imports.
+  Hint: a global variable of this name also exists in LinearAlgebra.
+  Stacktrace:
+   [1] (::var"#objective#objective##0"{Vector{Float64}, Matrix{Float64}})(x::Vector{Float64})
+     @ Main C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:137
+   [2] top-level scope
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:112
+   [3] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:1777 [inlined]
+   [4] macro expansion
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:140 [inlined]
+   [5] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:677 [inlined]
+KL sufficient statistics, constrained batch reference, causality and missing observations: Error During Test at C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:140
+  Test threw exception
+  Expression: objective(collect(t)) <= objective(trial) + 1.0e-10
+  UndefVarError: `dot` not defined in `Main`
+  Suggestion: check for spelling errors or missing imports.
+  Hint: a global variable of this name also exists in LinearAlgebra.
+  Stacktrace:
+   [1] (::var"#objective#objective##0"{Vector{Float64}, Matrix{Float64}})(x::Vector{Float64})
+     @ Main C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:137
+   [2] top-level scope
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:112
+   [3] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:1777 [inlined]
+   [4] macro expansion
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:140 [inlined]
+   [5] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:677 [inlined]
+KL sufficient statistics, constrained batch reference, causality and missing observations: Error During Test at C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:140
+  Test threw exception
+  Expression: objective(collect(t)) <= objective(trial) + 1.0e-10
+  UndefVarError: `dot` not defined in `Main`
+  Suggestion: check for spelling errors or missing imports.
+  Hint: a global variable of this name also exists in LinearAlgebra.
+  Stacktrace:
+   [1] (::var"#objective#objective##0"{Vector{Float64}, Matrix{Float64}})(x::Vector{Float64})
+     @ Main C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:137
+   [2] top-level scope
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:112
+   [3] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:1777 [inlined]
+   [4] macro expansion
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:140 [inlined]
+   [5] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:677 [inlined]
+KL sufficient statistics, constrained batch reference, causality and missing observations: Error During Test at C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:140
+  Test threw exception
+  Expression: objective(collect(t)) <= objective(trial) + 1.0e-10
+  UndefVarError: `dot` not defined in `Main`
+  Suggestion: check for spelling errors or missing imports.
+  Hint: a global variable of this name also exists in LinearAlgebra.
+  Stacktrace:
+   [1] (::var"#objective#objective##0"{Vector{Float64}, Matrix{Float64}})(x::Vector{Float64})
+     @ Main C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:137
+   [2] top-level scope
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:112
+   [3] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:1777 [inlined]
+   [4] macro expansion
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:140 [inlined]
+   [5] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:677 [inlined]
+KL sufficient statistics, constrained batch reference, causality and missing observations: Error During Test at C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:140
+  Test threw exception
+  Expression: objective(collect(t)) <= objective(trial) + 1.0e-10
+  UndefVarError: `dot` not defined in `Main`
+  Suggestion: check for spelling errors or missing imports.
+  Hint: a global variable of this name also exists in LinearAlgebra.
+  Stacktrace:
+   [1] (::var"#objective#objective##0"{Vector{Float64}, Matrix{Float64}})(x::Vector{Float64})
+     @ Main C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:137
+   [2] top-level scope
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:112
+   [3] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:1777 [inlined]
+   [4] macro expansion
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:140 [inlined]
+   [5] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:677 [inlined]
+KL sufficient statistics, constrained batch reference, causality and missing observations: Error During Test at C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:140
+  Test threw exception
+  Expression: objective(collect(t)) <= objective(trial) + 1.0e-10
+  UndefVarError: `dot` not defined in `Main`
+  Suggestion: check for spelling errors or missing imports.
+  Hint: a global variable of this name also exists in LinearAlgebra.
+  Stacktrace:
+   [1] (::var"#objective#objective##0"{Vector{Float64}, Matrix{Float64}})(x::Vector{Float64})
+     @ Main C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:137
+   [2] top-level scope
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:112
+   [3] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:1777 [inlined]
+   [4] macro expansion
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:140 [inlined]
+   [5] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:677 [inlined]
+KL sufficient statistics, constrained batch reference, causality and missing observations: Error During Test at C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:140
+  Test threw exception
+  Expression: objective(collect(t)) <= objective(trial) + 1.0e-10
+  UndefVarError: `dot` not defined in `Main`
+  Suggestion: check for spelling errors or missing imports.
+  Hint: a global variable of this name also exists in LinearAlgebra.
+  Stacktrace:
+   [1] (::var"#objective#objective##0"{Vector{Float64}, Matrix{Float64}})(x::Vector{Float64})
+     @ Main C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:137
+   [2] top-level scope
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:112
+   [3] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:1777 [inlined]
+   [4] macro expansion
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:140 [inlined]
+   [5] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:677 [inlined]
+KL sufficient statistics, constrained batch reference, causality and missing observations: Error During Test at C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:140
+  Test threw exception
+  Expression: objective(collect(t)) <= objective(trial) + 1.0e-10
+  UndefVarError: `dot` not defined in `Main`
+  Suggestion: check for spelling errors or missing imports.
+  Hint: a global variable of this name also exists in LinearAlgebra.
+  Stacktrace:
+   [1] (::var"#objective#objective##0"{Vector{Float64}, Matrix{Float64}})(x::Vector{Float64})
+     @ Main C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:137
+   [2] top-level scope
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:112
+   [3] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:1777 [inlined]
+   [4] macro expansion
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:140 [inlined]
+   [5] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:677 [inlined]
+KL sufficient statistics, constrained batch reference, causality and missing observations: Error During Test at C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:140
+  Test threw exception
+  Expression: objective(collect(t)) <= objective(trial) + 1.0e-10
+  UndefVarError: `dot` not defined in `Main`
+  Suggestion: check for spelling errors or missing imports.
+  Hint: a global variable of this name also exists in LinearAlgebra.
+  Stacktrace:
+   [1] (::var"#objective#objective##0"{Vector{Float64}, Matrix{Float64}})(x::Vector{Float64})
+     @ Main C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:137
+   [2] top-level scope
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:112
+   [3] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:1777 [inlined]
+   [4] macro expansion
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:140 [inlined]
+   [5] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:677 [inlined]
+KL sufficient statistics, constrained batch reference, causality and missing observations: Error During Test at C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:140
+  Test threw exception
+  Expression: objective(collect(t)) <= objective(trial) + 1.0e-10
+  UndefVarError: `dot` not defined in `Main`
+  Suggestion: check for spelling errors or missing imports.
+  Hint: a global variable of this name also exists in LinearAlgebra.
+  Stacktrace:
+   [1] (::var"#objective#objective##0"{Vector{Float64}, Matrix{Float64}})(x::Vector{Float64})
+     @ Main C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:137
+   [2] top-level scope
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:112
+   [3] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:1777 [inlined]
+   [4] macro expansion
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:140 [inlined]
+   [5] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:677 [inlined]
+KL sufficient statistics, constrained batch reference, causality and missing observations: Error During Test at C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:140
+  Test threw exception
+  Expression: objective(collect(t)) <= objective(trial) + 1.0e-10
+  UndefVarError: `dot` not defined in `Main`
+  Suggestion: check for spelling errors or missing imports.
+  Hint: a global variable of this name also exists in LinearAlgebra.
+  Stacktrace:
+   [1] (::var"#objective#objective##0"{Vector{Float64}, Matrix{Float64}})(x::Vector{Float64})
+     @ Main C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:137
+   [2] top-level scope
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:112
+   [3] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:1777 [inlined]
+   [4] macro expansion
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:140 [inlined]
+   [5] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:677 [inlined]
+KL sufficient statistics, constrained batch reference, causality and missing observations: Error During Test at C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:140
+  Test threw exception
+  Expression: objective(collect(t)) <= objective(trial) + 1.0e-10
+  UndefVarError: `dot` not defined in `Main`
+  Suggestion: check for spelling errors or missing imports.
+  Hint: a global variable of this name also exists in LinearAlgebra.
+  Stacktrace:
+   [1] (::var"#objective#objective##0"{Vector{Float64}, Matrix{Float64}})(x::Vector{Float64})
+     @ Main C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:137
+   [2] top-level scope
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:112
+   [3] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:1777 [inlined]
+   [4] macro expansion
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:140 [inlined]
+   [5] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:677 [inlined]
+KL sufficient statistics, constrained batch reference, causality and missing observations: Error During Test at C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:140
+  Test threw exception
+  Expression: objective(collect(t)) <= objective(trial) + 1.0e-10
+  UndefVarError: `dot` not defined in `Main`
+  Suggestion: check for spelling errors or missing imports.
+  Hint: a global variable of this name also exists in LinearAlgebra.
+  Stacktrace:
+   [1] (::var"#objective#objective##0"{Vector{Float64}, Matrix{Float64}})(x::Vector{Float64})
+     @ Main C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:137
+   [2] top-level scope
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:112
+   [3] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:1777 [inlined]
+   [4] macro expansion
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:140 [inlined]
+   [5] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:677 [inlined]
+KL sufficient statistics, constrained batch reference, causality and missing observations: Error During Test at C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:140
+  Test threw exception
+  Expression: objective(collect(t)) <= objective(trial) + 1.0e-10
+  UndefVarError: `dot` not defined in `Main`
+  Suggestion: check for spelling errors or missing imports.
+  Hint: a global variable of this name also exists in LinearAlgebra.
+  Stacktrace:
+   [1] (::var"#objective#objective##0"{Vector{Float64}, Matrix{Float64}})(x::Vector{Float64})
+     @ Main C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:137
+   [2] top-level scope
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:112
+   [3] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:1777 [inlined]
+   [4] macro expansion
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:140 [inlined]
+   [5] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:677 [inlined]
+KL sufficient statistics, constrained batch reference, causality and missing observations: Error During Test at C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:140
+  Test threw exception
+  Expression: objective(collect(t)) <= objective(trial) + 1.0e-10
+  UndefVarError: `dot` not defined in `Main`
+  Suggestion: check for spelling errors or missing imports.
+  Hint: a global variable of this name also exists in LinearAlgebra.
+  Stacktrace:
+   [1] (::var"#objective#objective##0"{Vector{Float64}, Matrix{Float64}})(x::Vector{Float64})
+     @ Main C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:137
+   [2] top-level scope
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:112
+   [3] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:1777 [inlined]
+   [4] macro expansion
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:140 [inlined]
+   [5] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:677 [inlined]
+KL sufficient statistics, constrained batch reference, causality and missing observations: Error During Test at C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:140
+  Test threw exception
+  Expression: objective(collect(t)) <= objective(trial) + 1.0e-10
+  UndefVarError: `dot` not defined in `Main`
+  Suggestion: check for spelling errors or missing imports.
+  Hint: a global variable of this name also exists in LinearAlgebra.
+  Stacktrace:
+   [1] (::var"#objective#objective##0"{Vector{Float64}, Matrix{Float64}})(x::Vector{Float64})
+     @ Main C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:137
+   [2] top-level scope
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:112
+   [3] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:1777 [inlined]
+   [4] macro expansion
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:140 [inlined]
+   [5] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:677 [inlined]
+KL sufficient statistics, constrained batch reference, causality and missing observations: Error During Test at C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:140
+  Test threw exception
+  Expression: objective(collect(t)) <= objective(trial) + 1.0e-10
+  UndefVarError: `dot` not defined in `Main`
+  Suggestion: check for spelling errors or missing imports.
+  Hint: a global variable of this name also exists in LinearAlgebra.
+  Stacktrace:
+   [1] (::var"#objective#objective##0"{Vector{Float64}, Matrix{Float64}})(x::Vector{Float64})
+     @ Main C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:137
+   [2] top-level scope
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:112
+   [3] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:1777 [inlined]
+   [4] macro expansion
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:140 [inlined]
+   [5] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:677 [inlined]
+KL sufficient statistics, constrained batch reference, causality and missing observations: Error During Test at C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:140
+  Test threw exception
+  Expression: objective(collect(t)) <= objective(trial) + 1.0e-10
+  UndefVarError: `dot` not defined in `Main`
+  Suggestion: check for spelling errors or missing imports.
+  Hint: a global variable of this name also exists in LinearAlgebra.
+  Stacktrace:
+   [1] (::var"#objective#objective##0"{Vector{Float64}, Matrix{Float64}})(x::Vector{Float64})
+     @ Main C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:137
+   [2] top-level scope
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:112
+   [3] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:1777 [inlined]
+   [4] macro expansion
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:140 [inlined]
+   [5] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:677 [inlined]
+KL sufficient statistics, constrained batch reference, causality and missing observations: Error During Test at C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:140
+  Test threw exception
+  Expression: objective(collect(t)) <= objective(trial) + 1.0e-10
+  UndefVarError: `dot` not defined in `Main`
+  Suggestion: check for spelling errors or missing imports.
+  Hint: a global variable of this name also exists in LinearAlgebra.
+  Stacktrace:
+   [1] (::var"#objective#objective##0"{Vector{Float64}, Matrix{Float64}})(x::Vector{Float64})
+     @ Main C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:137
+   [2] top-level scope
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:112
+   [3] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:1777 [inlined]
+   [4] macro expansion
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:140 [inlined]
+   [5] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:677 [inlined]
+KL sufficient statistics, constrained batch reference, causality and missing observations: Error During Test at C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:140
+  Test threw exception
+  Expression: objective(collect(t)) <= objective(trial) + 1.0e-10
+  UndefVarError: `dot` not defined in `Main`
+  Suggestion: check for spelling errors or missing imports.
+  Hint: a global variable of this name also exists in LinearAlgebra.
+  Stacktrace:
+   [1] (::var"#objective#objective##0"{Vector{Float64}, Matrix{Float64}})(x::Vector{Float64})
+     @ Main C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:137
+   [2] top-level scope
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:112
+   [3] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:1777 [inlined]
+   [4] macro expansion
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:140 [inlined]
+   [5] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:677 [inlined]
+KL sufficient statistics, constrained batch reference, causality and missing observations: Error During Test at C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:140
+  Test threw exception
+  Expression: objective(collect(t)) <= objective(trial) + 1.0e-10
+  UndefVarError: `dot` not defined in `Main`
+  Suggestion: check for spelling errors or missing imports.
+  Hint: a global variable of this name also exists in LinearAlgebra.
+  Stacktrace:
+   [1] (::var"#objective#objective##0"{Vector{Float64}, Matrix{Float64}})(x::Vector{Float64})
+     @ Main C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:137
+   [2] top-level scope
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:112
+   [3] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:1777 [inlined]
+   [4] macro expansion
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:140 [inlined]
+   [5] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:677 [inlined]
+KL sufficient statistics, constrained batch reference, causality and missing observations: Error During Test at C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:140
+  Test threw exception
+  Expression: objective(collect(t)) <= objective(trial) + 1.0e-10
+  UndefVarError: `dot` not defined in `Main`
+  Suggestion: check for spelling errors or missing imports.
+  Hint: a global variable of this name also exists in LinearAlgebra.
+  Stacktrace:
+   [1] (::var"#objective#objective##0"{Vector{Float64}, Matrix{Float64}})(x::Vector{Float64})
+     @ Main C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:137
+   [2] top-level scope
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:112
+   [3] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:1777 [inlined]
+   [4] macro expansion
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:140 [inlined]
+   [5] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:677 [inlined]
+KL sufficient statistics, constrained batch reference, causality and missing observations: Error During Test at C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:140
+  Test threw exception
+  Expression: objective(collect(t)) <= objective(trial) + 1.0e-10
+  UndefVarError: `dot` not defined in `Main`
+  Suggestion: check for spelling errors or missing imports.
+  Hint: a global variable of this name also exists in LinearAlgebra.
+  Stacktrace:
+   [1] (::var"#objective#objective##0"{Vector{Float64}, Matrix{Float64}})(x::Vector{Float64})
+     @ Main C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:137
+   [2] top-level scope
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:112
+   [3] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:1777 [inlined]
+   [4] macro expansion
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:140 [inlined]
+   [5] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:677 [inlined]
+KL sufficient statistics, constrained batch reference, causality and missing observations: Error During Test at C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:140
+  Test threw exception
+  Expression: objective(collect(t)) <= objective(trial) + 1.0e-10
+  UndefVarError: `dot` not defined in `Main`
+  Suggestion: check for spelling errors or missing imports.
+  Hint: a global variable of this name also exists in LinearAlgebra.
+  Stacktrace:
+   [1] (::var"#objective#objective##0"{Vector{Float64}, Matrix{Float64}})(x::Vector{Float64})
+     @ Main C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:137
+   [2] top-level scope
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:112
+   [3] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:1777 [inlined]
+   [4] macro expansion
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:140 [inlined]
+   [5] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:677 [inlined]
+KL sufficient statistics, constrained batch reference, causality and missing observations: Error During Test at C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:140
+  Test threw exception
+  Expression: objective(collect(t)) <= objective(trial) + 1.0e-10
+  UndefVarError: `dot` not defined in `Main`
+  Suggestion: check for spelling errors or missing imports.
+  Hint: a global variable of this name also exists in LinearAlgebra.
+  Stacktrace:
+   [1] (::var"#objective#objective##0"{Vector{Float64}, Matrix{Float64}})(x::Vector{Float64})
+     @ Main C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:137
+   [2] top-level scope
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:112
+   [3] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:1777 [inlined]
+   [4] macro expansion
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:140 [inlined]
+   [5] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:677 [inlined]
+KL sufficient statistics, constrained batch reference, causality and missing observations: Error During Test at C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:140
+  Test threw exception
+  Expression: objective(collect(t)) <= objective(trial) + 1.0e-10
+  UndefVarError: `dot` not defined in `Main`
+  Suggestion: check for spelling errors or missing imports.
+  Hint: a global variable of this name also exists in LinearAlgebra.
+  Stacktrace:
+   [1] (::var"#objective#objective##0"{Vector{Float64}, Matrix{Float64}})(x::Vector{Float64})
+     @ Main C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:137
+   [2] top-level scope
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:112
+   [3] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:1777 [inlined]
+   [4] macro expansion
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:140 [inlined]
+   [5] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:677 [inlined]
+KL sufficient statistics, constrained batch reference, causality and missing observations: Error During Test at C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:140
+  Test threw exception
+  Expression: objective(collect(t)) <= objective(trial) + 1.0e-10
+  UndefVarError: `dot` not defined in `Main`
+  Suggestion: check for spelling errors or missing imports.
+  Hint: a global variable of this name also exists in LinearAlgebra.
+  Stacktrace:
+   [1] (::var"#objective#objective##0"{Vector{Float64}, Matrix{Float64}})(x::Vector{Float64})
+     @ Main C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:137
+   [2] top-level scope
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:112
+   [3] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:1777 [inlined]
+   [4] macro expansion
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:140 [inlined]
+   [5] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:677 [inlined]
+KL sufficient statistics, constrained batch reference, causality and missing observations: Error During Test at C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:140
+  Test threw exception
+  Expression: objective(collect(t)) <= objective(trial) + 1.0e-10
+  UndefVarError: `dot` not defined in `Main`
+  Suggestion: check for spelling errors or missing imports.
+  Hint: a global variable of this name also exists in LinearAlgebra.
+  Stacktrace:
+   [1] (::var"#objective#objective##0"{Vector{Float64}, Matrix{Float64}})(x::Vector{Float64})
+     @ Main C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:137
+   [2] top-level scope
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:112
+   [3] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:1777 [inlined]
+   [4] macro expansion
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:140 [inlined]
+   [5] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:677 [inlined]
+KL sufficient statistics, constrained batch reference, causality and missing observations: Error During Test at C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:140
+  Test threw exception
+  Expression: objective(collect(t)) <= objective(trial) + 1.0e-10
+  UndefVarError: `dot` not defined in `Main`
+  Suggestion: check for spelling errors or missing imports.
+  Hint: a global variable of this name also exists in LinearAlgebra.
+  Stacktrace:
+   [1] (::var"#objective#objective##0"{Vector{Float64}, Matrix{Float64}})(x::Vector{Float64})
+     @ Main C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:137
+   [2] top-level scope
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:112
+   [3] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:1777 [inlined]
+   [4] macro expansion
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:140 [inlined]
+   [5] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:677 [inlined]
+KL sufficient statistics, constrained batch reference, causality and missing observations: Error During Test at C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:140
+  Test threw exception
+  Expression: objective(collect(t)) <= objective(trial) + 1.0e-10
+  UndefVarError: `dot` not defined in `Main`
+  Suggestion: check for spelling errors or missing imports.
+  Hint: a global variable of this name also exists in LinearAlgebra.
+  Stacktrace:
+   [1] (::var"#objective#objective##0"{Vector{Float64}, Matrix{Float64}})(x::Vector{Float64})
+     @ Main C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:137
+   [2] top-level scope
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:112
+   [3] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:1777 [inlined]
+   [4] macro expansion
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:140 [inlined]
+   [5] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:677 [inlined]
+KL sufficient statistics, constrained batch reference, causality and missing observations: Error During Test at C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:140
+  Test threw exception
+  Expression: objective(collect(t)) <= objective(trial) + 1.0e-10
+  UndefVarError: `dot` not defined in `Main`
+  Suggestion: check for spelling errors or missing imports.
+  Hint: a global variable of this name also exists in LinearAlgebra.
+  Stacktrace:
+   [1] (::var"#objective#objective##0"{Vector{Float64}, Matrix{Float64}})(x::Vector{Float64})
+     @ Main C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:137
+   [2] top-level scope
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:112
+   [3] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:1777 [inlined]
+   [4] macro expansion
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:140 [inlined]
+   [5] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:677 [inlined]
+KL sufficient statistics, constrained batch reference, causality and missing observations: Error During Test at C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:140
+  Test threw exception
+  Expression: objective(collect(t)) <= objective(trial) + 1.0e-10
+  UndefVarError: `dot` not defined in `Main`
+  Suggestion: check for spelling errors or missing imports.
+  Hint: a global variable of this name also exists in LinearAlgebra.
+  Stacktrace:
+   [1] (::var"#objective#objective##0"{Vector{Float64}, Matrix{Float64}})(x::Vector{Float64})
+     @ Main C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:137
+   [2] top-level scope
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:112
+   [3] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:1777 [inlined]
+   [4] macro expansion
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:140 [inlined]
+   [5] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:677 [inlined]
+KL sufficient statistics, constrained batch reference, causality and missing observations: Error During Test at C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:140
+  Test threw exception
+  Expression: objective(collect(t)) <= objective(trial) + 1.0e-10
+  UndefVarError: `dot` not defined in `Main`
+  Suggestion: check for spelling errors or missing imports.
+  Hint: a global variable of this name also exists in LinearAlgebra.
+  Stacktrace:
+   [1] (::var"#objective#objective##0"{Vector{Float64}, Matrix{Float64}})(x::Vector{Float64})
+     @ Main C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:137
+   [2] top-level scope
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:112
+   [3] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:1777 [inlined]
+   [4] macro expansion
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:140 [inlined]
+   [5] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:677 [inlined]
+KL sufficient statistics, constrained batch reference, causality and missing observations: Error During Test at C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:140
+  Test threw exception
+  Expression: objective(collect(t)) <= objective(trial) + 1.0e-10
+  UndefVarError: `dot` not defined in `Main`
+  Suggestion: check for spelling errors or missing imports.
+  Hint: a global variable of this name also exists in LinearAlgebra.
+  Stacktrace:
+   [1] (::var"#objective#objective##0"{Vector{Float64}, Matrix{Float64}})(x::Vector{Float64})
+     @ Main C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:137
+   [2] top-level scope
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:112
+   [3] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:1777 [inlined]
+   [4] macro expansion
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:140 [inlined]
+   [5] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:677 [inlined]
+KL sufficient statistics, constrained batch reference, causality and missing observations: Error During Test at C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:140
+  Test threw exception
+  Expression: objective(collect(t)) <= objective(trial) + 1.0e-10
+  UndefVarError: `dot` not defined in `Main`
+  Suggestion: check for spelling errors or missing imports.
+  Hint: a global variable of this name also exists in LinearAlgebra.
+  Stacktrace:
+   [1] (::var"#objective#objective##0"{Vector{Float64}, Matrix{Float64}})(x::Vector{Float64})
+     @ Main C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:137
+   [2] top-level scope
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:112
+   [3] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:1777 [inlined]
+   [4] macro expansion
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\cara_kl.jl:140 [inlined]
+   [5] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:677 [inlined]
+Arbitrageur grid/domain sensitivity=NamedTuple[(label = :starting, root = 0.41562495408203937, states = 1269, iterations = 83, hits = 6, residual = 0.0001489146631894478), (label = :domain, root = 0.7265365797833413, states = 1269, iterations = 88, hits = 6, residual = 0.00015057522139727553), (label = :spread, root = 0.13300719919276927, states = 2397, iterations = 77, hits = 6, residual = 0.00015259973198955556), (label = :momentum, root = 0.4155295454670146, states = 2115, iterations = 83, hits = 10, residual = 0.00014894773862628163), (label = :inventory, root = 0.4379894739967183, states = 3861, iterations = 83, hits = 6, residual = 0.00015086490027238497), (label = :actions, root = 0.43142573480030616, states = 1269, iterations = 83, hits = 6, residual = 0.0001500686725053324)]
+Test Summary:                                                                               |  Pass  Fail  Error  Total     Time
+Market, agents, DGP and runtime                                                             | 87180    13     92  87285  1m17.0s
+  Rolling generation retains only public states by default                                  |   117                 117    16.8s
+  Equation-by-equation DGP audit                                                            |  1138                1138     0.7s
+  Numerical coefficients and interval conventions                                           |    21                  21     0.4s
+  Nonzero market drift forces a nonzero spread gap                                          |     5                   5     0.1s
+  Variance channel algebra and validation                                                   |    22                  22     0.9s
+  Cumulative Brownian variance driver                                                       |     4                   4     0.1s
+  Signed events, individual squared marks and retention                                     |    67                  67     0.2s
+  Pair identities and deterministic error correction                                        |     9                   9     0.2s
+  Named stream replay and isolation                                                         |    18                  18     0.5s
+  Conditional IV moments and coupled refinement                                             |     5                   5     0.7s
+  Informed window skips past and zero-mark events                                           |     7                   7     0.0s
+  Legacy units and direct constructors remain per tick                                      |    25                  25     0.7s
+  Exact field map and horizon rebasing                                                      |   172                 172     0.2s
+  Invalid unit inputs and nonrepresentable conversions fail explicitly                      |    54                  54     0.4s
+  Reporting and physical labels cannot alter simulation or private agent inputs             |    34                  34     2.8s
+  Resolved configurations replay once and active examples load                              |    34                  34     1.7s
+  Canonical grids, defaults and economic limits                                             |    30                  30     0.2s
+  Best price, stable identity and price-time priority                                       |    57                  57     1.9s
+  Self-skip and prohibited own-crossed remainders                                           |    57                  57     0.0s
+  Persistent market requests use later liquidity and one reservation                        |    63                  63     0.0s
+  Older pending self-blockage permits a later eligible request                              |    54                  54     0.0s
+  Asset-local lifetimes include the entire final step                                       |    66                  66     0.1s
+  Frozen replacements, stale outcomes and fixed reductions                                  |    58                  58     0.3s
+  Unpriced volume sweeps all levels and unlimited inventory is explicit                     |    95                  95     0.1s
+  Unrounded fees follow realized liquidity role                                             |    59                  59     0.1s
+  Numerically invalid fills leave both sides unsettled                                      |    55                  55     0.1s
+  Taking limits remain bounded pending instructions until tick-end conversion               |   385                 385     0.1s
+  Conversion activates pending requests in original order and prevents crossed books        |   107                 107     0.0s
+  Frozen owner-filtered public and own observations                                         |   161                 161     0.5s
+  Shared reconciliation preserves desired totals and oldest priority                        |    60                  60     0.1s
+  Informed signal uses exact post-event midpoints                                           |     5                   5     0.1s
+  Informed limits, maker remainders, cached spreads and target-zero liquidation             |   118                 118     0.6s
+  Whole remainder allocation and full reversals                                             |   112                 112     0.9s
+  Spread fallback, missing history and strict sell edges                                    |    10                  10     0.1s
+  All plans precede execution and cannot adapt to intervening fills                         |   463                 463     1.1s
+  Full simulation is composition of the same one-tick transition                            |  1300                1300     1.6s
+  Dealer target ten is persistent desired total, with no level cap                          |     9                   9     0.2s
+  Fractional quantity grid remains effective throughout the runtime                         |   211                 211     0.2s
+  Simulation ETA follows every timing sample and throttles terminal output                  |    20                  20     0.1s
+  Progress preserves results and counts tick zero and resumed work correctly                |     9                   9     0.2s
+  Variance contribution plots work without a substep history                                |    18                  18     0.3s
+  Agent performance is reconstructed read-only from fills and reference marks               |    20                  20     1.3s
+  Asset performance preserves quote missingness and uses the public BBO midpoint            |     5                   5     0.5s
+  Display sampling preserves extrema and gaps                                               |    15                  15     0.7s
+  Output settings do not change simulation inputs                                           |    11                  11     0.6s
+  Actual policy observation ownership and neutral exchange boundaries                       |  1280                1280     0.4s
+  DGP provenance, compatible data reuse and independent realized metadata                   |    25                  25     4.5s
+  Policy caches have independent private ownership                                          | 35916               35916     0.6s
+  Bootstrap ownership and routing use the common policy contract                            |     2                   2     0.4s
+  Dealer and informed decisions precede earlier arrivals and closing publication            |   860                 860     0.7s
+  Uniform asset permutations and explicit latency overrides                                 |    18                  18     0.6s
+  Random ranks refresh at every tick without reprioritizing live orders                     |    83                  83     0.9s
+  Latency mode and seed do not change reference or flow draws                               |     3                   3     0.2s
+  Random scheduling preserves frozen plans and full-step-light reproducibility              |   246                 246     0.4s
+  IOC rollover expires after the newly randomized next rank one                             |    31                  31     0.1s
+  Randomized persistent exchange invariants                                                 | 37214               37214     0.2s
+  Analytical specialist moments, scenarios and causal scalar filtering                      |    41                  41     1.8s
+  Full demand law and bounded cumulative fill estimates                                     |    70                  70     0.5s
+  Liquidity bounds, observed-midpoint fallback and empirical execution eligibility          |    19                  19     0.2s
+  Dealer cancellation, replacement probability and released commitments                     |   109                 109     0.4s
+  Frozen dynamic information, price concepts and default policy selection                   |  1283                1283     1.2s
+  Controlled signed information events, depth, fees, partial exits and FIFO P&L             |  1724                1724     0.4s
+  Actual isolated signed DGP events preserve informed timing under both latency modes       |   856                 856     0.4s
+  Mandatory Bellman actions include negative and zero marginal quotes                       |    11                  11     0.1s
+  Every inventory-feasible specialist side has positive desired quantity                    |    22                  22     0.1s
+  Unattainable fill thresholds preserve compulsory quotes and existing priority             |   107                 107     0.6s
+  Threshold search refines prices before using compulsory fallback                          |    13     2            15     1.9s
+  Ten-unit desired liquidity caps each side independently                                   |   602                 602     0.2s
+  Old optional-action continuation caches are discarded and regenerated                     |     4                   4     0.2s
+  Gaussian-exponential law, conditional noise and independent private signals               |    61                  61     0.3s
+  CARA elimination, exact monetary gains, joint factorization and common posterior action   |    93    11           104     1.1s
+  KL sufficient statistics, constrained batch reference, causality and missing observations |   139           92    231     1.5s
+  Frozen bounded partial fills, inventory mesh and five versus 25 scenarios                 |   969                 969     0.5s
+  Entropic Bellman residual, warm starts, exact root and grid sensitivity                   |    14                  14     5.4s
+RNG of the outermost testset: Xoshiro(0xa579e6ed7d2aa8f1, 0x4cbc2451a2d16205, 0x0d711a58b2a8dc25, 0x71b458a840954466, 0xead24437a6fffa83)
+ERROR: LoadError: Some tests did not pass: 87180 passed, 13 failed, 92 errored, 0 broken.
+in expression starting at C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\runtests.jl:7

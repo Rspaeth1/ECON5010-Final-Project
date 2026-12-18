@@ -1,0 +1,22 @@
+[
+  {
+    "Algorithm": "SHA256",
+    "Hash": "C396A1D047DE9C386F97950BCBFA68AEACABBA2B13F3C8D98F775442B78B480F",
+    "Path": "C:\\Users\\rjsyo\\Documents\\Grad Docs\\Fall 2026\\ECON5010\\Final Project\\configs\\baseline.toml"
+  },
+  {
+    "Algorithm": "SHA256",
+    "Hash": "2AD9BCA23D05F1E455DCF9EE3556FE2D94CCF494A2859E78533A70A7D83F3250",
+    "Path": "C:\\Users\\rjsyo\\Documents\\Grad Docs\\Fall 2026\\ECON5010\\Final Project\\configs\\retention.toml"
+  },
+  {
+    "Algorithm": "SHA256",
+    "Hash": "285D1725859F32DEDB62C0FCA18B54205CE332989D53DF8E63E6400B72CE1178",
+    "Path": "C:\\Users\\rjsyo\\Documents\\Grad Docs\\Fall 2026\\ECON5010\\Final Project\\configs\\sensitivity.toml"
+  },
+  {
+    "Algorithm": "SHA256",
+    "Hash": "C93F9183D0A0BF9E1DD02DF0D20C8F786D6BE3D8466236A48AB060765A76776B",
+    "Path": "C:\\Users\\rjsyo\\Documents\\Grad Docs\\Fall 2026\\ECON5010\\Final Project\\configs\\single_pair.toml"
+  }
+]

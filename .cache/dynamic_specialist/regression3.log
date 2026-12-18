@@ -1,0 +1,81 @@
+IV moment check mean=1.0146397430765505e-5 analytic=1.0150684931506861e-5 standard_error=1.282423938528643e-8
+Coupled mean absolute market errors coarse=1.392210114949055e-5 medium=8.123323619189845e-6
+Two-stage exhaustive comparison max EU errors (31x21,61x41,121x81)=[0.0002918742241401484, 9.306824452692819e-5, 2.61378989654254e-5]
+Multi-stage enumeration, reusable families and grid refinement: Error During Test at C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\dynamic_specialist.jl:246
+  Test threw exception
+  Expression: last(errors) < first(errors)
+  UndefVarError: `first` not defined in local scope
+  Suggestion: check for an assignment to a local variable that shadows a global of the same name.
+  Hint: a global variable of this name also exists in Base.
+  Stacktrace:
+   [1] top-level scope
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\dynamic_specialist.jl:225
+   [2] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:1777 [inlined]
+   [3] macro expansion
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\dynamic_specialist.jl:246 [inlined]
+   [4] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:677 [inlined]
+Test Summary:                                                                        |  Pass  Error  Total   Time
+Market, agents, DGP and runtime                                                      | 81818      1  81819  54.9s
+  Rolling generation retains only public states by default                           |   117           117   6.1s
+  Equation-by-equation DGP audit                                                     |  1138          1138   0.6s
+  Numerical coefficients and interval conventions                                    |    21            21   0.4s
+  Nonzero market drift forces a nonzero spread gap                                   |     5             5   0.1s
+  Variance channel algebra and validation                                            |    22            22   0.9s
+  Cumulative Brownian variance driver                                                |     4             4   0.2s
+  Signed events, individual squared marks and retention                              |    67            67   0.1s
+  Pair identities and deterministic error correction                                 |     9             9   0.3s
+  Named stream replay and isolation                                                  |    18            18   0.5s
+  Conditional IV moments and coupled refinement                                      |     5             5   0.7s
+  Informed window skips past and zero-mark events                                    |     7             7   0.0s
+  Legacy units and direct constructors remain per tick                               |    25            25   0.7s
+  Exact field map and horizon rebasing                                               |   172           172   0.2s
+  Invalid unit inputs and nonrepresentable conversions fail explicitly               |    54            54   0.4s
+  Reporting and physical labels cannot alter simulation or private agent inputs      |    34            34   2.9s
+  Resolved configurations replay once and active examples load                       |    34            34   1.1s
+  Canonical grids, defaults and economic limits                                      |    30            30   0.2s
+  Best price, stable identity and price-time priority                                |    57            57   1.7s
+  Self-skip and prohibited own-crossed remainders                                    |    57            57   0.0s
+  Persistent market requests use later liquidity and one reservation                 |    63            63   0.1s
+  Older pending self-blockage permits a later eligible request                       |    54            54   0.0s
+  Asset-local lifetimes include the entire final step                                |    66            66   0.1s
+  Frozen replacements, stale outcomes and fixed reductions                           |    58            58   0.3s
+  Unpriced volume sweeps all levels and unlimited inventory is explicit              |    95            95   0.1s
+  Unrounded fees follow realized liquidity role                                      |    59            59   0.1s
+  Numerically invalid fills leave both sides unsettled                               |    55            55   0.1s
+  Taking limits remain bounded pending instructions until tick-end conversion        |   385           385   0.1s
+  Conversion activates pending requests in original order and prevents crossed books |   107           107   0.0s
+  Frozen owner-filtered public and own observations                                  |   161           161   0.4s
+  Shared reconciliation preserves desired totals and oldest priority                 |    60            60   0.1s
+  Informed signal uses exact post-event midpoints                                    |     5             5   0.1s
+  Informed limits, maker remainders, cached spreads and target-zero liquidation      |   118           118   0.5s
+  Whole remainder allocation and full reversals                                      |   112           112   0.7s
+  Spread fallback, missing history and strict sell edges                             |    10            10   0.1s
+  All plans precede execution and cannot adapt to intervening fills                  |   463           463   0.9s
+  Full simulation is composition of the same one-tick transition                     |  1300          1300   1.2s
+  Dealer target ten is persistent desired total, with no level cap                   |     9             9   0.2s
+  Fractional quantity grid remains effective throughout the runtime                  |   211           211   0.2s
+  Variance contribution plots work without a substep history                         |    18            18   0.3s
+  Agent performance is reconstructed read-only from fills and reference marks        |    20            20   1.3s
+  Asset performance preserves quote missingness and uses the public BBO midpoint     |     5             5   0.5s
+  Display sampling preserves extrema and gaps                                        |    15            15   0.6s
+  Output settings do not change simulation inputs                                    |    11            11   0.6s
+  Actual policy observation ownership and neutral exchange boundaries                |  1276          1276   0.4s
+  DGP provenance, compatible data reuse and independent realized metadata            |    25            25   4.2s
+  Policy caches have independent private ownership                                   | 35892         35892   0.6s
+  Bootstrap ownership and routing use the common policy contract                     |     2             2   0.3s
+  Dealer and informed decisions precede earlier arrivals and closing publication     |   860           860   0.7s
+  Uniform asset permutations and explicit latency overrides                          |    18            18   0.6s
+  Random ranks refresh at every tick without reprioritizing live orders              |    83            83   0.9s
+  Latency mode and seed do not change reference or flow draws                        |     3             3   0.1s
+  Random scheduling preserves frozen plans and full-step-light reproducibility       |   246           246   0.4s
+  IOC rollover expires after the newly randomized next rank one                      |    31            31   0.1s
+  Randomized persistent exchange invariants                                          | 37214         37214   0.2s
+  Analytical specialist moments, scenarios and causal scalar filtering               |    37            37   1.3s
+  Prospective utility, exact P&L, factorization and common root action               |   726           726   0.8s
+  Full demand law and bounded cumulative fill estimates                              |    64            64   0.3s
+  Multi-stage enumeration, reusable families and grid refinement                     |     5      1      6   2.5s
+RNG of the outermost testset: Xoshiro(0xdd6000e0468ac43a, 0x37187d52621cc996, 0x0ea68054a1ea66c9, 0xeb42e1b03afd660c, 0x3abe26503362ed3d)
+ERROR: LoadError: Some tests did not pass: 81818 passed, 0 failed, 1 errored, 0 broken.
+in expression starting at C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\runtests.jl:7

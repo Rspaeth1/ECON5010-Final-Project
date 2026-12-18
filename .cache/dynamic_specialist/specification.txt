@@ -1,0 +1,2315 @@
+# Codex Implementation Specification — Dynamic Specialist Market Making and Exchange Refinements
+
+## 0. Scope and implementation mandate
+
+Implement the next round of changes to the existing Julia computational economics simulation.
+
+This implementation round has the following principal objectives:
+
+1. Refine the handling of marketable limit orders and their conversion into resting orders.
+2. Introduce price-sensitive liquidity demand.
+3. Revise the information available to specialist market makers.
+4. Replace the existing Avellaneda–Stoikov dealer pricing policy with a finite-horizon stochastic dynamic program.
+5. Introduce multiperiod execution-probability-based cancellation of persistent orders.
+6. Improve diagnostics, mathematical documentation, numerical validation, and computational performance.
+
+This is an incremental modification of the existing project, not a wholesale rewrite. Inspect the current repository, configuration loader, exchange mechanics, agent interfaces, tests, and documentation before modifying them.
+
+Preserve the previous refactor requirements unless explicitly superseded by this specification.
+
+The existing fundamental-price DGP must remain unchanged. In particular, do not replace the jump-aware GARCH–Itô model, cointegration dynamics, or multiplicative asset-price process with Gaussian arithmetic price dynamics merely to simplify the dealer optimization.
+
+The dealers' predictive model is intentionally an approximation to the true DGP. Maintain a strict separation between the two.
+
+Do not independently redesign the informed trader or implement a new arbitrageur policy during this round.
+
+Do not change the objective to Sharpe-ratio maximization. Preserve the derivation connecting that objective to our selected utility formulation in the research documentation.
+
+Implement, test, and benchmark the changes. Do not merely produce a design document.
+
+---
+
+# Part I — Exchange mechanics
+
+## 1. Preserve the existing exchange architecture
+
+Maintain the separation between:
+
+- Fundamental-price generation.
+- Exchange matching and settlement.
+- Agent observations and policies.
+- Shared feasibility and order reconciliation.
+- Simulation runtime and latency orchestration.
+- Reporting and diagnostics.
+
+All agents must construct their complete action plans from their authorized beginning-of-public-tick information before ordinary execution begins.
+
+Agents must not revise their decisions after observing another agent's intratick execution.
+
+The exchange must continue to validate planned actions against actual live exchange state when they arrive.
+
+In particular:
+
+- Do not silently resize infeasible newly submitted orders.
+- Do not search for alternative affordable quantities during execution.
+- Preserve legitimate partial fills arising from available liquidity.
+- Preserve atomic settlement, actual maker/taker fees, inventory limits, outstanding-order reservations, and self-trade prevention.
+- Maintain the existing distinction between public ticks, asset-specific latency ranks, and fundamental-price numerical substeps.
+
+There are no additional latent-price dynamics between latency ranks.
+
+## 2. Delayed conversion of marketable limit orders
+
+Modify the handling of marketable limit orders.
+
+When a marketable limit order arrives:
+
+1. Immediately execute against available eligible opposing resting orders.
+2. Respect its original limit price throughout execution.
+3. If partially or completely unfilled, retain its residual quantity in the pending taking queue.
+4. Allow the residual to execute against newly available eligible liquidity during the remainder of the public tick.
+5. Do not immediately convert the residual into an ordinary resting order.
+
+Pending marketable limit orders must retain their original arrival priority while pending.
+
+At the end of the asset's public tick:
+
+1. Perform applicable final matching attempts.
+2. Process expiration.
+3. Convert eligible surviving marketable limit orders into ordinary resting orders.
+
+Expiration takes precedence over conversion.
+
+Consequently:
+
+- TICK orders expire at the end of their submission tick and must not become persistent resting orders.
+- GTC orders may convert into resting orders if residual quantity remains.
+- DATE orders may convert if their expiration date has not been reached.
+- Custom IOC orders retain their previously specified next-rank expiration semantics. They remain pending until that expiration, including rollover into the next tick when applicable, rather than becoming persistent resting orders.
+
+A nonmarketable ordinary limit order may rest immediately.
+
+An explicitly designated marketable limit order must receive the pending-taking treatment even if no opposing eligible quote exists at its initial arrival.
+
+An ordinary limit order that crosses the opposing book must receive the applicable marketable execution treatment.
+
+## 3. Priority upon conversion
+
+Distinguish:
+
+- Original submission time.
+- Arrival time and priority in the pending taking queue.
+- Time and priority of admission to the resting order book.
+
+A marketable limit order converted into a resting order receives new resting-book priority at conversion.
+
+Do not retroactively assign resting priority based on its original taking-queue arrival.
+
+Multiple conversions must be processed in deterministic order consistent with the applicable priority rules.
+
+Preserve existing self-cross prevention and matching invariants. Conversion must not leave executable crossed liquidity improperly unmatched.
+
+---
+
+# Part II — Price-sensitive liquidity demand
+
+## 4. Liquidity-trader information and behavior
+
+Replace the existing price-inelastic liquidity market orders with price-sensitive marketable limit orders.
+
+Each liquidity trader remains associated with one asset.
+
+Retain the configured stochastic arrival, direction, and quantity distributions.
+
+For each public tick, define:
+
+- A: Bernoulli arrival indicator, with probability p_L.
+- D: order direction, with buy probability p_buy.
+- Q_L: configured random order quantity.
+- U: maximum acceptable log-price concession.
+
+Assume the random draws are independent unless otherwise explicitly configured.
+
+Introduce:
+
+$$
+U\sim\operatorname{Exponential}(k_L).
+$$
+
+The mean acceptable log-price concession is:
+
+$$
+\theta_L=\frac{1}{k_L}.
+$$
+
+Let M_t denote the frozen beginning-of-tick public midpoint.
+
+For a liquidity buy order, the maximum acceptable price is:
+
+$$
+p_{\max}=M_t e^U.
+$$
+
+For a liquidity sell order, the minimum acceptable price is:
+
+$$
+p_{\min}=M_t e^{-U}.
+$$
+
+Round the buy limit downward and the sell limit upward to the permitted exchange price grid so the rounded order does not violate the trader's willingness to pay or accept.
+
+Submit the resulting order as an explicitly marketable limit order with TICK expiration.
+
+The liquidity trader must never inadvertently become a persistent liquidity supplier merely because its desired quantity could not be executed.
+
+The liquidity trader makes at most one directional submission per asset per public tick.
+
+## 5. Missing public midpoints
+
+Use the most recent valid authorized public midpoint if the current two-sided public midpoint is unavailable.
+
+If no valid public midpoint has ever been available, the liquidity trader must skip that submission rather than access a latent reference price.
+
+Preserve or explicitly implement an opening-book initialization procedure using only information authorized for the dealer. Avoid a deadlock in which the absence of a public midpoint prevents either dealer quoting or liquidity demand indefinitely.
+
+Document the opening and missing-midpoint behavior.
+
+## 6. Known liquidity-demand statistics
+
+The specialist knows the distributional parameters governing its liquidity trader:
+
+- Arrival probability.
+- Direction probability.
+- Quantity distribution.
+- Exponential price-tolerance parameter.
+
+The specialist does not know any realized random draws before they occur.
+
+Expose these parameters through a read-only configuration or statistical-information interface.
+
+Do not give the specialist access to the liquidity trader's private state or random-number generator.
+
+The analytical probabilities of eligible liquidity demand at a bid p_b or ask p_a are:
+
+$$
+\lambda_b(p_b;M)
+=
+p_L(1-p_{\mathrm{buy}})
+\exp\left[
+-k_L\max\left(0,\log\frac{M}{p_b}\right)
+\right],
+$$
+
+$$
+\lambda_a(p_a;M)
+=
+p_Lp_{\mathrm{buy}}
+\exp\left[
+-k_L\max\left(0,\log\frac{p_a}{M}\right)
+\right].
+$$
+
+These quantities are per-tick probabilities, not continuous-time Poisson intensities.
+
+Their sum cannot exceed p_L because the liquidity trader submits only one direction per arrival.
+
+---
+
+# Part III — Specialist information structure
+
+## 7. Noisy private reference-price observations
+
+The specialist no longer receives the exact current latent reference price of its own asset.
+
+Instead, let the true latent log price be:
+
+$$
+x_{i,t}=\log S_{i,t}.
+$$
+
+The private observation is:
+
+$$
+y_{i,t}=x_{i,t}+\epsilon_{i,t},
+$$
+
+where:
+
+$$
+\epsilon_{i,t}\sim N(0,\tau_i^2).
+$$
+
+Use independent observation-noise random streams, separate from the DGP, order-flow, and latency random streams.
+
+Generate one observation per asset per public tick.
+
+Do not regenerate observations within latency ranks.
+
+Observation noise is applied in log-price space. Consequently, the observation is unbiased in log price, but its exponential is not generally unbiased in monetary price. Document this distinction.
+
+Retain a configurable information-precision parameter a_i in [0,1], with the proposed variance parameterization:
+
+$$
+\tau_i^2
+=
+(1-a_i)\tau_{\mathrm{specialist}}^2
++
+a_i\tau_{\mathrm{integrated}}^2,
+$$
+
+subject to:
+
+$$
+0\leq\tau_{\mathrm{integrated}}^2
+\leq\tau_{\mathrm{specialist}}^2.
+$$
+
+This parameter represents the quality of the dealer's information about its own asset. It does not grant access to additional private market observations.
+
+The noise magnitudes must be configurable. Any initial numerical values selected for demonstration purposes must be explicitly identified as uncalibrated modeling parameters.
+
+## 8. Cross-asset public information
+
+Each specialist may observe:
+
+- Its own noisy latent log-price observation.
+- Its own authorized observation history.
+- Its own inventory, cash, outstanding orders, and executions.
+- Its own public order book and public midpoint.
+- The public midpoint of its paired asset.
+- The structural parameters and derived statistical properties of its cointegrated pair.
+- The known liquidity-demand distributions.
+
+Each specialist may trade only its own asset.
+
+It must not receive:
+
+- The paired asset's latent reference price.
+- The actual latent cointegration gap.
+- Current latent market-factor realizations or latent variance states.
+- Future observations or future latent-price realizations.
+- Other agents' private information.
+- Unrestricted access to the mutable exchange or simulator.
+
+All observed public prices must be frozen at the beginning of the public tick.
+
+If the paired asset's current public midpoint is unavailable, use its most recent valid public midpoint. If none exists, temporarily use the unconditional expected equilibrium gap rather than accessing the paired asset's latent price.
+
+## 9. Intentional counterparty beliefs
+
+The specialist explicitly models only the liquidity trader.
+
+It does not model the existence, strategy, order-flow distribution, or information advantage of the informed trader or cross-asset arbitrageur.
+
+This is an intentional economic assumption.
+
+The specialist may experience executions and price changes caused by those agents. Such outcomes enter its actual observed inventory, execution history, and public information. It must not receive a private classification identifying their strategies for use in its optimization.
+
+The true exchange continues to accommodate all agents.
+
+Do not introduce an adverse-selection component into the dealer's predictive execution distribution during this implementation.
+
+---
+
+# Part IV — Analytically parameterized dealer beliefs
+
+## 10. General modeling principle
+
+The true DGP remains our existing cointegrated, jump-aware, stochastic-volatility system.
+
+The specialist instead uses a reduced-form predictive model constructed from analytically derived statistical properties of that system and its current information.
+
+Do not introduce a separate Monte Carlo calibration exercise.
+
+Do not give the dealer realized latent volatility or other hidden DGP state variables.
+
+The approximation should preserve:
+
+- Conditional expected returns induced by error correction.
+- Asset-specific long-run innovation variance.
+- Observation uncertainty.
+- The multiplicative relationship between log prices and monetary prices.
+- Known liquidity-demand statistics.
+
+The predictive approximation need not reproduce the true DGP's complete conditional distribution, stochastic-volatility persistence, or jump tails.
+
+## 11. Analytical DGP moments
+
+Use the resolved DGP parameters in consistent per-public-tick units.
+
+Do not rescale source-horizon parameters twice.
+
+For the jump process:
+
+$$
+Y=\delta_M(2D-1)K,
+$$
+
+where D is Bernoulli with probability p_up and K is Poisson with mean nu_M.
+
+Then:
+
+$$
+E[Y]=\delta_M(2p_{\mathrm{up}}-1)\nu_M,
+$$
+
+$$
+E[Y^2]=\delta_M^2(\nu_M+\nu_M^2).
+$$
+
+For the specified jump-aware GARCH–Itô variance process, the analytical long-run mean variance is:
+
+$$
+\overline v_k
+=
+\frac{\omega_k+\eta_k\lambda_M E[Y^2]+\zeta_k}
+{1-\alpha_k-\beta_k}.
+$$
+
+Validate the assumptions under which this expression applies, including the stationary first-moment condition.
+
+Under independent factor innovations, define the market innovation-variance rate:
+
+$$
+Q_M=\sum_k F_k^2\overline v_k
++\lambda_M E[Y^2].
+$$
+
+Let b_M denote the market's total expected log-return rate, including deterministic growth, factor drifts, and the expected jump contribution.
+
+For a pair with dynamics:
+
+$$
+dx_1=\ell_1dL-k_1e\,dt+dI_1,
+$$
+
+$$
+dx_2=\ell_2dL+k_2e\,dt+dI_2,
+$$
+
+and equilibrium gap:
+
+$$
+e=x_1-hx_2-m,
+$$
+
+define:
+
+$$
+\kappa=k_1+hk_2,
+\qquad
+\chi=\ell_1-h\ell_2.
+$$
+
+Under the baseline assumptions of fixed intercept, disabled permanent jump retention, independent residual innovations, and constant expected market drift:
+
+$$
+\overline e=\frac{\chi b_M}{\kappa}.
+$$
+
+The unconditional expected log-return rates are:
+
+$$
+\mu_1=\ell_1b_M-k_1\overline e,
+$$
+
+$$
+\mu_2=\ell_2b_M+k_2\overline e.
+$$
+
+The asset innovation-variance rates are:
+
+$$
+Q_i=\ell_i^2Q_M+\overline v_i^I.
+$$
+
+The gap innovation-variance rate is:
+
+$$
+Q_e=\chi^2Q_M+\overline v_1^I+h^2\overline v_2^I.
+$$
+
+The asset-gap innovation covariance rates are:
+
+$$
+C_1=\ell_1\chi Q_M+\overline v_1^I,
+$$
+
+$$
+C_2=\ell_2\chi Q_M-h\overline v_2^I.
+$$
+
+For constant residual volatility, use the resolved squared residual diffusion coefficient.
+
+Where supported residual-volatility models are stochastic, use their appropriate analytical long-run variance.
+
+Validate these expressions against the implemented DGP rather than blindly assuming configuration field names imply a particular mathematical convention.
+
+The formulas describe the continuous-time structural approximation. They need not coincide exactly with moments of the simulator's finite-substep numerical discretization.
+
+The baseline currently disables permanent jump retention. Do not expose the true evolving latent intercept to dealers in configurations where retention is enabled. If the reduced predictive model does not yet support a nonbaseline specification, report that limitation explicitly and validate it rather than silently using incorrect moments.
+
+Preserve the underlying DGP functionality in all cases.
+
+## 12. Estimate the dealer's own reference price
+
+Use a scalar Kalman filter for the dealer's own noisy log-price observations.
+
+Do not introduce a two-dimensional latent-gap filter.
+
+The approximate scalar prediction equation is:
+
+$$
+x_{i,t+1}=x_{i,t}+\mu_{i,t}^{D}+\xi_{i,t+1},
+$$
+
+with an analytically parameterized process innovation variance.
+
+The observation equation remains:
+
+$$
+y_{i,t}=x_{i,t}+\epsilon_{i,t}.
+$$
+
+For previous posterior variance P_t and process variance Q:
+
+$$
+P_{t+1|t}=P_t+Q,
+$$
+
+$$
+K_{t+1}^{\mathrm{filter}}
+=
+\frac{P_{t+1|t}}
+{P_{t+1|t}+\tau_i^2},
+$$
+
+$$
+\widehat x_{t+1}
+=
+\widehat x_{t+1|t}
++
+K_{t+1}^{\mathrm{filter}}
+(y_{t+1}-\widehat x_{t+1|t}),
+$$
+
+$$
+P_{t+1}
+=
+(1-K_{t+1}^{\mathrm{filter}})P_{t+1|t}.
+$$
+
+The prediction for the current observation must use information available at the previous tick. Do not use the current observation to construct its own prior.
+
+Handle the zero-observation-noise case correctly.
+
+Use an explicitly documented initial prior based on authorized information.
+
+With constant process variance and observation variance, the scalar steady-state posterior variance is:
+
+$$
+P_\infty
+=
+\frac{\sqrt{Q^2+4Q\tau_i^2}-Q}{2}.
+$$
+
+This may be used for initialization or numerical simplification, but preserve the distinction between posterior uncertainty about the current price level and future process uncertainty.
+
+## 13. Estimate the cointegration gap
+
+Use the paired asset's public midpoint as a proxy for its latent price.
+
+For dealer 1:
+
+$$
+\widehat e_{1,t}
+=
+\widehat x_{1,t}
+-h\log M_{2,t}-m.
+$$
+
+For dealer 2:
+
+$$
+\widehat e_{2,t}
+=
+\log M_{1,t}
+-h\widehat x_{2,t}-m.
+$$
+
+Define:
+
+$$
+d_{i,t}=\widehat e_{i,t}-\overline e.
+$$
+
+The paired public midpoint can contain endogenous inventory-induced price distortions. This is intentional.
+
+Do not filter those distortions using the paired asset's true latent price.
+
+For the research documentation, if:
+
+$$
+\log M_i=x_i+D_i,
+$$
+
+and:
+
+$$
+E_i=\widehat x_i-x_i,
+$$
+
+then:
+
+$$
+\widehat e_1-e=E_1-hD_2,
+$$
+
+$$
+\widehat e_2-e=D_1-hE_2.
+$$
+
+This creates an economically meaningful channel through which pricing distortions in one asset propagate into the other specialist's expectations.
+
+The arbitrageur may consequently contribute to cross-asset learning and price discovery by reducing those distortions. Treat this as a research hypothesis, not an established simulation result.
+
+## 14. Conditional expected returns
+
+Define:
+
+$$
+c_1=-k_1,\qquad c_2=k_2,
+$$
+
+$$
+\phi=e^{-\kappa\Delta},
+\qquad
+a_\Delta=\frac{1-\phi}{\kappa},
+$$
+
+where Delta is the public-tick interval in resolved model units.
+
+The dealer's conditional one-period expected log return is:
+
+$$
+\mu_{i,t}^D
+=
+\mu_i\Delta+c_i a_\Delta d_{i,t}.
+$$
+
+Within the hypothetical planning horizon, approximate future deviations from the equilibrium gap by their conditional expectations:
+
+$$
+d_{i,t+j}=d_{i,t}\phi^j.
+$$
+
+Thus, the stage-specific conditional log-return mean is:
+
+$$
+\mu_{i,j}^D
+=
+\mu_i\Delta+c_i a_\Delta d_{i,t}\phi^j.
+$$
+
+This is a deliberate dimensionality-reduction approximation.
+
+The future realized gap is stochastic under the true DGP. The specialist's reduced Bellman model does not explicitly integrate over future gap realizations.
+
+## 15. Conditional process variance
+
+For the linearized two-component structural dynamics, define:
+
+$$
+A_i=
+\begin{pmatrix}
+0&c_i\\
+0&-\kappa
+\end{pmatrix},
+$$
+
+$$
+\Sigma_i=
+\begin{pmatrix}
+Q_i&C_i\\
+C_i&Q_e
+\end{pmatrix}.
+$$
+
+The integrated process covariance is:
+
+$$
+\Omega_i
+=
+\int_0^\Delta
+e^{A_i s}\Sigma_i e^{A_i^\top s}\,ds.
+$$
+
+Only the asset-price innovation variance is required for the reduced scalar predictive model:
+
+$$
+v_i=(\Omega_i)_{11}.
+$$
+
+An equivalent analytical expression is:
+
+$$
+v_i
+=
+\int_0^\Delta
+\left[
+Q_i+2c_iC_i a(s)+c_i^2Q_e a(s)^2
+\right]ds,
+$$
+
+where:
+
+$$
+a(s)=\frac{1-e^{-\kappa s}}{\kappa}.
+$$
+
+Implement this analytically or through a numerically stable equivalent.
+
+Handle small kappa times Delta using stable exponential-difference calculations where appropriate.
+
+Do not confuse this conditional process variance with unconditional return variance or posterior observation uncertainty.
+
+In the reduced continuation model, innovations across successive hypothetical periods are treated as independent, conditional on the deterministic expected gap path. This omits serial dependence arising from future stochastic gap innovations and stochastic volatility.
+
+Document this approximation explicitly.
+
+## 16. Finite price-transition scenarios
+
+Approximate the dealer's subjective Gaussian log-return distribution with a configurable finite distribution.
+
+Use the following initial five-point moment-matched distribution:
+
+| Standardized innovation | Probability |
+|---:|---:|
+| -2 | 1/12 |
+| -1 | 1/6 |
+| 0 | 1/2 |
+| 1 | 1/6 |
+| 2 | 1/12 |
+
+This distribution satisfies:
+
+$$
+E[Z]=0,\quad E[Z^2]=1,\quad
+E[Z^3]=0,\quad E[Z^4]=3.
+$$
+
+At planning stage j, future monetary-price scenarios are:
+
+$$
+S'_k=S\exp\left(\mu_{i,j}^D+\sqrt{v_i}z_k\right).
+$$
+
+Use exact exponential conversion rather than replacing monetary price changes with arithmetic log-return approximations.
+
+The numerical scenario count must be configurable.
+
+The finite distribution does not reproduce the true DGP's jump tails, and the Gaussian approximation does not establish the existence of exponential moments under the true DGP.
+
+Do not make either claim.
+
+## 17. Current reference-price uncertainty
+
+The dealer observes a posterior distribution for its current latent log price, rather than the true price.
+
+At the initial decision of each rolling horizon, incorporate this uncertainty through finite posterior price scenarios:
+
+$$
+S_{0,l}
+=
+\exp(\widehat x_t+\sqrt{P_t}z_l).
+$$
+
+Use the associated scenario probabilities.
+
+The dealer must select one common initial quote action across all these unobserved current-price scenarios.
+
+Do not independently optimize quotes for each hidden current price and average the resulting optimized values. That would grant the dealer information it does not possess.
+
+The estimated gap remains a plug-in quantity calculated from the filtered own-price estimate and paired public midpoint.
+
+For future hypothetical periods, the reduced continuation model treats its hypothetical price state as observed.
+
+This is a deliberate approximation to the partially observed control problem. Do not introduce a full belief-state POMDP or additional stochastic filtering dimensions.
+
+## 18. Transition calculation timing
+
+Do not precompute and store a time-indexed sequence of realized dealer transition probabilities from the complete fundamental-price path.
+
+Update current dealer beliefs causally during the simulation.
+
+The dealer may reuse:
+
+- Analytical DGP constants.
+- Standardized scenario nodes and weights.
+- Static distributional calculations.
+- Numerical interpolation operators.
+- Parameterized continuation-value functions.
+- Reusable numerical buffers.
+
+Such reuse must never depend on future realized observations, public prices, executions, or latent states.
+
+---
+
+# Part V — Dealer economic objective
+
+## 19. Replace the assumed AS quoting model
+
+The dynamic program defined below must replace the existing Avellaneda–Stoikov pricing policy as the active specialist policy.
+
+Do not calculate AS quotes and then merely adjust them using the new transition probabilities.
+
+The new quote prices must be selected through the Bellman optimization.
+
+The former AS implementation may be preserved as a clearly separated legacy benchmark for reproducibility and comparisons, but it must not be invoked by the new dealer policy or silently used as a performance fallback.
+
+## 20. Unlimited bankroll and fixed risk capital
+
+Maintain the unlimited-bankroll assumption.
+
+Do not introduce:
+
+- Funding constraints beyond previously supported exchange modes.
+- Endogenous leverage restrictions.
+- Insolvency.
+- Agent exit.
+- Capital replenishment rules.
+- Capital allocations that evolve with realized historical P&L.
+
+Define fixed allocated risk capital:
+
+$$
+K_{D,i}=\kappa_D L_i S_{i,0},
+$$
+
+where:
+
+- L_i is the specialist's absolute inventory limit.
+- S_i,0 is a fixed initial benchmark price.
+- kappa_D is a common configurable dimensionless risk-capital coefficient.
+
+This quantity represents economic risk-bearing preferences, not actual funding available to the exchange.
+
+Calculate it once during initialization and hold it fixed throughout the simulation.
+
+## 21. Prospective P&L utility
+
+The dealer maximizes:
+
+$$
+\sup_{\pi_D}
+E_t^{D,\pi_D}
+\left[
+U_\varepsilon
+\left(
+1+\frac{\Pi_{t,t+H}}{K_D}
+\right)
+\right],
+$$
+
+where Pi is cumulative prospective monetary P&L over the planning horizon.
+
+Historical realized P&L before the current planning horizon does not enter the utility argument.
+
+Use the globally concave tangent-line extension of logarithmic utility:
+
+$$
+U_\varepsilon(w)=
+\begin{cases}
+\log w,&w\geq\varepsilon,\\
+\log\varepsilon+
+\frac{w-\varepsilon}{\varepsilon},
+&w<\varepsilon.
+\end{cases}
+$$
+
+Require:
+
+$$
+0<\varepsilon<1.
+$$
+
+This utility is:
+
+- Defined for every real-valued prospective wealth state.
+- Increasing.
+- Continuously differentiable.
+- Globally concave.
+- Identical to logarithmic utility above the extension threshold.
+
+The extension is linear below epsilon. It therefore does not introduce risk-seeking preferences in the loss region, although strict risk aversion is lost locally in that linear region.
+
+Do not clip prospective losses or substitute absolute values inside a logarithm.
+
+## 22. Planning horizon and discount factor
+
+Use one configurable dealer planning horizon H_D.
+
+The initial proposed default is ten public ticks.
+
+The same horizon must govern:
+
+- The dealer's expected-utility optimization.
+- The cumulative fill-probability assessment of outstanding orders.
+
+Set the temporal discount factor to one.
+
+Risk capital represents sensitivity to uncertain monetary outcomes, not temporal discounting.
+
+A fixed positive discount multiplier applied only to terminal utility would not change the maximizing policy. Do not introduce arbitrary intermediate discounting, as it would change the selected economic objective.
+
+---
+
+# Part VI — The dealer Bellman problem
+
+## 23. Reduced state space
+
+Use the following stochastic Bellman state:
+
+$$
+s=(q,w,S),
+$$
+
+where:
+
+- q is signed inventory.
+- w is normalized prospective wealth.
+- S is the hypothetical reference price.
+
+Define:
+
+$$
+w_j=1+\frac{\Pi_{t,t+j}}{K_D}.
+$$
+
+At the beginning of each new rolling planning horizon:
+
+$$
+w_0=1.
+$$
+
+The stage and current estimated gap determine the predictive transition operator.
+
+The estimated gap may index reusable continuation functions, with deterministic hypothetical evolution:
+
+$$
+d'=\phi d.
+$$
+
+It is not an additional stochastic transition requiring integration over future gap shocks.
+
+Do not include:
+
+- The complete order book.
+- The variable-dimensional outstanding-order configuration.
+- Individual order ages.
+- Explicit order retention and cancellation value functions.
+- Other agents' inventories.
+- Historical dealer wealth.
+- True latent DGP states.
+
+The actual exchange and order-management modules continue to track these quantities wherever applicable.
+
+The reduced Bellman problem is intentionally not the globally optimal control problem of the complete virtual exchange.
+
+## 24. Action space
+
+The specialist chooses bid and ask prices:
+
+$$
+a=(p_b,p_a).
+$$
+
+Include the option not to quote either side.
+
+Retain the configured desired quote quantity of ten units per side.
+
+Do not optimize desired quantity during this implementation.
+
+In the reduced continuation model, available bid and ask quantities respect the hypothetical inventory:
+
+$$
+Q_D^b(q)=\min(Q_D,L-q),
+$$
+
+$$
+Q_D^a(q)=\min(Q_D,L+q).
+$$
+
+At the actual root decision, apply the existing shared feasibility rules, including outstanding-order commitments and planned cancellations or reductions.
+
+Do not net bid and ask commitments against one another.
+
+Prevent crossed own quotes.
+
+The candidate-price grid must permit inventory and drift to shift the complete bid–ask interval. Do not unnecessarily require both quotes to straddle a particular reservation price.
+
+Use valid positive prices and the established exchange price-tick rounding rules.
+
+The reduced execution model uses maker fees. Accordingly, candidate actions should be intended as passive quotes. At the actual root, account for the frozen opposing book and planned own-order cancellations when assessing this assumption.
+
+If an actual quote becomes marketable upon arrival because the exchange state has changed, the exchange's authoritative matching and fee rules apply.
+
+Do not treat all actual dealer fills as maker fills merely because the predictive model assumes passive liquidity provision.
+
+## 25. Exact monetary P&L transition
+
+Within the subjective model, let B and A be the quantities purchased and sold by the specialist during the current public tick.
+
+Then:
+
+$$
+q'=q+B-A.
+$$
+
+Let G be net execution P&L measured relative to the current hypothetical reference price.
+
+The wealth transition is:
+
+$$
+w'
+=
+w+
+\frac{G+q'(S'-S)}{K_D}.
+$$
+
+This follows from the actual cash-and-inventory accounting identity.
+
+For a bid fill of quantity f at price p_b:
+
+$$
+G_b=f[S-(1+f_m)p_b].
+$$
+
+For an ask fill of quantity f at price p_a:
+
+$$
+G_a=f[(1-f_m)p_a-S].
+$$
+
+Here f_m is the configured maker fee fraction.
+
+These expressions include fees exactly within the predictive execution model.
+
+Do not charge fees twice.
+
+Actual P&L reporting must continue to use realized execution prices and actual maker/taker fees.
+
+## 26. Subjective execution model
+
+The dealer assumes:
+
+- Only its own liquidity trader submits demand.
+- There is at most one directional liquidity submission per tick.
+- Arrival, direction, volume, and price tolerance have the configured known distributions.
+- Liquidity demand is independent of future reference-price innovations.
+- The modeled quote is available to satisfy eligible demand.
+
+For a liquidity quantity v:
+
+$$
+f_b(v)=\min(v,Q_D^b),
+$$
+
+$$
+f_a(v)=\min(v,Q_D^a).
+$$
+
+Use the complete configured liquidity quantity distribution:
+
+$$
+\rho_v=P(Q_L=v).
+$$
+
+Where multiple liquidity quantities produce the same capped fill quantity, their probabilities may be aggregated.
+
+Do not replace the quantity distribution with its mean.
+
+Bid and ask executions are mutually exclusive within one hypothetical public tick.
+
+The continuation model abstracts from full queue competition, persistent-order configurations, and intratick latency interactions.
+
+Actual execution is still governed by the existing exchange.
+
+## 27. Terminal condition
+
+Let V_h denote the value function with h public ticks remaining.
+
+The terminal value is:
+
+$$
+V_0(q,w,S)=U_\varepsilon(w).
+$$
+
+Inventory is marked to the hypothetical terminal reference price through the accumulated P&L transition.
+
+Do not introduce a forced terminal liquidation or separate terminal inventory penalty.
+
+The dealer is a continuing economic agent using a finite rolling planning horizon, not an agent that exits the market when that horizon ends.
+
+## 28. Post-decision value function
+
+Exploit the independence between modeled liquidity demand and subsequent price innovations.
+
+Define the post-decision continuation value:
+
+$$
+C_h(q,\widetilde w,S;d)
+=
+\sum_k\pi_k
+V_{h-1}
+\left(
+q,
+\widetilde w+
+\frac{q(S'_k-S)}{K_D},
+S'_k;
+\phi d
+\right).
+$$
+
+This integrates over future price scenarios after the execution-dependent inventory and cash changes have occurred.
+
+Compute or cache this function separately from the bid and ask action evaluations.
+
+Do not repeatedly integrate over the same price scenarios for every bid–ask combination.
+
+## 29. Bid-side marginal value
+
+For a candidate bid, define:
+
+$$
+g_b(v,p_b)
+=
+\frac{
+f_b(v)[S-(1+f_m)p_b]
+}{K_D}.
+$$
+
+Then:
+
+$$
+B_h(s,p_b)
+=
+\lambda_b(p_b;M)
+\sum_v\rho_v
+\left[
+C_h(q+f_b(v),w+g_b(v,p_b),S;d)
+-
+C_h(q,w,S;d)
+\right].
+$$
+
+The no-bid action has marginal value zero.
+
+## 30. Ask-side marginal value
+
+Define:
+
+$$
+g_a(v,p_a)
+=
+\frac{
+f_a(v)[(1-f_m)p_a-S]
+}{K_D}.
+$$
+
+Then:
+
+$$
+A_h(s,p_a)
+=
+\lambda_a(p_a;M)
+\sum_v\rho_v
+\left[
+C_h(q-f_a(v),w+g_a(v,p_a),S;d)
+-
+C_h(q,w,S;d)
+\right].
+$$
+
+The no-ask action has marginal value zero.
+
+## 31. Factorized Bellman equation
+
+Because the liquidity trader submits at most one direction during a public tick:
+
+$$
+V_h(s;d)
+=
+C_h(q,w,S;d)
++
+\max_{(p_b,p_a)\in\mathcal A(s)}
+[B_h(s,p_b)+A_h(s,p_a)].
+$$
+
+If the feasible action set factors across sides:
+
+$$
+V_h(s;d)
+=
+C_h(q,w,S;d)
++\max_{p_b}B_h(s,p_b)
++\max_{p_a}A_h(s,p_a).
+$$
+
+If feasibility constraints couple the two sides, first compute all individual bid and ask marginal values, then select the best feasible combination.
+
+Do not recompute their underlying stochastic integrations for every pair.
+
+This factorization is exact under the specified reduced execution model.
+
+It is not an assertion that bid and ask executions are mutually exclusive in the actual multi-agent exchange.
+
+## 32. Public midpoint in the continuation model
+
+At the actual initial decision, evaluate liquidity-demand probabilities relative to the frozen observed public midpoint.
+
+The midpoint must remain fixed across alternative current candidate actions.
+
+For subsequent hypothetical decision states, approximate the future public midpoint by the hypothetical reference price S.
+
+This avoids introducing another endogenous state into the Bellman problem.
+
+Document that this assumes future public midpoints approximately track the hypothetical reference-price process.
+
+## 33. Root optimization under current observation uncertainty
+
+The actual initial quote action must be shared across every current latent-price scenario.
+
+For each candidate action, compute the corresponding no-fill, bid-fill, and ask-fill values conditional on each possible current price.
+
+Average those action values using the posterior scenario probabilities.
+
+Only then maximize over feasible quote actions.
+
+In particular, preserve the ordering:
+
+$$
+\max_a\sum_l\omega_l Q(s_l,a),
+$$
+
+rather than:
+
+$$
+\sum_l\omega_l\max_a Q(s_l,a).
+$$
+
+The latter would implicitly allow the dealer to condition its action on an unobserved true current price.
+
+---
+
+# Part VII — Numerical solution and computational architecture
+
+## 34. Solution method
+
+Use finite-horizon interpolated backward induction.
+
+Do not use infinite-horizon value iteration, reinforcement learning, policy-gradient methods, or Monte Carlo estimation of the Bellman transition probabilities.
+
+Implement:
+
+1. Terminal utility.
+2. Post-decision price-transition integration.
+3. Bid-side marginal action values.
+4. Ask-side marginal action values.
+5. Feasible-action maximization.
+6. Root action selection under current posterior uncertainty.
+7. Shared order reconciliation.
+
+At each actual public tick, the dealer:
+
+1. Receives its frozen authorized observations.
+2. Updates its scalar filter.
+3. Calculates its estimated cointegration gap and predictive parameters.
+4. Evaluates the relevant continuation functions.
+5. Optimizes the current quote action.
+6. Reconciles its existing orders.
+7. Submits a complete frozen action plan.
+
+The first action is implemented.
+
+At the next public tick, the dealer updates its information and begins a new rolling planning horizon.
+
+This is receding-horizon stochastic control.
+
+## 35. Numerical grids
+
+Use configurable numerical grids.
+
+Initial illustrative resolutions:
+
+| Dimension | Starting resolution |
+|---|---:|
+| Inventory | Exact integer quantity ticks |
+| Prospective wealth | 31 points |
+| Normalized log price | 21 points |
+| Candidate bids | Approximately 9 prices, plus no quote |
+| Candidate asks | Approximately 9 prices, plus no quote |
+| Price innovations | 5 scenarios |
+| Liquidity volume | Full configured distribution |
+| Planning horizon | 10 public ticks |
+
+These are starting numerical resolutions, not empirically calibrated or converged values.
+
+Use interpolation for continuous state dimensions.
+
+Do not interpolate inventory in the initial reference implementation.
+
+Normalize monetary price by a fixed benchmark or fixed risk-capital scale where useful.
+
+For example:
+
+$$
+z=\log(S/S_{i,0}).
+$$
+
+Preserve the economic relationship between physical inventory, current monetary prices, and fixed allocated risk capital.
+
+Do not make the dealer's risk exposure invariant to increases in an asset's monetary price when risk capital remains fixed.
+
+## 36. Grid boundaries
+
+The wealth grid must:
+
+- Include w = 1.
+- Resolve the vicinity of epsilon.
+- Permit negative prospective wealth where reachable.
+- Accommodate material gains and losses under the finite predictive model.
+
+Construct price and wealth grid ranges from the relevant scenario support, horizon, inventory limits, and feasible quote prices.
+
+Do not silently clamp out-of-grid P&L or price transitions.
+
+Use explicit adaptive expansion, an appropriately validated boundary method, or a reference-solver fallback.
+
+Record boundary excursions and verify that boundary handling does not materially distort the optimal policy.
+
+At terminal states, evaluate the utility function directly where possible rather than unnecessarily interpolating it.
+
+The quote-price grid must span both sides of economically plausible valuations and allow inventory-dependent displacement.
+
+Make its range and resolution configurable. Base the initial range on quantities such as the known liquidity-price tolerance, predictive price uncertainty, current public midpoint, and expected terminal price.
+
+Do not prescribe AS prices as the selected actions.
+
+Test whether the optimum repeatedly occurs at a candidate-grid boundary and expand or refine the grid when necessary.
+
+## 37. Reachable inventory states
+
+For local reference solves, exploit reachability.
+
+Let f_max be the maximum possible modeled fill quantity per public tick.
+
+Starting from q_0, the reachable inventory at elapsed stage j is contained in:
+
+$$
+[q_0-jf_{\max},q_0+jf_{\max}]
+\cap[-L,L].
+$$
+
+With quantity ticks of one, maximum liquidity demand of three units, and a ten-tick horizon:
+
+$$
+N_q(j)\leq6j+1.
+$$
+
+This gives at most 61 reachable inventory states at the terminal stage rather than 401 possible global inventory states.
+
+Use stage-dependent reachable inventory grids where appropriate.
+
+The reachability reduction applies only to the specialist's subjective liquidity-only execution model.
+
+Actual inventory remains governed by the full exchange and may change differently.
+
+## 38. Computational factorization
+
+Implement the following three numerical reductions:
+
+1. Restrict local inventory grids to reachable states.
+2. Separate bid and ask action values.
+3. Integrate over price transitions through the post-decision continuation function before evaluating execution-dependent actions.
+
+Use:
+
+- Contiguous numerical arrays.
+- In-place operations where appropriate.
+- Reusable workspaces and buffers.
+- Concrete Julia types.
+- Preallocated interpolation indices and weights where possible.
+- Aggregation of identical capped fill outcomes.
+- Efficient reductions over scenario dimensions.
+- Threading across independent assets or table calculations where beneficial and deterministic.
+
+Do not materialize a dense state-action-transition tensor.
+
+Avoid allocation-heavy recursive tree enumeration.
+
+## 39. Reusable continuation-value functions
+
+A full local backward-induction solve at every public tick may remain prohibitively expensive even after factorization.
+
+Implement a small exact or high-resolution local reference solver first to establish numerical correctness.
+
+Then implement a computationally practical method for reusing continuation functions across ticks.
+
+A suitable approach is a parameterized value-function family:
+
+$$
+V_h(q,w,S;d),
+$$
+
+with deterministic hypothetical parameter transition:
+
+$$
+d'=\phi d.
+$$
+
+Construct reusable continuation tables or an equivalent validated approximation indexed by current predictive parameters.
+
+For example, use a configurable grid over d and normalized price, with interpolation in continuous dimensions.
+
+The parameter d introduces a storage dimension in reusable tables, but not an additional stochastic innovation dimension.
+
+It is permissible to construct static continuation tables before trading begins, provided they depend exclusively on fixed configuration parameters and hypothetical states.
+
+This must not become precomputation of realized future beliefs from the actual DGP path.
+
+Where possible:
+
+- Reuse continuation tables across compatible dealers or simulation seeds.
+- Cache using all relevant economic and numerical parameters.
+- Retain only the stage buffers necessary during backward induction.
+- Retain the continuation objects needed for root optimization rather than storing every intermediate policy unnecessarily.
+- Invalidate incompatible caches when parameters, numerical grids, or implementation versions change.
+
+The local reference solver should remain available for comparison, validation, and out-of-domain evaluations.
+
+Do not silently fall back to AS or replace the multiperiod objective with a frozen-inventory one-period approximation if the DP is expensive.
+
+Benchmark the local and reusable methods.
+
+Report:
+
+- Initialization cost.
+- Memory usage.
+- Per-dealer decision latency.
+- Per-public-tick computational cost.
+- Full-simulation runtime or extrapolated runtime if a full run is infeasible.
+- Numerical differences between the reusable and reference solvers.
+
+Clearly distinguish measured results from extrapolated estimates.
+
+---
+
+# Part VIII — Persistent order management
+
+## 40. Motivation
+
+The existing policy preserves favorable resting orders, allowing them to retain time priority.
+
+However, an order may remain favorable relative to a newly desired quote while its probability of execution becomes negligible.
+
+Such orders can occupy desired quote quantity or inventory capacity for prolonged periods during reference-price excursions.
+
+Introduce a forward-looking execution-probability criterion.
+
+Do not impose an arbitrary maximum GTC order age as a substitute for this criterion.
+
+## 41. Single-period fill probability
+
+For an existing ask at fixed price p, define:
+
+$$
+d_a=\log(p/M).
+$$
+
+For an existing bid:
+
+$$
+d_b=\log(M/p).
+$$
+
+The probability of receiving eligible liquidity demand is given by the analytical liquidity-demand probabilities above.
+
+If A(p) denotes the executable quantity ahead of the order, an approximate probability of receiving a positive fill is:
+
+$$
+\lambda_{\mathrm{fill}}(p)
+=
+\lambda_{\mathrm{demand}}(p)
+P(Q_L>A(p)).
+$$
+
+Use observable queue information when available through the authorized interface.
+
+Do not access other agents' private order metadata.
+
+If exact queue information is unavailable, use an explicitly documented approximation.
+
+A static queue-ahead approximation does not model future queue depletion, replenishment, or priority changes. Do not claim that it gives the exact actual execution probability.
+
+## 42. Multiperiod execution probability
+
+Evaluate the probability of at least one positive fill over the same planning horizon used by the dealer's DP:
+
+$$
+\mathcal F_H(p)
+=
+P_D(\text{at least one fill within }H\text{ ticks}).
+$$
+
+Let:
+
+$$
+J_h(d)=P_D(\text{no fill over the next }h\text{ ticks}\mid d).
+$$
+
+The boundary condition is:
+
+$$
+J_0(d)=1.
+$$
+
+The survival recursion is:
+
+$$
+J_h(d)
+=
+[1-\lambda_{\mathrm{fill}}(d)]
+\sum_{d'}P(d'|d)J_{h-1}(d').
+$$
+
+The cumulative fill probability is:
+
+$$
+\mathcal F_H(d)=1-J_H(d).
+$$
+
+For time-dependent conditional drift, use the appropriate stage-specific transition operator.
+
+For signed log-distance from a fixed resting price:
+
+- Ask distance decreases as the modeled midpoint rises.
+- Bid distance increases as the modeled midpoint rises.
+
+Preserve the correct signs when constructing distance transitions.
+
+Use the observed current public midpoint for the initial distance.
+
+For future midpoint movements, use the specialist's subjective price-transition model as a reduced-form approximation. A practical implementation is to anchor the hypothetical public midpoint at the observed current midpoint and apply the predicted log-return innovations.
+
+Evaluate the recursion using a compact distance grid, weighted shifts, and interpolation.
+
+For stationary transition probabilities, its matrix representation is:
+
+$$
+\mathbf J_h=DP\mathbf J_{h-1},
+$$
+
+where:
+
+$$
+D=\operatorname{diag}(1-\lambda_{\mathrm{fill}}).
+$$
+
+Do not needlessly construct dense matrices or compute dense matrix powers.
+
+Reuse static numerical components where possible, without accessing future realized market states.
+
+## 43. Revised cancellation rule
+
+Introduce:
+
+$$
+\varepsilon_{\mathrm{fill}}\in(0,1).
+$$
+
+Cancel an existing order when:
+
+$$
+\mathcal F_{H_D}(p)<\varepsilon_{\mathrm{fill}}.
+$$
+
+Apply this criterion even if the order's price is favorable relative to the newly desired quote.
+
+The initial proposed minimum cumulative fill probability is 1%.
+
+Retain the remaining existing reconciliation rules:
+
+- Preserve favorable orders when still desired and sufficiently likely to execute.
+- Cancel economically unfavorable orders.
+- Reduce excess quantities without losing priority where permitted.
+- Retain older orders first at the same price.
+- Submit new orders only for the required remaining quantity.
+- Use cancel-and-replace when repricing is required.
+- Release reservations consistently when cancellations or reductions execute.
+
+If the optimal dealer action is not to quote a side, remove unwanted outstanding orders on that side.
+
+Do not cancel a low-probability order and then immediately recreate an economically identical order.
+
+Apply the low-fill-probability criterion when considering replacement orders as well.
+
+Where practical, exclude such new orders from the actual root's admissible action candidates before selecting the best remaining action.
+
+## 44. Explicit exclusion of cancellation from Bellman optimization
+
+Do not introduce:
+
+$$
+V_h^{\mathrm{retain}},
+\qquad
+V_h^{\mathrm{cancel}},
+$$
+
+or corresponding order-level retention actions into the Bellman state space.
+
+This is an intentional dimensionality-reduction decision.
+
+The complete dealer policy is a composition:
+
+$$
+\pi_D
+=
+\mathcal R
+\left(
+\pi_D^{DP},
+\mathcal O_t,
+\mathcal F_{H_D}
+\right),
+$$
+
+where:
+
+- pi_D^DP is the optimized economic quoting policy.
+- O_t is the existing outstanding-order configuration.
+- F_H is the estimated cumulative execution probability.
+- R is the existing reconciliation mechanism, amended by the new probability criterion.
+
+The probability threshold is a model-informed order-management approximation, not a proof of utility-maximizing order cancellation.
+
+All cancellation decisions must be made as part of the frozen beginning-of-tick plan.
+
+The exchange must not automatically perform additional dealer cancellations in response to intratick price changes.
+
+---
+
+# Part IX — Configuration
+
+## 45. Configuration requirements
+
+Extend the existing TOML configuration using consistent naming and unit conventions.
+
+Preserve compatibility with existing configurations wherever meaningful.
+
+Suggested new or revised parameters:
+
+| Parameter | Proposed initial value or treatment |
+|---|---|
+| Active dealer policy | Dynamic programming |
+| Desired dealer quote quantity | 10 units |
+| Dealer inventory limit | 200 units |
+| Dealer planning horizon | 10 public ticks |
+| Risk-capital coefficient | 0.10 |
+| Utility extension threshold | 0.10 |
+| Minimum cumulative fill probability | 0.01 |
+| Mean liquidity price tolerance | 0.001 log-price units, approximately 10 bps |
+| Observation-noise standard deviations | Configurable; not yet economically calibrated |
+| Information-precision coefficient | Configurable |
+| Wealth-grid resolution | Initially 31 |
+| Normalized-price-grid resolution | Initially 21 |
+| Quote-grid resolution | Initially approximately 9 candidates per side |
+| Price-transition scenarios | Initially 5 |
+| Predictive-parameter grid | Configurable and benchmarked |
+| Numerical boundary handling | Explicitly configured or documented |
+
+The risk-capital coefficient, extension threshold, fill-probability threshold, and price-tolerance magnitude are proposed demonstration defaults, not calibrated parameters.
+
+Validate their economic and numerical effects.
+
+The old AS parameters gamma, sigma, and k must not determine the active dynamic-programming dealer's quotes.
+
+Remove any ambiguity between:
+
+- The AS arrival-intensity parameter k.
+- The new liquidity exponential price-tolerance parameter k_L.
+- Cointegration mean-reversion coefficients.
+- The dimensionless risk-capital coefficient.
+
+Clearly identify any legacy configuration fields retained solely for the AS benchmark.
+
+Preserve existing fixed and randomized latency modes. Do not change the baseline latency policy automatically to make a particular agent more profitable.
+
+---
+
+# Part X — Diagnostics and validation
+
+## 46. Preserve the distinction between price concepts
+
+Maintain separate internal and reporting representations of:
+
+1. True latent reference price.
+2. Noisy private dealer observation.
+3. Filtered dealer reference-price estimate.
+4. Dealer estimated cointegration gap.
+5. Indicative dealer valuation or quote midpoint.
+6. Actual executable public bid, ask, and midpoint.
+
+Do not publish a private filtered reference price or true latent reference price as though it were an executable public midpoint.
+
+Any indicative dealer mark used internally must be clearly distinguished from executable liquidity.
+
+Diagnostic exports may contain latent and private information for the researcher, provided those exports are not accessible to agent policies during trading.
+
+## 47. Dealer optimization diagnostics
+
+Provide optional, efficiently sampled diagnostics for:
+
+- Current inventory.
+- Fixed allocated risk capital.
+- Filtered reference price and posterior variance.
+- Estimated gap.
+- Predicted conditional drift and process variance.
+- Selected bid and ask prices.
+- Expected utility of the selected action.
+- No-fill continuation value.
+- Bid and ask marginal values.
+- Desired and feasible quote quantities.
+- Existing-order cumulative fill probabilities.
+- Cancellation reasons.
+- Grid-boundary excursions.
+- Continuation-cache hits and misses.
+- Solver runtime.
+
+Do not enable enormous per-action diagnostic exports by default.
+
+## 48. Informed-trader diagnostic decomposition
+
+The current baseline performance report shows very few informed-trader executions and negative realized P&L, while the legacy AS dealers are profitable.
+
+Do not treat this as sufficient evidence that the informed strategy is incorrectly implemented.
+
+The baseline combines:
+
+- Infrequent information events.
+- Large potential jump magnitudes.
+- Limited available dealer depth.
+- Fixed latency priority favoring dealers.
+- Potentially substantial AS inventory-induced quote distortions.
+- Effectively price-inelastic liquidity demand in the previous implementation.
+
+Add diagnostics allowing these mechanisms to be distinguished.
+
+For matched entry and exit quantity f, let d be +1 for a long and -1 for a short.
+
+Decompose round-trip monetary P&L as:
+
+$$
+\Pi=
+df(S_{\mathrm{exit}}-S_{\mathrm{entry}})
++
+df(S_{\mathrm{entry}}-p_{\mathrm{entry}})
++
+df(p_{\mathrm{exit}}-S_{\mathrm{exit}})
+-
+\mathrm{Fees}.
+$$
+
+The terms represent:
+
+1. Fundamental price movement.
+2. Entry execution edge.
+3. Exit execution edge.
+4. Transaction costs.
+
+Use actual matched quantities and actual execution fees.
+
+Handle partial entries and exits consistently. Document the inventory-lot matching convention.
+
+Also record, where practical:
+
+- Information-event identifier and timestamp.
+- Signaled future reference price.
+- Target exposure.
+- Submitted quantity and limit price.
+- Filled quantity.
+- Residual unfilled quantity.
+- Order rejection or expiration reason.
+- Latency rank.
+- Actual exit price.
+- Holding duration.
+
+These diagnostics are for research and reporting only.
+
+Do not feed them into the specialist's decision policy.
+
+## 49. Controlled information-event experiments
+
+Implement deterministic validation scenarios containing an isolated positive or negative fundamental-price jump.
+
+Verify that the informed trader:
+
+- Receives its signal at the intended time.
+- Submits entry orders before the event.
+- Respects its fee-adjusted price bounds.
+- Obtains the expected quantity when eligible liquidity is available.
+- Attempts liquidation according to its previously specified policy.
+- Produces correct monetary P&L under controlled execution conditions.
+
+Test the effects of:
+
+- Sufficient versus insufficient resting depth.
+- Dealer quote skew.
+- Fixed versus randomized latency.
+- Fees.
+- Partial entry and exit fills.
+- Marketable-limit expiration and conversion.
+
+Do not modify the informed trader to guarantee profitability.
+
+A genuinely unprofitable informed trader under endogenous pricing and execution constraints is a valid economic outcome.
+
+## 50. Required tests
+
+Add or update automated tests covering the following.
+
+### Exchange
+
+- Immediate partial and complete marketable-limit execution.
+- Residual pending marketable-limit execution against newly available liquidity.
+- End-of-tick conversion.
+- Expiration before conversion.
+- Custom IOC next-rank expiration and tick rollover.
+- Original price bounds throughout pending execution.
+- Separate pending and resting priority.
+- No self trades or improperly crossed resting books.
+- Atomic settlement and reservation accounting.
+
+### Liquidity demand
+
+- Exponential concession draws.
+- Correct side-specific maximum or minimum acceptable prices.
+- Valid price rounding.
+- No more than one directional submission per tick.
+- TICK expiration without persistent resting liquidity.
+- Analytical eligibility probabilities versus controlled simulated frequencies.
+
+### Information causality
+
+- No dealer access to true current latent prices.
+- No access to the paired asset's latent price.
+- No future observations.
+- No post-arrival policy revisions.
+- Independent and reproducible observation-noise streams.
+- Proper missing-midpoint fallback.
+- No unauthorized informed-trader or arbitrageur information in the dealer policy.
+
+### Predictive model
+
+- Correct resolved parameter units.
+- Analytical moment calculations.
+- Scalar-filter updates.
+- Zero-observation-noise behavior.
+- Correct estimated-gap signs for both dealers.
+- Conditional drift convergence toward the unconditional drift.
+- Valid nonnegative process variances.
+- Finite-scenario probabilities summing to one.
+- Five-point innovation moment matching.
+
+### Utility and Bellman optimization
+
+- Utility continuity at epsilon.
+- Derivative continuity at epsilon.
+- Global monotonicity and concavity.
+- Correct treatment of negative prospective wealth.
+- Fixed risk capital independent of historical P&L.
+- Exact monetary P&L transitions.
+- Correct terminal utility.
+- One-step DP agreement with direct exhaustive expected-utility optimization.
+- Multiperiod agreement with exhaustive enumeration in very small problems.
+- Agreement between joint action enumeration and factorized bid–ask evaluation.
+- Agreement between post-decision and unfactorized price integration.
+- Common root action across hidden current-price scenarios.
+- Valid inventory limits.
+- No-quote actions.
+- Deterministic handling of action-value ties.
+- Explicit grid-boundary behavior.
+- Numerical convergence or sensitivity to grid refinement.
+- Agreement between reusable continuation functions and the local reference solver.
+
+### Persistent order management
+
+- Correct zero-horizon survival probability.
+- Constant-distance analytical special case.
+- Probability bounds between zero and one.
+- Cumulative fill probability nondecreasing in horizon.
+- Correct bid and ask distance-transition signs.
+- Cancellation of sufficiently unlikely favorable orders.
+- Retention of sufficiently likely favorable orders.
+- No repeated cancellation and recreation of identical low-probability orders.
+- Correct release of inventory commitments.
+
+### Accounting and regression
+
+- Aggregate signed inventory conservation.
+- Cash and fee accounting.
+- Aggregate agent P&L reconciliation against exchange fees when common marks and initial conditions imply that identity.
+- Preservation of informed-trader behavior outside the explicitly revised exchange mechanics.
+- Reproducibility under fixed seeds.
+- Correct randomized-latency behavior.
+
+## 51. Numerical performance tests
+
+Benchmark representative configurations using the existing baseline as a starting point.
+
+Measure the dealer solver separately from:
+
+- Fundamental-price generation.
+- Exchange matching.
+- Order reconciliation.
+- Reporting.
+- Plot generation.
+
+Include a small reference configuration that can be checked exhaustively.
+
+Then test a realistic configuration with multiple dealers, ten-tick planning horizons, the configured liquidity volume distribution, and realistic simulation lengths.
+
+Avoid reporting merely theoretical speedup factors as measured runtime improvements.
+
+If the complete baseline cannot be run within available computational resources, report what was actually executed, the observed bottlenecks, and a justified runtime extrapolation.
+
+Do not claim full-scale validation without having performed it.
+
+---
+
+# Part XI — Research and mathematical documentation
+
+## 52. Documentation deliverables
+
+Create or update a dedicated mathematical specification for the specialist dealer.
+
+It must be sufficiently self-contained to serve as a reference when writing the research paper and presentation.
+
+Preserve derivations, assumptions, motivations, limitations, and numerical decisions—not merely the final equations.
+
+At minimum, document:
+
+- The true DGP versus the subjective dealer model.
+- The information available to each agent.
+- Analytical long-run DGP moments.
+- Conditional error-correction forecasts.
+- Noisy observations and scalar filtering.
+- The rationale for using the paired public midpoint instead of a separate latent-gap filter.
+- Price-sensitive liquidity demand.
+- Fixed risk capital and unlimited bankroll.
+- The extended logarithmic utility.
+- Exact prospective monetary P&L accounting.
+- The Bellman state and action spaces.
+- Bid–ask action separability.
+- Post-decision value-function factorization.
+- Numerical interpolation and continuation-function reuse.
+- Multiperiod fill probabilities.
+- The deliberate exclusion of order retention and cancellation from the Bellman state space.
+- The limitations of the dealer's liquidity-only counterparty beliefs.
+- The distinction between the reduced optimal policy and the actual full exchange-control problem.
+
+Preserve the theoretical developments in the following subsections even where they do not enter the active implementation.
+
+## 53. Connection to Avellaneda–Stoikov
+
+The original AS reservation price under arithmetic Brownian price dynamics and exponential utility has the familiar form:
+
+$$
+r^{AS}=S-q\gamma\sigma^2H.
+$$
+
+Our motivation for departing from the assumed AS formula includes:
+
+- Multiplicative reference-price dynamics.
+- Cointegration-induced conditional drift.
+- Stochastic volatility and jumps.
+- Noisy specialist information.
+- Discrete public ticks.
+- Random-volume liquidity demand.
+- Persistent orders and latency.
+- Prospective logarithmic utility rather than exponential utility.
+
+Consider the simplified holding problem with known current reference price S and terminal price S_H.
+
+Define prospective wealth:
+
+$$
+W(q)=K_D+q(S_H-S).
+$$
+
+If an infinitesimal additional position dq can be acquired at price p, terminal wealth becomes:
+
+$$
+W(q)+dq(S_H-p).
+$$
+
+The marginal indifference price under logarithmic utility satisfies:
+
+$$
+E_D\left[
+\frac{S_H-r(q)}{W(q)}
+\right]=0.
+$$
+
+Hence:
+
+$$
+r(q)=
+\frac{E_D[S_H/W(q)]}
+{E_D[1/W(q)]}.
+$$
+
+At zero inventory:
+
+$$
+r(0)=E_D[S_H],
+$$
+
+and differentiating at q = 0 yields:
+
+$$
+r'(0)
+=
+-\frac{\operatorname{Var}_D(S_H)}{K_D}.
+$$
+
+Thus:
+
+$$
+r(q)
+=
+E_D[S_H]
+-
+\frac{q}{K_D}\operatorname{Var}_D(S_H)
++
+O(q^2),
+$$
+
+under appropriate regularity conditions.
+
+This establishes the local correspondence:
+
+$$
+\gamma_{\mathrm{effective}}=\frac{1}{K_D}.
+$$
+
+The derivation is for a simplified holding problem with known current price and sufficiently regular finite subjective outcomes. It is not the optimal executable quote of the complete dealer DP.
+
+Preserve this distinction.
+
+Under uncertainty about the current reference price, the first-order calculation generally involves the covariance between the terminal price and the marked holding-period price change, rather than simply terminal-price variance. Do not apply the known-current-price expression without qualification.
+
+## 54. Why we retain dynamic programming
+
+We considered replacing the dealer DP with a generalized AS reservation price or direct expected-utility optimization under a frozen-inventory continuation approximation.
+
+Those approaches would be substantially cheaper.
+
+However, they would not fully account for the dealer's ability to alter inventory through future contingent executions.
+
+The selected finite-horizon DP explicitly values those future execution opportunities.
+
+The Gaussian predictive approximation simplifies the transition law; it does not eliminate the intertemporal control problem.
+
+This is the reason for retaining the DP despite approximating the true DGP's conditional return distribution.
+
+## 55. Risk capital and discounting
+
+For prospective monetary P&L X in the logarithmic region:
+
+$$
+U(X)=\log(1+X/K_D).
+$$
+
+The Arrow–Pratt absolute risk-aversion coefficient is:
+
+$$
+-\frac{U''(X)}{U'(X)}
+=
+\frac{1}{K_D+X}.
+$$
+
+At the beginning of the prospective planning horizon, X = 0, so:
+
+$$
+\gamma_{\mathrm{effective}}=1/K_D.
+$$
+
+Risk capital controls local sensitivity to uncertain monetary outcomes.
+
+It does not replace temporal discounting.
+
+A fixed positive temporal discount multiplier on terminal utility alone does not change the maximizing policy.
+
+Holding K_D fixed avoids feedback in which historical profitability changes risk capital, which changes inventory exposure, which subsequently changes capital allocation.
+
+Inventory itself remains path-dependent through realized executions.
+
+The rolling prospective-wealth reset constitutes receding-horizon optimization. Do not claim that it is identical to globally maximizing expected log wealth over the entire simulation.
+
+## 56. Connection between expected utility and maximum Sharpe
+
+Preserve the following derivation in the research documentation.
+
+Do not implement Sharpe maximization as an active dealer objective during this round.
+
+Let X^pi denote prospective terminal monetary P&L under policy pi.
+
+Define:
+
+$$
+\mu_\pi=E[X^\pi],
+$$
+
+$$
+m_{2,\pi}=E[(X^\pi)^2],
+$$
+
+$$
+\sigma_\pi^2=m_{2,\pi}-\mu_\pi^2.
+$$
+
+For policies with positive expected P&L and positive variance, the conditional terminal-P&L Sharpe-type objective is:
+
+$$
+\mathcal S(\pi)=
+\frac{\mu_\pi}{\sigma_\pi}.
+$$
+
+This is a ratio of moments of cumulative prospective P&L.
+
+It is not generally identical to the reporting statistic calculated from the mean and standard deviation of realized tick-level P&L changes.
+
+Define:
+
+$$
+R(\pi)=\frac{\mu_\pi^2}{m_{2,\pi}}.
+$$
+
+Then:
+
+$$
+\mathcal S(\pi)^2
+=
+\frac{R(\pi)}{1-R(\pi)}.
+$$
+
+Since the right-hand transformation is strictly increasing on the nondegenerate domain, maximizing Sharpe over positive-mean policies is equivalent to maximizing R.
+
+Introduce an auxiliary scalar a >= 0:
+
+$$
+J(\pi,a)
+=
+E[2aX^\pi-a^2(X^\pi)^2].
+$$
+
+For a fixed positive-mean policy with positive second moment:
+
+$$
+\frac{\partial J}{\partial a}
+=
+2\mu_\pi-2am_{2,\pi}.
+$$
+
+Therefore:
+
+$$
+a^*(\pi)=
+\frac{\mu_\pi}{m_{2,\pi}},
+$$
+
+and:
+
+$$
+J(\pi,a^*(\pi))
+=
+\frac{\mu_\pi^2}{m_{2,\pi}}.
+$$
+
+Consequently, under the stated nondegeneracy and positive-mean conditions:
+
+$$
+\sup_\pi R(\pi)
+=
+\sup_{a\geq0}\sup_\pi
+E[2aX^\pi-a^2(X^\pi)^2].
+$$
+
+Equivalently:
+
+$$
+2aX-a^2X^2
+=
+1-(aX-1)^2.
+$$
+
+For fixed a, the objective is an expected quadratic terminal payoff and admits an ordinary Bellman recursion.
+
+The existing factorized dealer solver could therefore be adapted to a precommitment maximum-Sharpe problem by replacing terminal utility and introducing an outer optimization over a.
+
+That outer optimization is not necessarily concave and may require multiple Bellman solves.
+
+Now consider the second-order expansion of logarithmic utility:
+
+$$
+\log(1+X/K_D)
+=
+\frac{X}{K_D}
+-
+\frac{X^2}{2K_D^2}
++
+O((X/K_D)^3).
+$$
+
+Taking expectations and multiplying by two gives the second-order objective:
+
+$$
+\frac{2}{K_D}E[X]
+-
+\frac{1}{K_D^2}E[X^2].
+$$
+
+This coincides with the auxiliary quadratic objective when:
+
+$$
+a=\frac1{K_D}.
+$$
+
+Thus, our selected log-utility objective is locally related to the Sharpe auxiliary problem with a fixed auxiliary scalar, whereas Sharpe maximization additionally optimizes over that scalar.
+
+Preserve the distinction between:
+
+- An exact positive-mean Sharpe reformulation.
+- A second-order approximation to logarithmic utility.
+- The actual extended-logarithmic objective selected for implementation.
+
+## 57. Limitations and degeneracies of Sharpe maximization
+
+Explicitly document the following.
+
+### No guarantee of positive profits
+
+Maximizing Sharpe does not guarantee positive realized P&L.
+
+If there is no admissible positive-expected-P&L policy, the best defined Sharpe ratio may be zero or negative.
+
+The auxiliary transformation with a >= 0 maximizes the squared positive part of expected P&L divided by the second moment. It must not be claimed to solve the unrestricted negative-mean Sharpe problem.
+
+Unrestricted squaring of Sharpe can incorrectly make very negative Sharpe ratios appear desirable.
+
+### Scale invariance
+
+For c > 0:
+
+$$
+\mathcal S(cX)=\mathcal S(X).
+$$
+
+Sharpe alone need not determine economically meaningful position sizes or prefer larger absolute expected profits.
+
+### Degenerate cases
+
+A zero-trading policy may have zero expected P&L and zero variance, making Sharpe undefined.
+
+A deterministic strictly positive P&L outcome has zero variance and a formally unbounded Sharpe ratio.
+
+These cases require explicit treatment in any future implementation.
+
+### Market-making degeneracy
+
+For a simplified payoff:
+
+$$
+X=
+\begin{cases}
+g,&\text{with probability }p,\\
+0,&\text{otherwise},
+\end{cases}
+$$
+
+where g > 0:
+
+$$
+E[X]=pg,
+$$
+
+$$
+\operatorname{Var}(X)=p(1-p)g^2.
+$$
+
+Hence:
+
+$$
+\mathcal S(X)=\sqrt{\frac{p}{1-p}}.
+$$
+
+The profit magnitude g disappears.
+
+Therefore, in a simplified market-making problem with execution probability increasing as the quoted spread narrows, Sharpe maximization can favor arbitrarily small positive execution margins even as expected monetary profit approaches zero.
+
+The real simulation may mitigate this degeneracy through fees, inventory risk, random volumes, and price movements, but there is no general guarantee.
+
+### Time inconsistency
+
+Dynamic Sharpe maximization is not ordinarily Bellman-separable.
+
+The variance decomposition:
+
+$$
+\operatorname{Var}_t(X)
+=
+E_t[\operatorname{Var}_j(X)]
++
+\operatorname{Var}_t(E_j[X])
+$$
+
+demonstrates the coupling across future information states.
+
+The auxiliary quadratic reformulation solves a precommitment problem. Reoptimizing the auxiliary parameter at every subsequent tick does not generally preserve the initial horizon's optimal policy.
+
+### Research decision
+
+Retain expected extended-logarithmic utility for specialists.
+
+Maximum Sharpe remains a possible future robustness experiment or alternative objective for the cross-asset arbitrageur.
+
+Do not expand the current implementation scope to include that alternative.
+
+---
+
+# Part XII — Final delivery requirements
+
+After implementation, provide:
+
+1. A concise summary of the modified architecture.
+2. A list of changed source files, tests, configuration files, and documentation.
+3. The implemented mathematical specification.
+4. The active baseline configuration and any new demonstration parameters.
+5. Test results, including failures or skipped tests.
+6. Numerical accuracy and convergence results.
+7. Solver and end-to-end performance measurements.
+8. A comparison with the legacy AS benchmark where computationally feasible.
+9. Identified limitations and unresolved implementation issues.
+10. Any departures from this specification and their justification.
+
+Distinguish implementation decisions from economic assumptions and researcher-selected parameters.
+
+Do not claim that an untested feature is working.
+
+Do not claim that the reduced dealer policy is globally optimal for the true DGP or the complete multi-agent exchange.
+
+Do not alter the model merely to produce more favorable dealer, informed-trader, or arbitrageur performance.
+
+The objective is to implement the specified economic environment correctly, preserve its intentional informational asymmetries, and obtain a computationally tractable stochastic-control policy for the specialist.
+
+The resulting implementation must remain suitable for the subsequent development of the cross-asset arbitrageur's optimization problem.

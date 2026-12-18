@@ -1,0 +1,38 @@
+Source=C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\.cache\mandatory_quoting\before cache_version=2 periods=43200 seed=5010 H=10.0 latency=random
+Preparing identical reference/flow inputs...
+Common input SHA256=b24ef9368f48dbbdb5aa1c7f1e109a42aae89bd5a6ccde69ea86f1d72d79eedc; initializing specialists...
+Running public decisions; initialization seconds=3.9159933
+Simulation: 1/43201 steps (0.0%) | elapsed: 2s | ETA: 17h 50m 52s | EMA: 1.49 s/step
+Research monitor: inventories=[0, 0] cache_hits=4 cache_misses=2
+Simulation: 2106/43201 steps (4.9%) | elapsed: 32s | ETA: 4m 28s | EMA: 0.00652 s/step
+Research monitor: inventories=[0, 0] cache_hits=8400 cache_misses=26
+Simulation: 4649/43201 steps (10.8%) | elapsed: 1m 02s | ETA: 4m 23s | EMA: 0.00681 s/step
+Research monitor: inventories=[0, 0] cache_hits=18550 cache_misses=48
+Simulation: 6057/43201 steps (14.0%) | elapsed: 1m 33s | ETA: 2h 05m 53s | EMA: 0.203 s/step
+Research monitor: inventories=[-106, 0] cache_hits=24155 cache_misses=75
+Simulation: 7968/43201 steps (18.4%) | elapsed: 2m 04s | ETA: 1h 38m 51s | EMA: 0.168 s/step
+Research monitor: inventories=[-200, 0] cache_hits=31760 cache_misses=114
+Simulation: 11499/43201 steps (26.6%) | elapsed: 2m 34s | ETA: 2m 34s | EMA: 0.00483 s/step
+Research monitor: inventories=[-200, 0] cache_hits=45868 cache_misses=130
+Simulation: 15254/43201 steps (35.3%) | elapsed: 3m 04s | ETA: 3m 24s | EMA: 0.00729 s/step
+Research monitor: inventories=[-200, 0] cache_hits=60878 cache_misses=140
+Simulation: 17479/43201 steps (40.5%) | elapsed: 3m 34s | ETA: 1h 53m 45s | EMA: 0.265 s/step
+Research monitor: inventories=[-160, 76] cache_hits=69759 cache_misses=159
+Simulation: 17650/43201 steps (40.9%) | elapsed: 4m 04s | ETA: 58m 12s | EMA: 0.137 s/step
+Research monitor: inventories=[-89, 200] cache_hits=70413 cache_misses=189
+Simulation: 17804/43201 steps (41.2%) | elapsed: 4m 35s | ETA: 1h 36m 57s | EMA: 0.229 s/step
+Research monitor: inventories=[9, 200] cache_hits=70998 cache_misses=220
+Simulation: 17955/43201 steps (41.6%) | elapsed: 5m 05s | ETA: 1h 58m 58s | EMA: 0.283 s/step
+Research monitor: inventories=[156, 200] cache_hits=71573 cache_misses=249
+Simulation: 19762/43201 steps (45.7%) | elapsed: 5m 35s | ETA: 1m 27s | EMA: 0.00367 s/step
+Research monitor: inventories=[200, 200] cache_hits=78764 cache_misses=286
+Simulation: 25155/43201 steps (58.2%) | elapsed: 6m 06s | ETA: 33m 47s | EMA: 0.112 s/step
+Research monitor: inventories=[200, 200] cache_hits=100316 cache_misses=306
+Simulation: 32573/43201 steps (75.4%) | elapsed: 6m 36s | ETA: 39s | EMA: 0.00362 s/step
+Research monitor: inventories=[200, 200] cache_hits=129982 cache_misses=312
+Simulation: 40850/43201 steps (94.6%) | elapsed: 7m 06s | ETA: 7s | EMA: 0.00283 s/step
+Research monitor: inventories=[200, 200] cache_hits=163090 cache_misses=312
+Simulation: 43201/43201 steps (100.0%) | elapsed: 7m 21s | ETA: 0s | EMA: 0.00358 s/step
+Research monitor: inventories=[200, 200] cache_hits=172480 cache_misses=326
+Simulation finished: seconds=441.0201793 fills=510. Writing tables and figures...
+Completed comparison case: C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\outputs\mandatory_quoting_comparison\one_pair\previous

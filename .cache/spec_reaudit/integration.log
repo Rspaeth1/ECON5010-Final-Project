@@ -1,0 +1,9 @@
+Checked baseline.toml reporting=1440.0 fills=23 live=11
+Checked baseline.toml reporting=525600.0 fills=23 live=11
+Checked single_pair.toml reporting=1440.0 fills=5 live=5
+Checked retention.toml reporting=1440.0 fills=15 live=9
+Test Summary:                              | Pass  Total   Time
+Real experiment exports and unit isolation | 3140   3140  26.3s
+Test Summary:                                                          | Pass  Total  Time
+Grid limits and absent executable liquidity remain explicit in exports |   18     18  0.8s
+Artifacts: C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\.cache/exchange_refactor/integration\jl_SQnuIq

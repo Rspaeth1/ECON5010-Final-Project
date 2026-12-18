@@ -1,0 +1,6 @@
+Running stage=revised_liquidity periods=240 seed=5010
+Simulation: 0/241 steps | ETA: estimating...
+Simulation: 1/241 steps (0.4%) | elapsed: 8s | ETA: 29m 57s | EMA: 7.48 s/step
+Simulation: 159/241 steps (66.0%) | elapsed: 28s | ETA: 10s | EMA: 0.12 s/step
+Simulation: 241/241 steps (100.0%) | elapsed: 37s | ETA: 0s | EMA: 0.0666 s/step
+Completed stage=revised_liquidity timing=Dict{String, Any}("simulation_seconds" => 38.1303937, "periods" => 240, "generation_seconds" => 0.2934084, "simulation_allocated_bytes" => 7109181474, "arrival_direction_size_sha256" => "27017d60636028e67beefe67c04b9994c9883fec1357714cf48d021ac99448cd", "initialization_seconds" => 4.7802961, "initialization_allocated_bytes" => 401636929, "stage" => "revised_liquidity", "latent_path_sha256" => "69541d71b1aea4085c9ca803fc34eeb05a0dc44c9c5d316f100667bf6e006fe9", "fill_count" => 184, "retained_runtime_bytes" => 1671805, "seed" => 5010)

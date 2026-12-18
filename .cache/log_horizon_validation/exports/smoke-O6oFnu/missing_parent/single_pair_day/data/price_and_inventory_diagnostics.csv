@@ -1,0 +1,3 @@
+asset,midpoint_rmse,mean_inventory,max_abs_inventory,mean_abs_inventory_change,at_limit_periods
+1,0.11096484496327086,-1.0,2.0,1.0,0
+2,0.0017528801182268643,0.25,1.0,0.3333333333333333,0

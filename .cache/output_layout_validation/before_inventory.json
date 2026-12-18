@@ -1,0 +1,452 @@
+[
+  {
+    "FullName": "C:\\Users\\rjsyo\\Documents\\Grad Docs\\Fall 2026\\ECON5010\\Final Project\\outputs\\baseline\\accounts_terminal.csv",
+    "Length": 527,
+    "LastWriteTimeUtc": "2026-12-09T07:19:21.7909221Z"
+  },
+  {
+    "FullName": "C:\\Users\\rjsyo\\Documents\\Grad Docs\\Fall 2026\\ECON5010\\Final Project\\outputs\\baseline\\config.toml",
+    "Length": 1509,
+    "LastWriteTimeUtc": "2026-12-09T07:19:21.6834062Z"
+  },
+  {
+    "FullName": "C:\\Users\\rjsyo\\Documents\\Grad Docs\\Fall 2026\\ECON5010\\Final Project\\outputs\\baseline\\dealer_inventories.png",
+    "Length": 60067,
+    "LastWriteTimeUtc": "2026-12-09T07:19:24.0617277Z"
+  },
+  {
+    "FullName": "C:\\Users\\rjsyo\\Documents\\Grad Docs\\Fall 2026\\ECON5010\\Final Project\\outputs\\baseline\\dealer_inventory.csv",
+    "Length": 9831,
+    "LastWriteTimeUtc": "2026-12-09T07:19:21.7328227Z"
+  },
+  {
+    "FullName": "C:\\Users\\rjsyo\\Documents\\Grad Docs\\Fall 2026\\ECON5010\\Final Project\\outputs\\baseline\\fill_ledger.csv",
+    "Length": 40439,
+    "LastWriteTimeUtc": "2026-12-09T07:19:21.7432584Z"
+  },
+  {
+    "FullName": "C:\\Users\\rjsyo\\Documents\\Grad Docs\\Fall 2026\\ECON5010\\Final Project\\outputs\\baseline\\latency_ranks.csv",
+    "Length": 407,
+    "LastWriteTimeUtc": "2026-12-09T07:19:21.7328227Z"
+  },
+  {
+    "FullName": "C:\\Users\\rjsyo\\Documents\\Grad Docs\\Fall 2026\\ECON5010\\Final Project\\outputs\\baseline\\market_prices.png",
+    "Length": 191301,
+    "LastWriteTimeUtc": "2026-12-09T07:19:23.7498729Z"
+  },
+  {
+    "FullName": "C:\\Users\\rjsyo\\Documents\\Grad Docs\\Fall 2026\\ECON5010\\Final Project\\outputs\\baseline\\pair_spreads.csv",
+    "Length": 41393,
+    "LastWriteTimeUtc": "2026-12-09T07:19:21.7328227Z"
+  },
+  {
+    "FullName": "C:\\Users\\rjsyo\\Documents\\Grad Docs\\Fall 2026\\ECON5010\\Final Project\\outputs\\baseline\\price_and_inventory_diagnostics.csv",
+    "Length": 349,
+    "LastWriteTimeUtc": "2026-12-09T07:19:21.7909221Z"
+  },
+  {
+    "FullName": "C:\\Users\\rjsyo\\Documents\\Grad Docs\\Fall 2026\\ECON5010\\Final Project\\outputs\\baseline\\public_quotes.csv",
+    "Length": 21709,
+    "LastWriteTimeUtc": "2026-12-09T07:19:21.6892817Z"
+  },
+  {
+    "FullName": "C:\\Users\\rjsyo\\Documents\\Grad Docs\\Fall 2026\\ECON5010\\Final Project\\outputs\\baseline\\reference_prices.csv",
+    "Length": 22963,
+    "LastWriteTimeUtc": "2026-12-09T07:19:21.7187853Z"
+  },
+  {
+    "FullName": "C:\\Users\\rjsyo\\Documents\\Grad Docs\\Fall 2026\\ECON5010\\Final Project\\outputs\\baseline\\spread_diagnostics.csv",
+    "Length": 69,
+    "LastWriteTimeUtc": "2026-12-09T07:19:21.79904Z"
+  },
+  {
+    "FullName": "C:\\Users\\rjsyo\\Documents\\Grad Docs\\Fall 2026\\ECON5010\\Final Project\\outputs\\baseline\\spreads_and_targets.png",
+    "Length": 128365,
+    "LastWriteTimeUtc": "2026-12-09T07:19:23.8946742Z"
+  },
+  {
+    "FullName": "C:\\Users\\rjsyo\\Documents\\Grad Docs\\Fall 2026\\ECON5010\\Final Project\\outputs\\baseline\\summary.txt",
+    "Length": 376,
+    "LastWriteTimeUtc": "2026-12-09T07:19:21.79904Z"
+  },
+  {
+    "FullName": "C:\\Users\\rjsyo\\Documents\\Grad Docs\\Fall 2026\\ECON5010\\Final Project\\outputs\\baseline\\targets_and_jumps.csv",
+    "Length": 31460,
+    "LastWriteTimeUtc": "2026-12-09T07:19:21.7266008Z"
+  },
+  {
+    "FullName": "C:\\Users\\rjsyo\\Documents\\Grad Docs\\Fall 2026\\ECON5010\\Final Project\\outputs\\garch_ito_baseline\\accounts_terminal.csv",
+    "Length": 533,
+    "LastWriteTimeUtc": "2026-12-09T21:00:11.1064059Z"
+  },
+  {
+    "FullName": "C:\\Users\\rjsyo\\Documents\\Grad Docs\\Fall 2026\\ECON5010\\Final Project\\outputs\\garch_ito_baseline\\config.toml",
+    "Length": 2338,
+    "LastWriteTimeUtc": "2026-12-09T21:00:11.0482005Z"
+  },
+  {
+    "FullName": "C:\\Users\\rjsyo\\Documents\\Grad Docs\\Fall 2026\\ECON5010\\Final Project\\outputs\\garch_ito_baseline\\dealer_inventories.png",
+    "Length": 84121,
+    "LastWriteTimeUtc": "2026-12-09T21:00:14.3410766Z"
+  },
+  {
+    "FullName": "C:\\Users\\rjsyo\\Documents\\Grad Docs\\Fall 2026\\ECON5010\\Final Project\\outputs\\garch_ito_baseline\\dealer_inventory.csv",
+    "Length": 19880,
+    "LastWriteTimeUtc": "2026-12-09T21:00:11.0665327Z"
+  },
+  {
+    "FullName": "C:\\Users\\rjsyo\\Documents\\Grad Docs\\Fall 2026\\ECON5010\\Final Project\\outputs\\garch_ito_baseline\\factor_variance.csv",
+    "Length": 201440,
+    "LastWriteTimeUtc": "2026-12-09T21:00:11.0665327Z"
+  },
+  {
+    "FullName": "C:\\Users\\rjsyo\\Documents\\Grad Docs\\Fall 2026\\ECON5010\\Final Project\\outputs\\garch_ito_baseline\\factor_variances.png",
+    "Length": 168671,
+    "LastWriteTimeUtc": "2026-12-09T21:00:13.9603179Z"
+  },
+  {
+    "FullName": "C:\\Users\\rjsyo\\Documents\\Grad Docs\\Fall 2026\\ECON5010\\Final Project\\outputs\\garch_ito_baseline\\fill_ledger.csv",
+    "Length": 136340,
+    "LastWriteTimeUtc": "2026-12-09T21:00:11.0885537Z"
+  },
+  {
+    "FullName": "C:\\Users\\rjsyo\\Documents\\Grad Docs\\Fall 2026\\ECON5010\\Final Project\\outputs\\garch_ito_baseline\\latency_ranks.csv",
+    "Length": 407,
+    "LastWriteTimeUtc": "2026-12-09T21:00:11.0839542Z"
+  },
+  {
+    "FullName": "C:\\Users\\rjsyo\\Documents\\Grad Docs\\Fall 2026\\ECON5010\\Final Project\\outputs\\garch_ito_baseline\\Manifest.toml",
+    "Length": 36218,
+    "LastWriteTimeUtc": "2026-12-09T21:00:11.1847685Z"
+  },
+  {
+    "FullName": "C:\\Users\\rjsyo\\Documents\\Grad Docs\\Fall 2026\\ECON5010\\Final Project\\outputs\\garch_ito_baseline\\market_events.csv",
+    "Length": 1302,
+    "LastWriteTimeUtc": "2026-12-09T21:00:11.0665327Z"
+  },
+  {
+    "FullName": "C:\\Users\\rjsyo\\Documents\\Grad Docs\\Fall 2026\\ECON5010\\Final Project\\outputs\\garch_ito_baseline\\market_prices.png",
+    "Length": 174206,
+    "LastWriteTimeUtc": "2026-12-09T21:00:14.0666216Z"
+  },
+  {
+    "FullName": "C:\\Users\\rjsyo\\Documents\\Grad Docs\\Fall 2026\\ECON5010\\Final Project\\outputs\\garch_ito_baseline\\market_reference.csv",
+    "Length": 74945,
+    "LastWriteTimeUtc": "2026-12-09T21:00:11.0588019Z"
+  },
+  {
+    "FullName": "C:\\Users\\rjsyo\\Documents\\Grad Docs\\Fall 2026\\ECON5010\\Final Project\\outputs\\garch_ito_baseline\\market_reference.png",
+    "Length": 31048,
+    "LastWriteTimeUtc": "2026-12-09T21:00:13.3547448Z"
+  },
+  {
+    "FullName": "C:\\Users\\rjsyo\\Documents\\Grad Docs\\Fall 2026\\ECON5010\\Final Project\\outputs\\garch_ito_baseline\\pair_spreads.csv",
+    "Length": 114523,
+    "LastWriteTimeUtc": "2026-12-09T21:00:11.0665327Z"
+  },
+  {
+    "FullName": "C:\\Users\\rjsyo\\Documents\\Grad Docs\\Fall 2026\\ECON5010\\Final Project\\outputs\\garch_ito_baseline\\pair_substeps.csv",
+    "Length": 614817254,
+    "LastWriteTimeUtc": "2026-12-09T19:37:28.7795968Z"
+  },
+  {
+    "FullName": "C:\\Users\\rjsyo\\Documents\\Grad Docs\\Fall 2026\\ECON5010\\Final Project\\outputs\\garch_ito_baseline\\price_and_inventory_diagnostics.csv",
+    "Length": 343,
+    "LastWriteTimeUtc": "2026-12-09T21:00:11.1064059Z"
+  },
+  {
+    "FullName": "C:\\Users\\rjsyo\\Documents\\Grad Docs\\Fall 2026\\ECON5010\\Final Project\\outputs\\garch_ito_baseline\\Project.toml",
+    "Length": 355,
+    "LastWriteTimeUtc": "2026-12-09T21:00:11.1837239Z"
+  },
+  {
+    "FullName": "C:\\Users\\rjsyo\\Documents\\Grad Docs\\Fall 2026\\ECON5010\\Final Project\\outputs\\garch_ito_baseline\\public_quotes.csv",
+    "Length": 40695,
+    "LastWriteTimeUtc": "2026-12-09T21:00:11.0567822Z"
+  },
+  {
+    "FullName": "C:\\Users\\rjsyo\\Documents\\Grad Docs\\Fall 2026\\ECON5010\\Final Project\\outputs\\garch_ito_baseline\\reference_prices.csv",
+    "Length": 236728,
+    "LastWriteTimeUtc": "2026-12-09T21:00:11.0588019Z"
+  },
+  {
+    "FullName": "C:\\Users\\rjsyo\\Documents\\Grad Docs\\Fall 2026\\ECON5010\\Final Project\\outputs\\garch_ito_baseline\\retention_events.csv",
+    "Length": 15494,
+    "LastWriteTimeUtc": "2026-12-09T21:00:11.0665327Z"
+  },
+  {
+    "FullName": "C:\\Users\\rjsyo\\Documents\\Grad Docs\\Fall 2026\\ECON5010\\Final Project\\outputs\\garch_ito_baseline\\spread_diagnostics.csv",
+    "Length": 67,
+    "LastWriteTimeUtc": "2026-12-09T21:00:11.1076185Z"
+  },
+  {
+    "FullName": "C:\\Users\\rjsyo\\Documents\\Grad Docs\\Fall 2026\\ECON5010\\Final Project\\outputs\\garch_ito_baseline\\spreads_and_targets.png",
+    "Length": 214177,
+    "LastWriteTimeUtc": "2026-12-09T21:00:14.1563016Z"
+  },
+  {
+    "FullName": "C:\\Users\\rjsyo\\Documents\\Grad Docs\\Fall 2026\\ECON5010\\Final Project\\outputs\\garch_ito_baseline\\summary.txt",
+    "Length": 1072,
+    "LastWriteTimeUtc": "2026-12-09T21:00:11.1816795Z"
+  },
+  {
+    "FullName": "C:\\Users\\rjsyo\\Documents\\Grad Docs\\Fall 2026\\ECON5010\\Final Project\\outputs\\garch_ito_baseline\\variance_contributions.png",
+    "Length": 49367,
+    "LastWriteTimeUtc": "2026-12-09T21:00:13.9903171Z"
+  },
+  {
+    "FullName": "C:\\Users\\rjsyo\\Documents\\Grad Docs\\Fall 2026\\ECON5010\\Final Project\\outputs\\garch_ito_baseline\\variance_substeps.csv",
+    "Length": 1249803593,
+    "LastWriteTimeUtc": "2026-12-09T19:37:13.2845065Z"
+  },
+  {
+    "FullName": "C:\\Users\\rjsyo\\Documents\\Grad Docs\\Fall 2026\\ECON5010\\Final Project\\outputs\\garch_ito_retention\\accounts_terminal.csv",
+    "Length": 534,
+    "LastWriteTimeUtc": "2026-12-09T19:17:45.3308519Z"
+  },
+  {
+    "FullName": "C:\\Users\\rjsyo\\Documents\\Grad Docs\\Fall 2026\\ECON5010\\Final Project\\outputs\\garch_ito_retention\\config.toml",
+    "Length": 1908,
+    "LastWriteTimeUtc": "2026-12-09T19:17:45.2347482Z"
+  },
+  {
+    "FullName": "C:\\Users\\rjsyo\\Documents\\Grad Docs\\Fall 2026\\ECON5010\\Final Project\\outputs\\garch_ito_retention\\dealer_inventories.png",
+    "Length": 59921,
+    "LastWriteTimeUtc": "2026-12-09T19:17:45.7198295Z"
+  },
+  {
+    "FullName": "C:\\Users\\rjsyo\\Documents\\Grad Docs\\Fall 2026\\ECON5010\\Final Project\\outputs\\garch_ito_retention\\dealer_inventory.csv",
+    "Length": 9486,
+    "LastWriteTimeUtc": "2026-12-09T19:17:45.2505409Z"
+  },
+  {
+    "FullName": "C:\\Users\\rjsyo\\Documents\\Grad Docs\\Fall 2026\\ECON5010\\Final Project\\outputs\\garch_ito_retention\\factor_variance.csv",
+    "Length": 67603,
+    "LastWriteTimeUtc": "2026-12-09T19:17:45.2399189Z"
+  },
+  {
+    "FullName": "C:\\Users\\rjsyo\\Documents\\Grad Docs\\Fall 2026\\ECON5010\\Final Project\\outputs\\garch_ito_retention\\factor_variances.png",
+    "Length": 116342,
+    "LastWriteTimeUtc": "2026-12-09T19:17:45.4333609Z"
+  },
+  {
+    "FullName": "C:\\Users\\rjsyo\\Documents\\Grad Docs\\Fall 2026\\ECON5010\\Final Project\\outputs\\garch_ito_retention\\fill_ledger.csv",
+    "Length": 37342,
+    "LastWriteTimeUtc": "2026-12-09T19:17:45.3308519Z"
+  },
+  {
+    "FullName": "C:\\Users\\rjsyo\\Documents\\Grad Docs\\Fall 2026\\ECON5010\\Final Project\\outputs\\garch_ito_retention\\latency_ranks.csv",
+    "Length": 407,
+    "LastWriteTimeUtc": "2026-12-09T19:17:45.3298221Z"
+  },
+  {
+    "FullName": "C:\\Users\\rjsyo\\Documents\\Grad Docs\\Fall 2026\\ECON5010\\Final Project\\outputs\\garch_ito_retention\\Manifest.toml",
+    "Length": 36218,
+    "LastWriteTimeUtc": "2026-12-09T19:17:45.3349266Z"
+  },
+  {
+    "FullName": "C:\\Users\\rjsyo\\Documents\\Grad Docs\\Fall 2026\\ECON5010\\Final Project\\outputs\\garch_ito_retention\\market_events.csv",
+    "Length": 700,
+    "LastWriteTimeUtc": "2026-12-09T19:17:45.2505409Z"
+  },
+  {
+    "FullName": "C:\\Users\\rjsyo\\Documents\\Grad Docs\\Fall 2026\\ECON5010\\Final Project\\outputs\\garch_ito_retention\\market_prices.png",
+    "Length": 164319,
+    "LastWriteTimeUtc": "2026-12-09T19:17:45.5636402Z"
+  },
+  {
+    "FullName": "C:\\Users\\rjsyo\\Documents\\Grad Docs\\Fall 2026\\ECON5010\\Final Project\\outputs\\garch_ito_retention\\market_reference.csv",
+    "Length": 37698,
+    "LastWriteTimeUtc": "2026-12-09T19:17:45.2399189Z"
+  },
+  {
+    "FullName": "C:\\Users\\rjsyo\\Documents\\Grad Docs\\Fall 2026\\ECON5010\\Final Project\\outputs\\garch_ito_retention\\market_reference.png",
+    "Length": 28276,
+    "LastWriteTimeUtc": "2026-12-09T19:17:45.3673337Z"
+  },
+  {
+    "FullName": "C:\\Users\\rjsyo\\Documents\\Grad Docs\\Fall 2026\\ECON5010\\Final Project\\outputs\\garch_ito_retention\\pair_spreads.csv",
+    "Length": 57111,
+    "LastWriteTimeUtc": "2026-12-09T19:17:45.2479783Z"
+  },
+  {
+    "FullName": "C:\\Users\\rjsyo\\Documents\\Grad Docs\\Fall 2026\\ECON5010\\Final Project\\outputs\\garch_ito_retention\\pair_substeps.csv",
+    "Length": 1055556,
+    "LastWriteTimeUtc": "2026-12-09T19:17:45.3248054Z"
+  },
+  {
+    "FullName": "C:\\Users\\rjsyo\\Documents\\Grad Docs\\Fall 2026\\ECON5010\\Final Project\\outputs\\garch_ito_retention\\price_and_inventory_diagnostics.csv",
+    "Length": 332,
+    "LastWriteTimeUtc": "2026-12-09T19:17:45.3308519Z"
+  },
+  {
+    "FullName": "C:\\Users\\rjsyo\\Documents\\Grad Docs\\Fall 2026\\ECON5010\\Final Project\\outputs\\garch_ito_retention\\Project.toml",
+    "Length": 355,
+    "LastWriteTimeUtc": "2026-12-09T19:17:45.3349266Z"
+  },
+  {
+    "FullName": "C:\\Users\\rjsyo\\Documents\\Grad Docs\\Fall 2026\\ECON5010\\Final Project\\outputs\\garch_ito_retention\\public_quotes.csv",
+    "Length": 20510,
+    "LastWriteTimeUtc": "2026-12-09T19:17:45.2347482Z"
+  },
+  {
+    "FullName": "C:\\Users\\rjsyo\\Documents\\Grad Docs\\Fall 2026\\ECON5010\\Final Project\\outputs\\garch_ito_retention\\reference_prices.csv",
+    "Length": 118664,
+    "LastWriteTimeUtc": "2026-12-09T19:17:45.2399189Z"
+  },
+  {
+    "FullName": "C:\\Users\\rjsyo\\Documents\\Grad Docs\\Fall 2026\\ECON5010\\Final Project\\outputs\\garch_ito_retention\\retention_events.csv",
+    "Length": 7975,
+    "LastWriteTimeUtc": "2026-12-09T19:17:45.2505409Z"
+  },
+  {
+    "FullName": "C:\\Users\\rjsyo\\Documents\\Grad Docs\\Fall 2026\\ECON5010\\Final Project\\outputs\\garch_ito_retention\\spread_diagnostics.csv",
+    "Length": 67,
+    "LastWriteTimeUtc": "2026-12-09T19:17:45.3339137Z"
+  },
+  {
+    "FullName": "C:\\Users\\rjsyo\\Documents\\Grad Docs\\Fall 2026\\ECON5010\\Final Project\\outputs\\garch_ito_retention\\spreads_and_targets.png",
+    "Length": 199204,
+    "LastWriteTimeUtc": "2026-12-09T19:17:45.662888Z"
+  },
+  {
+    "FullName": "C:\\Users\\rjsyo\\Documents\\Grad Docs\\Fall 2026\\ECON5010\\Final Project\\outputs\\garch_ito_retention\\summary.txt",
+    "Length": 717,
+    "LastWriteTimeUtc": "2026-12-09T19:17:45.3349266Z"
+  },
+  {
+    "FullName": "C:\\Users\\rjsyo\\Documents\\Grad Docs\\Fall 2026\\ECON5010\\Final Project\\outputs\\garch_ito_retention\\variance_contributions.png",
+    "Length": 41586,
+    "LastWriteTimeUtc": "2026-12-09T19:17:45.4898629Z"
+  },
+  {
+    "FullName": "C:\\Users\\rjsyo\\Documents\\Grad Docs\\Fall 2026\\ECON5010\\Final Project\\outputs\\garch_ito_retention\\variance_substeps.csv",
+    "Length": 1459342,
+    "LastWriteTimeUtc": "2026-12-09T19:17:45.2971599Z"
+  },
+  {
+    "FullName": "C:\\Users\\rjsyo\\Documents\\Grad Docs\\Fall 2026\\ECON5010\\Final Project\\outputs\\garch_ito_single_pair\\accounts_terminal.csv",
+    "Length": 275,
+    "LastWriteTimeUtc": "2026-12-09T19:17:44.7872548Z"
+  },
+  {
+    "FullName": "C:\\Users\\rjsyo\\Documents\\Grad Docs\\Fall 2026\\ECON5010\\Final Project\\outputs\\garch_ito_single_pair\\config.toml",
+    "Length": 1516,
+    "LastWriteTimeUtc": "2026-12-09T19:17:44.6647988Z"
+  },
+  {
+    "FullName": "C:\\Users\\rjsyo\\Documents\\Grad Docs\\Fall 2026\\ECON5010\\Final Project\\outputs\\garch_ito_single_pair\\dealer_inventories.png",
+    "Length": 28227,
+    "LastWriteTimeUtc": "2026-12-09T19:17:45.2216174Z"
+  },
+  {
+    "FullName": "C:\\Users\\rjsyo\\Documents\\Grad Docs\\Fall 2026\\ECON5010\\Final Project\\outputs\\garch_ito_single_pair\\dealer_inventory.csv",
+    "Length": 4721,
+    "LastWriteTimeUtc": "2026-12-09T19:17:44.6774289Z"
+  },
+  {
+    "FullName": "C:\\Users\\rjsyo\\Documents\\Grad Docs\\Fall 2026\\ECON5010\\Final Project\\outputs\\garch_ito_single_pair\\factor_variance.csv",
+    "Length": 67603,
+    "LastWriteTimeUtc": "2026-12-09T19:17:44.6754245Z"
+  },
+  {
+    "FullName": "C:\\Users\\rjsyo\\Documents\\Grad Docs\\Fall 2026\\ECON5010\\Final Project\\outputs\\garch_ito_single_pair\\factor_variances.png",
+    "Length": 116342,
+    "LastWriteTimeUtc": "2026-12-09T19:17:44.8907463Z"
+  },
+  {
+    "FullName": "C:\\Users\\rjsyo\\Documents\\Grad Docs\\Fall 2026\\ECON5010\\Final Project\\outputs\\garch_ito_single_pair\\fill_ledger.csv",
+    "Length": 18058,
+    "LastWriteTimeUtc": "2026-12-09T19:17:44.7774201Z"
+  },
+  {
+    "FullName": "C:\\Users\\rjsyo\\Documents\\Grad Docs\\Fall 2026\\ECON5010\\Final Project\\outputs\\garch_ito_single_pair\\latency_ranks.csv",
+    "Length": 215,
+    "LastWriteTimeUtc": "2026-12-09T19:17:44.7747575Z"
+  },
+  {
+    "FullName": "C:\\Users\\rjsyo\\Documents\\Grad Docs\\Fall 2026\\ECON5010\\Final Project\\outputs\\garch_ito_single_pair\\Manifest.toml",
+    "Length": 36218,
+    "LastWriteTimeUtc": "2026-12-09T19:17:44.7894748Z"
+  },
+  {
+    "FullName": "C:\\Users\\rjsyo\\Documents\\Grad Docs\\Fall 2026\\ECON5010\\Final Project\\outputs\\garch_ito_single_pair\\market_events.csv",
+    "Length": 700,
+    "LastWriteTimeUtc": "2026-12-09T19:17:44.6774289Z"
+  },
+  {
+    "FullName": "C:\\Users\\rjsyo\\Documents\\Grad Docs\\Fall 2026\\ECON5010\\Final Project\\outputs\\garch_ito_single_pair\\market_prices.png",
+    "Length": 83023,
+    "LastWriteTimeUtc": "2026-12-09T19:17:45.0923605Z"
+  },
+  {
+    "FullName": "C:\\Users\\rjsyo\\Documents\\Grad Docs\\Fall 2026\\ECON5010\\Final Project\\outputs\\garch_ito_single_pair\\market_reference.csv",
+    "Length": 37698,
+    "LastWriteTimeUtc": "2026-12-09T19:17:44.6723506Z"
+  },
+  {
+    "FullName": "C:\\Users\\rjsyo\\Documents\\Grad Docs\\Fall 2026\\ECON5010\\Final Project\\outputs\\garch_ito_single_pair\\market_reference.png",
+    "Length": 28276,
+    "LastWriteTimeUtc": "2026-12-09T19:17:44.8197954Z"
+  },
+  {
+    "FullName": "C:\\Users\\rjsyo\\Documents\\Grad Docs\\Fall 2026\\ECON5010\\Final Project\\outputs\\garch_ito_single_pair\\pair_spreads.csv",
+    "Length": 29278,
+    "LastWriteTimeUtc": "2026-12-09T19:17:44.6774289Z"
+  },
+  {
+    "FullName": "C:\\Users\\rjsyo\\Documents\\Grad Docs\\Fall 2026\\ECON5010\\Final Project\\outputs\\garch_ito_single_pair\\pair_substeps.csv",
+    "Length": 530669,
+    "LastWriteTimeUtc": "2026-12-09T19:17:44.7747575Z"
+  },
+  {
+    "FullName": "C:\\Users\\rjsyo\\Documents\\Grad Docs\\Fall 2026\\ECON5010\\Final Project\\outputs\\garch_ito_single_pair\\price_and_inventory_diagnostics.csv",
+    "Length": 215,
+    "LastWriteTimeUtc": "2026-12-09T19:17:44.7872548Z"
+  },
+  {
+    "FullName": "C:\\Users\\rjsyo\\Documents\\Grad Docs\\Fall 2026\\ECON5010\\Final Project\\outputs\\garch_ito_single_pair\\Project.toml",
+    "Length": 355,
+    "LastWriteTimeUtc": "2026-12-09T19:17:44.7894748Z"
+  },
+  {
+    "FullName": "C:\\Users\\rjsyo\\Documents\\Grad Docs\\Fall 2026\\ECON5010\\Final Project\\outputs\\garch_ito_single_pair\\public_quotes.csv",
+    "Length": 10025,
+    "LastWriteTimeUtc": "2026-12-09T19:17:44.6647988Z"
+  },
+  {
+    "FullName": "C:\\Users\\rjsyo\\Documents\\Grad Docs\\Fall 2026\\ECON5010\\Final Project\\outputs\\garch_ito_single_pair\\reference_prices.csv",
+    "Length": 60838,
+    "LastWriteTimeUtc": "2026-12-09T19:17:44.6698105Z"
+  },
+  {
+    "FullName": "C:\\Users\\rjsyo\\Documents\\Grad Docs\\Fall 2026\\ECON5010\\Final Project\\outputs\\garch_ito_single_pair\\retention_events.csv",
+    "Length": 4154,
+    "LastWriteTimeUtc": "2026-12-09T19:17:44.6799354Z"
+  },
+  {
+    "FullName": "C:\\Users\\rjsyo\\Documents\\Grad Docs\\Fall 2026\\ECON5010\\Final Project\\outputs\\garch_ito_single_pair\\spread_diagnostics.csv",
+    "Length": 44,
+    "LastWriteTimeUtc": "2026-12-09T19:17:44.7872548Z"
+  },
+  {
+    "FullName": "C:\\Users\\rjsyo\\Documents\\Grad Docs\\Fall 2026\\ECON5010\\Final Project\\outputs\\garch_ito_single_pair\\spreads_and_targets.png",
+    "Length": 118139,
+    "LastWriteTimeUtc": "2026-12-09T19:17:45.1799346Z"
+  },
+  {
+    "FullName": "C:\\Users\\rjsyo\\Documents\\Grad Docs\\Fall 2026\\ECON5010\\Final Project\\outputs\\garch_ito_single_pair\\summary.txt",
+    "Length": 716,
+    "LastWriteTimeUtc": "2026-12-09T19:17:44.7872548Z"
+  },
+  {
+    "FullName": "C:\\Users\\rjsyo\\Documents\\Grad Docs\\Fall 2026\\ECON5010\\Final Project\\outputs\\garch_ito_single_pair\\variance_contributions.png",
+    "Length": 41586,
+    "LastWriteTimeUtc": "2026-12-09T19:17:44.9397185Z"
+  },
+  {
+    "FullName": "C:\\Users\\rjsyo\\Documents\\Grad Docs\\Fall 2026\\ECON5010\\Final Project\\outputs\\garch_ito_single_pair\\variance_substeps.csv",
+    "Length": 1459342,
+    "LastWriteTimeUtc": "2026-12-09T19:17:44.7560377Z"
+  }
+]

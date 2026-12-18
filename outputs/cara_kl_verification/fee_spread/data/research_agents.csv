@@ -1,0 +1,7 @@
+agent,net_pnl,gross_pnl,fees,fills,tick_sharpe,calendar_annualized_sharpe
+dealer_1,0.0,0.0,0.0,0,NaN,NaN
+dealer_2,0.0,0.0,0.0,0,NaN,NaN
+liquidity_1,0.0,0.0,0.0,0,NaN,NaN
+liquidity_2,0.0,0.0,0.0,0,NaN,NaN
+informed,0.0,0.0,0.0,0,NaN,NaN
+arbitrageur,0.0,0.0,0.0,0,NaN,NaN

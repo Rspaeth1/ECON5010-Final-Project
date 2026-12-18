@@ -1,0 +1,5 @@
+baseline.toml: 480 ticks; all primitive DGP inputs, public states, events, IV and full trace identical
+single_pair.toml: 240 ticks; all primitive DGP inputs, public states, events, IV and full trace identical
+retention.toml: 240 ticks; all primitive DGP inputs, public states, events, IV and full trace identical
+Test Summary:                           | Pass  Total  Time
+Independent pre-refactor DGP comparison |   96     96  3.1s

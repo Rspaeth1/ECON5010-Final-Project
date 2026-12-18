@@ -1,0 +1,17 @@
+csv_allocated_bytes = 5084070938
+csv_seconds = 3.1853196
+figure_allocated_bytes = 696288231
+figure_seconds = 2.2625358
+initial_figures_seconds = 2.7326819
+outdir = "C:\\Users\\rjsyo\\Documents\\Grad Docs\\Fall 2026\\ECON5010\\Final Project\\.cache\\simulation_performance\\jl_aOMYLb"
+
+[files]
+"dealer_inventory.csv" = 168261
+"factor_variance.csv" = 1519416
+"market_events.csv" = 9856
+"market_reference.csv" = 564965
+"pair_spreads.csv" = 862247
+"pair_substeps.csv" = 51102106
+"reference_prices.csv" = 1787263
+"retention_events.csv" = 116409
+"variance_substeps.csv" = 103933058

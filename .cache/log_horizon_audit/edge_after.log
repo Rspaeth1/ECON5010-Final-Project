@@ -1,0 +1,10 @@
+Test Summary:                                        | Pass  Total  Time
+Legacy units and direct constructors remain per tick |   25     25  3.3s
+Test Summary:                        | Pass  Total  Time
+Exact field map and horizon rebasing |  172    172  0.3s
+Test Summary:                                                        | Pass  Total  Time
+Invalid unit inputs and nonrepresentable conversions fail explicitly |   54     54  0.6s
+Test Summary:                                                                 | Pass  Total   Time
+Reporting and physical labels cannot alter simulation or private agent inputs |   40     40  12.2s
+Test Summary:                                                | Pass  Total  Time
+Resolved configurations replay once and active examples load |   34     34  1.4s

@@ -1,0 +1,44 @@
+Source=C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\ cache_version=3 periods=43200 seed=5010 H=10.0 latency=random
+Preparing identical reference/flow inputs...
+Common input SHA256=1cefc2fc0af7a484bd0c965d202c3e863f07cb31ab6935e7676146f82c87e45e; initializing specialists...
+Running public decisions; initialization seconds=8.5523829
+Simulation: 1/43201 steps (0.0%) | elapsed: 3s | ETA: 27h 31m 20s | EMA: 2.29 s/step
+Simulation: 213/43201 steps (0.5%) | elapsed: 33s | ETA: 2h 07m 01s | EMA: 0.177 s/step
+Simulation: 277/43201 steps (0.6%) | elapsed: 1m 03s | ETA: 12h 38m 42s | EMA: 1.06 s/step
+Simulation: 348/43201 steps (0.8%) | elapsed: 1m 34s | ETA: 6h 07m 25s | EMA: 0.514 s/step
+Simulation: 422/43201 steps (1.0%) | elapsed: 2m 06s | ETA: 7h 49m 59s | EMA: 0.659 s/step
+Simulation: 512/43201 steps (1.2%) | elapsed: 2m 36s | ETA: 3h 22m 59s | EMA: 0.285 s/step
+Simulation: 707/43201 steps (1.6%) | elapsed: 3m 06s | ETA: 1h 21m 46s | EMA: 0.115 s/step
+Simulation: 901/43201 steps (2.1%) | elapsed: 3m 36s | ETA: 3h 23m 20s | EMA: 0.288 s/step
+Simulation: 1072/43201 steps (2.5%) | elapsed: 4m 07s | ETA: 1h 42m 07s | EMA: 0.145 s/step
+Simulation: 1425/43201 steps (3.3%) | elapsed: 4m 38s | ETA: 2h 10m 25s | EMA: 0.187 s/step
+Simulation: 1718/43201 steps (4.0%) | elapsed: 5m 09s | ETA: 1h 19m 52s | EMA: 0.116 s/step
+Simulation: 2041/43201 steps (4.7%) | elapsed: 5m 39s | ETA: 1h 28m 13s | EMA: 0.129 s/step
+Simulation: 2244/43201 steps (5.2%) | elapsed: 6m 10s | ETA: 2h 44m 08s | EMA: 0.24 s/step
+Simulation: 2416/43201 steps (5.6%) | elapsed: 6m 41s | ETA: 3h 32m 06s | EMA: 0.312 s/step
+Simulation: 2531/43201 steps (5.9%) | elapsed: 7m 11s | ETA: 3h 47m 50s | EMA: 0.336 s/step
+Simulation: 2808/43201 steps (6.5%) | elapsed: 7m 41s | ETA: 54m 37s | EMA: 0.0811 s/step
+Simulation: 3075/43201 steps (7.1%) | elapsed: 8m 12s | ETA: 2h 15m 38s | EMA: 0.203 s/step
+Simulation: 3247/43201 steps (7.5%) | elapsed: 8m 42s | ETA: 1h 07m 12s | EMA: 0.101 s/step
+Simulation: 3687/43201 steps (8.5%) | elapsed: 9m 12s | ETA: 3h 08m 27s | EMA: 0.286 s/step
+Simulation: 4127/43201 steps (9.6%) | elapsed: 9m 42s | ETA: 18m 08s | EMA: 0.0278 s/step
+Simulation: 4357/43201 steps (10.1%) | elapsed: 10m 13s | ETA: 3h 41m 18s | EMA: 0.342 s/step
+Simulation: 4675/43201 steps (10.8%) | elapsed: 10m 43s | ETA: 1h 26m 01s | EMA: 0.134 s/step
+Simulation: 5127/43201 steps (11.9%) | elapsed: 11m 14s | ETA: 2h 25m 56s | EMA: 0.23 s/step
+Simulation: 5311/43201 steps (12.3%) | elapsed: 11m 45s | ETA: 2h 39m 15s | EMA: 0.252 s/step
+Simulation: 5468/43201 steps (12.7%) | elapsed: 12m 15s | ETA: 2h 30m 56s | EMA: 0.24 s/step
+Simulation: 5678/43201 steps (13.1%) | elapsed: 12m 46s | ETA: 3h 16m 24s | EMA: 0.314 s/step
+Simulation: 5795/43201 steps (13.4%) | elapsed: 13m 17s | ETA: 3h 36m 15s | EMA: 0.347 s/step
+Simulation: 6065/43201 steps (14.0%) | elapsed: 13m 47s | ETA: 2h 10m 40s | EMA: 0.211 s/step
+Simulation: 6170/43201 steps (14.3%) | elapsed: 14m 18s | ETA: 5h 20m 21s | EMA: 0.519 s/step
+Simulation: 6336/43201 steps (14.7%) | elapsed: 14m 48s | ETA: 1h 18m 05s | EMA: 0.127 s/step
+Simulation: 6577/43201 steps (15.2%) | elapsed: 15m 18s | ETA: 42m 47s | EMA: 0.0701 s/step
+Simulation: 7258/43201 steps (16.8%) | elapsed: 15m 48s | ETA: 43m 52s | EMA: 0.0732 s/step
+Simulation: 7683/43201 steps (17.8%) | elapsed: 16m 18s | ETA: 1h 15m 36s | EMA: 0.128 s/step
+Simulation: 7953/43201 steps (18.4%) | elapsed: 16m 49s | ETA: 5h 44m 51s | EMA: 0.587 s/step
+Simulation: 8229/43201 steps (19.0%) | elapsed: 17m 19s | ETA: 1h 10m 52s | EMA: 0.122 s/step
+Simulation: 8747/43201 steps (20.2%) | elapsed: 17m 49s | ETA: 1h 29m 42s | EMA: 0.156 s/step
+Simulation: 8915/43201 steps (20.6%) | elapsed: 18m 19s | ETA: 2h 05m 17s | EMA: 0.219 s/step
+Simulation: 9213/43201 steps (21.3%) | elapsed: 18m 49s | ETA: 2h 01m 09s | EMA: 0.214 s/step
+Simulation: 9511/43201 steps (22.0%) | elapsed: 19m 20s | ETA: 59m 05s | EMA: 0.105 s/step
+Simulation: 9918/43201 steps (23.0%) | elapsed: 19m 50s | ETA: 2h 34m 05s | EMA: 0.278 s/step

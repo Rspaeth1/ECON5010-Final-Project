@@ -1,0 +1,36 @@
+Test Summary:                                 | Pass  Total  Time
+Optional full CSV exports preserve every byte |   10     10  0.0s
+Test Summary:                             | Pass  Total  Time
+Full tracing requires an explicit request |    4      4  0.0s
+Test Summary:                                            | Pass  Total  Time
+Rolling generation retains only public states by default |  115    115  0.3s
+Test Summary:                  | Pass  Total  Time
+Equation-by-equation DGP audit | 1138   1138  0.6s
+Test Summary:                                   | Pass  Total  Time
+Numerical coefficients and interval conventions |   21     21  0.3s
+Test Summary:                                    | Pass  Total  Time
+Nonzero market drift forces a nonzero spread gap |    5      5  0.0s
+Test Summary:                           | Pass  Total  Time
+Variance channel algebra and validation |   22     22  0.8s
+Test Summary:                       | Pass  Total  Time
+Cumulative Brownian variance driver |    4      4  0.1s
+Test Summary:                                         | Pass  Total  Time
+Signed events, individual squared marks and retention |   67     67  0.1s
+Test Summary:                                      | Pass  Total  Time
+Pair identities and deterministic error correction |    9      9  0.1s
+Test Summary:                     | Pass  Total  Time
+Named stream replay and isolation |   17     17  0.4s
+IV moment check mean=1.8412636568885646e-5 analytic=1.8400000000000027e-5 standard_error=5.500834982071152e-8
+Coupled mean absolute market errors coarse=1.8590601241306182e-5 medium=1.1074784787957389e-5
+Test Summary:                                 | Pass  Total  Time
+Conditional IV moments and coupled refinement |    5      5  0.3s
+Test Summary:                                   | Pass  Total  Time
+Informed window skips past and zero-mark events |    7      7  0.0s
+Test Summary:                                  | Pass  Total  Time
+Runtime information excludes latent DGP states |    8      8  0.1s
+Test Summary:                                              | Pass  Total  Time
+Variance contribution plots work without a substep history |   18     18  0.4s
+Test Summary:                               | Pass  Total  Time
+Display sampling preserves extrema and gaps |   15     15  0.5s
+Test Summary:                                   | Pass  Total  Time
+Output settings do not change simulation inputs |   11     11  0.7s

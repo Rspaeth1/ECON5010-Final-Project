@@ -1,0 +1,2 @@
+event_id,event_time,pair,retained,spread_before,spread_after,target_before,target_after,gap_before,gap_after,asset_1_log_before,asset_1_log_after,asset_2_log_before,asset_2_log_after
+1,0.5,pair_a,false,-0.050590430931089614,-0.046590430931090054,-0.04879016416943127,-0.04879016416943127,-0.0018002667616583423,0.002199733238341217,4.604255407471271,4.624255407471271,4.654845838402361,4.670845838402361

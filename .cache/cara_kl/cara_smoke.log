@@ -1,0 +1,4 @@
+(10080, Main.FinalProject.ArbitrageurSpec(true, 1, 0.1, 1.0, 100.0, 1.0, 17, 5, 21, 9, 21, 0.01, 2000, 6.0, 1), 0.005)
+0.41176276677668283
+(bid = 99.22, ask = 100.79, value = 6.909217316943883, baseline = 6.197819665534205, utility = 0.003448648363451378, log_loss = -0.0034546086584719415, bid_value = 0.00017876040587337254, ask_value = 0.00017577478979666594, bid_fill_probability = 0.9016012159565805, ask_fill_probability = 0.9009897751614299, quote_expansions = 0, boundary = false, bid_threshold_conflict = false, ask_threshold_conflict = false, retention = (Set{Int64}(), Set{Tuple{Int64, Float64}}(), NamedTuple[]))
+  1.233493 seconds (2.19 M allocations: 144.233 MiB, 1.80% gc time, 77.68% compilation time)

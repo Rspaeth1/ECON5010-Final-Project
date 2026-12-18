@@ -1,0 +1,4 @@
+time,factor,factor_level,instantaneous_variance,conditional_integrated_variance,numerical_integrated_variance,continuous_innovation,variance_brownian,instantaneous_variance_per_horizon
+0,common_1,0.0,1.8400000000000024e-5,1.8400000000000027e-5,0.0,0.0,0.0,9.671040000000012
+0,common_2,0.0,9.200000000000012e-6,9.200000000000014e-6,0.0,0.0,0.0,4.835520000000006
+0,common_3,0.0,3.4200000000000045e-5,3.4200000000000045e-5,0.0,0.0,0.0,17.975520000000024

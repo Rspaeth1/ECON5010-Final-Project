@@ -1,0 +1,121 @@
+[
+  {
+    "Name": "agent_arbitrageur.jl",
+    "Group": "agents",
+    "Source": "C:\\Users\\rjsyo\\Documents\\Grad Docs\\Fall 2026\\ECON5010\\Final Project\\src\\agent_arbitrageur.jl",
+    "Destination": "C:\\Users\\rjsyo\\Documents\\Grad Docs\\Fall 2026\\ECON5010\\Final Project\\src\\agents\\agent_arbitrageur.jl",
+    "Hash": "AFD1FC21D18023ED35E8F69132839CA3CE74E260A8E905DAD0D8DCB846A02B2B"
+  },
+  {
+    "Name": "agent_dealer.jl",
+    "Group": "agents",
+    "Source": "C:\\Users\\rjsyo\\Documents\\Grad Docs\\Fall 2026\\ECON5010\\Final Project\\src\\agent_dealer.jl",
+    "Destination": "C:\\Users\\rjsyo\\Documents\\Grad Docs\\Fall 2026\\ECON5010\\Final Project\\src\\agents\\agent_dealer.jl",
+    "Hash": "FADA13B74F63CC5EF14F42525856A245067AE2F67F4DF473DDB171307427C16F"
+  },
+  {
+    "Name": "agent_informed_trader.jl",
+    "Group": "agents",
+    "Source": "C:\\Users\\rjsyo\\Documents\\Grad Docs\\Fall 2026\\ECON5010\\Final Project\\src\\agent_informed_trader.jl",
+    "Destination": "C:\\Users\\rjsyo\\Documents\\Grad Docs\\Fall 2026\\ECON5010\\Final Project\\src\\agents\\agent_informed_trader.jl",
+    "Hash": "6C5967F6B9A2358008C8B5ECC7B53449F011AB68CA03ADE11CDCE49C10F836A8"
+  },
+  {
+    "Name": "agent_liquidity_trader.jl",
+    "Group": "agents",
+    "Source": "C:\\Users\\rjsyo\\Documents\\Grad Docs\\Fall 2026\\ECON5010\\Final Project\\src\\agent_liquidity_trader.jl",
+    "Destination": "C:\\Users\\rjsyo\\Documents\\Grad Docs\\Fall 2026\\ECON5010\\Final Project\\src\\agents\\agent_liquidity_trader.jl",
+    "Hash": "115F7344FFC2397D97DE4F16BDF1D0D41933FC04C58FA4CC3902EF1DB711F540"
+  },
+  {
+    "Name": "agent_order_logic.jl",
+    "Group": "agents",
+    "Source": "C:\\Users\\rjsyo\\Documents\\Grad Docs\\Fall 2026\\ECON5010\\Final Project\\src\\agent_order_logic.jl",
+    "Destination": "C:\\Users\\rjsyo\\Documents\\Grad Docs\\Fall 2026\\ECON5010\\Final Project\\src\\agents\\agent_order_logic.jl",
+    "Hash": "E342A29AFDBF85E7961E4FE8D1082ABFC3C1E58CC918F6B0FE11BE36B3B57BD5"
+  },
+  {
+    "Name": "accounting.jl",
+    "Group": "virtual_exchange",
+    "Source": "C:\\Users\\rjsyo\\Documents\\Grad Docs\\Fall 2026\\ECON5010\\Final Project\\src\\accounting.jl",
+    "Destination": "C:\\Users\\rjsyo\\Documents\\Grad Docs\\Fall 2026\\ECON5010\\Final Project\\src\\virtual_exchange\\accounting.jl",
+    "Hash": "F8D1E75EE5FA5DF7339A2C4D6B50826FC2775618CC0704641F7A09586BBA9D26"
+  },
+  {
+    "Name": "execution.jl",
+    "Group": "virtual_exchange",
+    "Source": "C:\\Users\\rjsyo\\Documents\\Grad Docs\\Fall 2026\\ECON5010\\Final Project\\src\\execution.jl",
+    "Destination": "C:\\Users\\rjsyo\\Documents\\Grad Docs\\Fall 2026\\ECON5010\\Final Project\\src\\virtual_exchange\\execution.jl",
+    "Hash": "122319F855983B85EE10ABA121C3DA2480907713B8ABDC7D77EEC235DBA3B372"
+  },
+  {
+    "Name": "latency.jl",
+    "Group": "virtual_exchange",
+    "Source": "C:\\Users\\rjsyo\\Documents\\Grad Docs\\Fall 2026\\ECON5010\\Final Project\\src\\latency.jl",
+    "Destination": "C:\\Users\\rjsyo\\Documents\\Grad Docs\\Fall 2026\\ECON5010\\Final Project\\src\\virtual_exchange\\latency.jl",
+    "Hash": "75404F560C44BB01CA410609111B546901CECCFA4CEEBBE4A88A0E6E354990D3"
+  },
+  {
+    "Name": "matching_engine.jl",
+    "Group": "virtual_exchange",
+    "Source": "C:\\Users\\rjsyo\\Documents\\Grad Docs\\Fall 2026\\ECON5010\\Final Project\\src\\matching_engine.jl",
+    "Destination": "C:\\Users\\rjsyo\\Documents\\Grad Docs\\Fall 2026\\ECON5010\\Final Project\\src\\virtual_exchange\\matching_engine.jl",
+    "Hash": "086E329D12063485FE01E0E89437D38AD8C4B9ED77563116F618B4968131CC26"
+  },
+  {
+    "Name": "order_book.jl",
+    "Group": "virtual_exchange",
+    "Source": "C:\\Users\\rjsyo\\Documents\\Grad Docs\\Fall 2026\\ECON5010\\Final Project\\src\\order_book.jl",
+    "Destination": "C:\\Users\\rjsyo\\Documents\\Grad Docs\\Fall 2026\\ECON5010\\Final Project\\src\\virtual_exchange\\order_book.jl",
+    "Hash": "E1EC7FBA73C4EC744934BD65F2FB3EB013154C3AD73B696D26E038288CC4B1A0"
+  },
+  {
+    "Name": "FinalProject.jl",
+    "Group": "main",
+    "Source": "C:\\Users\\rjsyo\\Documents\\Grad Docs\\Fall 2026\\ECON5010\\Final Project\\src\\FinalProject.jl",
+    "Destination": "C:\\Users\\rjsyo\\Documents\\Grad Docs\\Fall 2026\\ECON5010\\Final Project\\src\\main\\FinalProject.jl",
+    "Hash": "9537C106BDCDA89561B427219AD2D01F831BCF8C6229D92874815A62D6FD7BB9"
+  },
+  {
+    "Name": "config.jl",
+    "Group": "main",
+    "Source": "C:\\Users\\rjsyo\\Documents\\Grad Docs\\Fall 2026\\ECON5010\\Final Project\\src\\config.jl",
+    "Destination": "C:\\Users\\rjsyo\\Documents\\Grad Docs\\Fall 2026\\ECON5010\\Final Project\\src\\main\\config.jl",
+    "Hash": "290087C89F1D23D38E2BAA142A8484BABE64CA9B28032528774C0965ADD218AC"
+  },
+  {
+    "Name": "reporting.jl",
+    "Group": "main",
+    "Source": "C:\\Users\\rjsyo\\Documents\\Grad Docs\\Fall 2026\\ECON5010\\Final Project\\src\\reporting.jl",
+    "Destination": "C:\\Users\\rjsyo\\Documents\\Grad Docs\\Fall 2026\\ECON5010\\Final Project\\src\\main\\reporting.jl",
+    "Hash": "5581A2CCEFDB001EA7E1386A26DA705AF81DFF0595A1E25FDAFF129BF147F8A0"
+  },
+  {
+    "Name": "simulation.jl",
+    "Group": "main",
+    "Source": "C:\\Users\\rjsyo\\Documents\\Grad Docs\\Fall 2026\\ECON5010\\Final Project\\src\\simulation.jl",
+    "Destination": "C:\\Users\\rjsyo\\Documents\\Grad Docs\\Fall 2026\\ECON5010\\Final Project\\src\\main\\simulation.jl",
+    "Hash": "B8A33B2FD8F7D1862AFBD4CFBDDC8B05C498EE9DEF31239A84120EFFE1094615"
+  },
+  {
+    "Name": "random_draws.jl",
+    "Group": "price_series_generation",
+    "Source": "C:\\Users\\rjsyo\\Documents\\Grad Docs\\Fall 2026\\ECON5010\\Final Project\\src\\random_draws.jl",
+    "Destination": "C:\\Users\\rjsyo\\Documents\\Grad Docs\\Fall 2026\\ECON5010\\Final Project\\src\\price_series_generation\\random_draws.jl",
+    "Hash": "339C2011519879892BE68F7FFED7DF9C3BE3CC9CB25699F6965CA3952247A211"
+  },
+  {
+    "Name": "reference_prices.jl",
+    "Group": "price_series_generation",
+    "Source": "C:\\Users\\rjsyo\\Documents\\Grad Docs\\Fall 2026\\ECON5010\\Final Project\\src\\reference_prices.jl",
+    "Destination": "C:\\Users\\rjsyo\\Documents\\Grad Docs\\Fall 2026\\ECON5010\\Final Project\\src\\price_series_generation\\reference_prices.jl",
+    "Hash": "434C82EDB8086C8E6FABDB6F62061CE0725AF82A14191CDD90D22B48240EA206"
+  },
+  {
+    "Name": "variance.jl",
+    "Group": "price_series_generation",
+    "Source": "C:\\Users\\rjsyo\\Documents\\Grad Docs\\Fall 2026\\ECON5010\\Final Project\\src\\variance.jl",
+    "Destination": "C:\\Users\\rjsyo\\Documents\\Grad Docs\\Fall 2026\\ECON5010\\Final Project\\src\\price_series_generation\\variance.jl",
+    "Hash": "32E5AD1997B46F0B5EC1EE46F100DB5A3FA1F5984D045BB2C99707E953D2D1C2"
+  }
+]

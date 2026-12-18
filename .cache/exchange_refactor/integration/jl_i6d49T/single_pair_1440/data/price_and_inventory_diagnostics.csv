@@ -1,0 +1,3 @@
+asset,indicative_midpoint_rmse,executable_midpoint_rmse,mean_inventory,max_abs_inventory,mean_abs_inventory_change,at_effective_limit_periods,effective_limit
+1,0.25471678389929664,0.7510913523022922,-1.25,3.0,2.0,0,200.0
+2,0.07679999999999865,0.6302997670494132,-0.25,1.0,0.3333333333333333,0,200.0

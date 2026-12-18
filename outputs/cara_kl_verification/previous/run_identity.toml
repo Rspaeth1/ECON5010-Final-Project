@@ -1,0 +1,12 @@
+arrival_direction_size_sha256 = "27017d60636028e67beefe67c04b9994c9883fec1357714cf48d021ac99448cd"
+fill_count = 16
+generation_seconds = 0.2557645
+initialization_allocated_bytes = 324883419
+initialization_seconds = 9.3121645
+latent_path_sha256 = "69541d71b1aea4085c9ca803fc34eeb05a0dc44c9c5d316f100667bf6e006fe9"
+periods = 240
+retained_runtime_bytes = 9982901
+seed = 5010
+simulation_allocated_bytes = 1074979877
+simulation_seconds = 29.0068492
+stage = "previous"

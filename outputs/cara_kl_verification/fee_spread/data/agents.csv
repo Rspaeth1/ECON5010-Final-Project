@@ -1,0 +1,7 @@
+agent,net_pnl,gross_pnl,fees,sharpe,fills
+dealer_1,0.0,0.0,0.0,NaN,0
+dealer_2,0.0,0.0,0.0,NaN,0
+liquidity_1,0.0,0.0,0.0,NaN,0
+liquidity_2,0.0,0.0,0.0,NaN,0
+informed,0.0,0.0,0.0,NaN,0
+arbitrageur,0.0,0.0,0.0,NaN,0

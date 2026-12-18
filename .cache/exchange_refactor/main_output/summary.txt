@@ -1,0 +1,48 @@
+ECON 5010 market simulation
+
+Julia 1.12.7
+Random seed 5010
+The complete experiment configuration is in config.toml.
+Model = project-specific jump-aware GARCH-Ito extension
+RNG = named FNV-1a-64 seeds, Xoshiro, independent Brownian streams
+Primitive root seed = 9426517753294057629
+Maximum numerical substep = 0.016667 tick
+Public times = 0 through 3, one tick per decision
+Source parameter horizon = 525600.0 ticks
+Reporting horizon = 1440 ticks (1 day)
+Actual regular mesh spacing = 0.016666666666666666 ticks; events may split it further.
+Public tick duration = 60.0 seconds
+Elapsed duration = 3 ticks = 180.0 seconds
+Actual regular mesh spacing = 1.0 seconds
+Resolved per-tick parameters and inferred v0 are in resolved_config.toml; units are in unit_metadata.toml.
+Per-tick anchored GARCH-Ito recursion; alpha, beta and eta unchanged. Horizon-scaled instantaneous rates are not integrated-variance forecasts.
+Plots version = 1.41.10
+Maker fee rate = 0.0005
+Taker fee rate = 0.001
+Fees use full-precision proportional notional; maker/taker roles are assigned per fill.
+Full substep CSV export = false
+Full substep trace retained = false
+Display point budget per line = 5000
+Nonzero market events = 0
+Retained nonzero pair events = 0
+
+Implemented participants and fixed planned-message totals
+dealer_1 = Main.FinalProject.Dealer; messages = 8
+dealer_2 = Main.FinalProject.Dealer; messages = 6
+dealer_3 = Main.FinalProject.Dealer; messages = 7
+dealer_4 = Main.FinalProject.Dealer; messages = 7
+liquidity_1 = Main.FinalProject.LiquidityTrader; messages = 4
+liquidity_2 = Main.FinalProject.LiquidityTrader; messages = 4
+liquidity_3 = Main.FinalProject.LiquidityTrader; messages = 4
+liquidity_4 = Main.FinalProject.LiquidityTrader; messages = 4
+informed = Main.FinalProject.InformedTrader; messages = 0
+arbitrageur = Arbitrageur (inactive); messages = 0
+Trading-flow root seed = 9426517753294057629
+Trading-flow controlled input = 
+Terminal live orders/requests = 9
+Metrics use indicative closes; executable BBO missingness is exported separately.
+Total fills = 19
+Venue fees at the last close = 4.64187
+
+The diagnostics compare indicated midpoints/spreads to references; executable comparisons omit missing BBOs.
+Inventory variation and capacity hits can be read alongside these errors.

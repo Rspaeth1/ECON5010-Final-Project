@@ -1,0 +1,108 @@
+Test Summary:                     | Pass  Total  Time
+Cash funding and short collateral |   26     26  1.0s
+Test Summary:                                | Pass  Total  Time
+Each order uses cash available at submission |   14     14  0.0s
+Test Summary:                          | Pass  Total  Time
+Specialist quoting and fill settlement |   34     34  0.3s
+Test Summary:                          | Pass  Total  Time
+Invalid orders preserve previous fills |   25     25  0.1s
+Test Summary:     | Pass  Total  Time
+Round-trip prices |   12     12  0.0s
+Test Summary:                                 | Pass  Total  Time
+Displayed price levels and liquidity sampling |   17     17  0.4s
+Test Summary:                           | Pass  Total  Time
+Only submitted orders provide liquidity |   25     25  0.2s
+Test Summary:                        | Pass  Total  Time
+Best resting price across the ladder |   22     22  0.2s
+Test Summary:                           | Pass  Total  Time
+Partial market fills on different books |   12     12  0.1s
+Test Summary:                               | Pass  Total  Time
+Market and limit orders trade independently |   14     14  0.1s
+Test Summary:                        | Pass  Total  Time
+Market orders take one resting price |   20     20  0.1s
+Test Summary:                                    | Pass  Total  Time
+Limit orders trade and then rest their remainder |   13     13  0.0s
+Test Summary:                      | Pass  Total  Time
+Limit prices and partial IOC fills |   12     12  0.0s
+Test Summary:          | Pass  Total  Time
+FIFO at the same price |    8      8  0.0s
+Test Summary:               | Pass  Total  Time
+Crossing replacement limits |    6      6  0.0s
+Test Summary:                                 | Pass  Total  Time
+Dealer replacement can take resting liquidity |    6      6  0.1s
+Test Summary:                            | Pass  Total  Time
+Dealer replacement resets queue priority |    7      7  0.0s
+Test Summary:                     | Pass  Total  Time
+Managed dealer depth and capacity |   15     15  0.5s
+Test Summary:                                     | Pass  Total  Time
+Resting bids and asks reserve capacity separately |   22     22  0.1s
+Test Summary:                        | Pass  Total  Time
+Position limits of makers and takers |   11     11  0.0s
+Test Summary:   | Pass  Total  Time
+Funding preview |   13     13  0.1s
+Test Summary:                                              | Pass  Total  Time
+Market orders skip their own orders within one price level |   13     13  0.1s
+Test Summary:                                    | Pass  Total  Time
+Limit orders skip their own orders across prices |   12     12  0.1s
+Test Summary:                                  | Pass  Total  Time
+Round both order sides to the configured grids |   24     24  0.1s
+Test Summary:                             | Pass  Total  Time
+Agent book views exclude their own orders |   21     21  0.3s
+Test Summary:                           | Pass  Total  Time
+Strategies avoid overlapping own quotes |   10     10  0.3s
+Test Summary:                         | Pass  Total   Time
+Ranked turns can add a passive policy |    5      5  10.8s
+Test Summary:                                       | Pass  Total  Time
+Orders on different assets report independent fills |    3      3  0.5s
+Test Summary:                                     | Pass  Total  Time
+All policy callbacks receive owner-filtered books |    7      7  0.6s
+Test Summary:     | Pass  Total  Time
+Per-asset latency |   14     14  2.1s
+Test Summary:                      | Pass  Total  Time
+Resting quotes across dealer turns |    7      7  0.7s
+Test Summary:                    | Pass  Total  Time
+Liquidity price and volume draws |   26     26  2.2s
+Test Summary:                               | Pass  Total  Time
+Liquidity requests respect the live account |    6      6  0.0s
+Test Summary:      | Pass  Total  Time
+Starting bankrolls |   10     10  0.5s
+Test Summary:                          | Pass  Total  Time
+Market replay and observation boundary |   23     23  0.5s
+Test Summary:                          | Pass  Total  Time
+Input dimensions fail before execution |    4      4  0.1s
+Test Summary:                                             | Pass  Total  Time
+Order forecasts use local balances and resting quantities |   27     27  0.6s
+Test Summary:                      | Pass  Total  Time
+Informed entry and shock-date exit |   30     30  1.0s
+Test Summary:                  | Pass  Total  Time
+Valuation after a partial exit |   14     14  0.0s
+Test Summary:                  | Pass  Total  Time
+Equation-by-equation DGP audit | 1138   1138  0.9s
+Test Summary:                                   | Pass  Total  Time
+Numerical coefficients and interval conventions |   21     21  0.3s
+Test Summary:                                    | Pass  Total  Time
+Nonzero market drift forces a nonzero spread gap |    5      5  0.1s
+Test Summary:                           | Pass  Total  Time
+Variance channel algebra and validation |   22     22  1.1s
+Test Summary:                       | Pass  Total  Time
+Cumulative Brownian variance driver |    4      4  0.2s
+Test Summary:                                         | Pass  Total  Time
+Signed events, individual squared marks and retention |   67     67  0.2s
+Test Summary:                                      | Pass  Total  Time
+Pair identities and deterministic error correction |    9      9  0.1s
+Test Summary:                     | Pass  Total  Time
+Named stream replay and isolation |   17     17  0.5s
+IV moment check mean=1.8412636568885646e-5 analytic=1.8400000000000027e-5 standard_error=5.500834982071152e-8
+Coupled mean absolute market errors coarse=1.8590601241306182e-5 medium=1.1074784787957389e-5
+Test Summary:                                 | Pass  Total  Time
+Conditional IV moments and coupled refinement |    5      5  0.8s
+Test Summary:                                   | Pass  Total  Time
+Informed window skips past and zero-mark events |    7      7  0.0s
+Test Summary:                                  | Pass  Total  Time
+Runtime information excludes latent DGP states |    8      8  0.1s
+Test Summary:                               | Pass  Total  Time
+Display sampling preserves extrema and gaps |   15     15  0.7s
+Test Summary:                                   | Pass  Total  Time
+Output settings do not change simulation inputs |   10     10  1.0s
+Test Summary:                              |  Pass  Total  Time
+Exchange invariants under mixed order flow | 65289  65289  1.7s

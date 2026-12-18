@@ -1,0 +1,5 @@
+time,asset,executable_bid,executable_ask,bid_quantity,ask_quantity,bid_available,ask_available,indicative_midpoint,indication_boundary_adjusted
+0,1,NaN,NaN,0.0,0.0,false,false,100.00000000000004,false
+0,2,NaN,NaN,0.0,0.0,false,false,104.99999999999997,false
+0,3,NaN,NaN,0.0,0.0,false,false,115.00000000000001,false
+0,4,NaN,NaN,0.0,0.0,false,false,92.00000000000001,false

@@ -1,0 +1,5 @@
+Running stage=cara_only periods=240 seed=5010
+Simulation: 0/241 steps | ETA: estimating...
+Simulation: 1/241 steps (0.4%) | elapsed: 10s | ETA: 38m 59s | EMA: 9.74 s/step
+Simulation: 241/241 steps (100.0%) | elapsed: 16s | ETA: 0s | EMA: 0.0433 s/step
+Completed stage=cara_only timing=Dict{String, Any}("simulation_seconds" => 16.9812898, "periods" => 240, "generation_seconds" => 0.2079447, "simulation_allocated_bytes" => 1780879541, "arrival_direction_size_sha256" => "27017d60636028e67beefe67c04b9994c9883fec1357714cf48d021ac99448cd", "initialization_seconds" => 6.0976689, "initialization_allocated_bytes" => 341318035, "stage" => "cara_only", "latent_path_sha256" => "69541d71b1aea4085c9ca803fc34eeb05a0dc44c9c5d316f100667bf6e006fe9", "fill_count" => 16, "retained_runtime_bytes" => 1237061, "seed" => 5010)

@@ -1,0 +1,8 @@
+initialization_seconds = 7.2665632
+simulation_seconds = 5.0400477
+source_root = "C:\\Users\\rjsyo\\Documents\\Grad Docs\\Fall 2026\\ECON5010\\Final Project\\"
+config_sha256 = "57831e2dd3b3d15b26466de1fc3abfd604c393bbe373a6c68f6261261e8549e1"
+input_sha256 = "9f358c5539e4bfa7a2be75b9525d062627d0496acbfa2327b1bfded3f3859fec"
+cache_version = 3
+periods = 8
+seed = 5010

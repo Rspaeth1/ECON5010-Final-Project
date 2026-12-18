@@ -1,0 +1,103 @@
+IV moment check mean=1.0146397430765505e-5 analytic=1.0150684931506861e-5 standard_error=1.282423938528643e-8
+Coupled mean absolute market errors coarse=1.392210114949055e-5 medium=8.123323619189845e-6
+Analytical specialist moments, scenarios and causal scalar filtering: Error During Test at C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\dynamic_specialist.jl:53
+  Test threw exception
+  Expression: F.update_scalar_filter(2.0, 0.4, 3.0, 0.1) ≈ (2.8, 0.08, 0.8)
+  MethodError: no method matching isapprox(::Tuple{Float64, Float64, Float64}, ::Tuple{Float64, Float64, Float64})
+  The function `isapprox` exists, but no method is defined for this combination of argument types.
+  
+  Closest candidates are:
+    isapprox(!Matched::Missing, ::Any; kwargs...)
+     @ Base missing.jl:90
+    isapprox(::Any, !Matched::Missing; kwargs...)
+     @ Base missing.jl:91
+    isapprox(::Any; kwargs...)
+     @ Base floatfuncs.jl:251
+    ...
+  
+  Stacktrace:
+   [1] eval_test(evaluated::Expr, quoted::Expr, source::LineNumberNode, negate::Bool)
+     @ Test C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:363
+   [2] top-level scope
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\dynamic_specialist.jl:18
+   [3] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:1777 [inlined]
+   [4] macro expansion
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\dynamic_specialist.jl:53 [inlined]
+   [5] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:677 [inlined]
+Analytical specialist moments, scenarios and causal scalar filtering: Test Failed at C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\dynamic_specialist.jl:71
+  Expression: dealer.belief.gap ≈ (dealer.belief.log_price - pair.hedge_ratio * log(dealer.belief.paired_midpoint)) - pair.initial_target
+   Evaluated: 3.657724505327244e-7 ≈ NaN
+
+Stacktrace:
+ [1] top-level scope
+   @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\dynamic_specialist.jl:18
+ [2] macro expansion
+   @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:1777 [inlined]
+ [3] macro expansion
+   @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\dynamic_specialist.jl:71 [inlined]
+ [4] macro expansion
+   @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:680 [inlined]
+Test Summary:                                                                        |  Pass  Fail  Error  Total   Time
+Market, agents, DGP and runtime                                                      | 81811     1      1  81813  55.5s
+  Rolling generation retains only public states by default                           |   117                 117   5.5s
+  Equation-by-equation DGP audit                                                     |  1138                1138   0.6s
+  Numerical coefficients and interval conventions                                    |    21                  21   0.4s
+  Nonzero market drift forces a nonzero spread gap                                   |     5                   5   0.1s
+  Variance channel algebra and validation                                            |    22                  22   1.0s
+  Cumulative Brownian variance driver                                                |     4                   4   0.1s
+  Signed events, individual squared marks and retention                              |    67                  67   0.2s
+  Pair identities and deterministic error correction                                 |     9                   9   0.2s
+  Named stream replay and isolation                                                  |    18                  18   0.4s
+  Conditional IV moments and coupled refinement                                      |     5                   5   0.7s
+  Informed window skips past and zero-mark events                                    |     7                   7   0.0s
+  Legacy units and direct constructors remain per tick                               |    25                  25   0.7s
+  Exact field map and horizon rebasing                                               |   172                 172   0.2s
+  Invalid unit inputs and nonrepresentable conversions fail explicitly               |    54                  54   0.4s
+  Reporting and physical labels cannot alter simulation or private agent inputs      |    34                  34   2.7s
+  Resolved configurations replay once and active examples load                       |    34                  34   1.2s
+  Canonical grids, defaults and economic limits                                      |    30                  30   0.2s
+  Best price, stable identity and price-time priority                                |    57                  57   1.7s
+  Self-skip and prohibited own-crossed remainders                                    |    57                  57   0.0s
+  Persistent market requests use later liquidity and one reservation                 |    63                  63   0.1s
+  Older pending self-blockage permits a later eligible request                       |    54                  54   0.0s
+  Asset-local lifetimes include the entire final step                                |    66                  66   0.1s
+  Frozen replacements, stale outcomes and fixed reductions                           |    58                  58   0.3s
+  Unpriced volume sweeps all levels and unlimited inventory is explicit              |    95                  95   0.1s
+  Unrounded fees follow realized liquidity role                                      |    59                  59   0.1s
+  Numerically invalid fills leave both sides unsettled                               |    55                  55   0.1s
+  Taking limits remain bounded pending instructions until tick-end conversion        |   385                 385   0.1s
+  Conversion activates pending requests in original order and prevents crossed books |   107                 107   0.0s
+  Frozen owner-filtered public and own observations                                  |   161                 161   0.4s
+  Shared reconciliation preserves desired totals and oldest priority                 |    60                  60   0.1s
+  Informed signal uses exact post-event midpoints                                    |     5                   5   0.1s
+  Informed limits, maker remainders, cached spreads and target-zero liquidation      |   118                 118   0.6s
+  Whole remainder allocation and full reversals                                      |   112                 112   0.8s
+  Spread fallback, missing history and strict sell edges                             |    10                  10   0.1s
+  All plans precede execution and cannot adapt to intervening fills                  |   463                 463   1.0s
+  Full simulation is composition of the same one-tick transition                     |  1300                1300   1.4s
+  Dealer target ten is persistent desired total, with no level cap                   |     9                   9   0.1s
+  Fractional quantity grid remains effective throughout the runtime                  |   211                 211   0.2s
+  Variance contribution plots work without a substep history                         |    18                  18   0.3s
+  Agent performance is reconstructed read-only from fills and reference marks        |    20                  20   1.4s
+  Asset performance preserves quote missingness and uses the public BBO midpoint     |     5                   5   0.5s
+  Display sampling preserves extrema and gaps                                        |    15                  15   0.6s
+  Output settings do not change simulation inputs                                    |    11                  11   0.7s
+  Actual policy observation ownership and neutral exchange boundaries                |  1276                1276   0.5s
+  DGP provenance, compatible data reuse and independent realized metadata            |    25                  25   4.3s
+  Policy caches have independent private ownership                                   | 35892               35892   0.5s
+  Bootstrap ownership and routing use the common policy contract                     |     2                   2   0.3s
+  Dealer and informed decisions precede earlier arrivals and closing publication     |   860                 860   0.8s
+  Uniform asset permutations and explicit latency overrides                          |    18                  18   0.7s
+  Random ranks refresh at every tick without reprioritizing live orders              |    83                  83   1.0s
+  Latency mode and seed do not change reference or flow draws                        |     3                   3   0.2s
+  Random scheduling preserves frozen plans and full-step-light reproducibility       |   246                 246   0.4s
+  IOC rollover expires after the newly randomized next rank one                      |    31                  31   0.1s
+  Randomized persistent exchange invariants                                          | 37214               37214   0.2s
+  Analytical specialist moments, scenarios and causal scalar filtering               |    35     1      1     37   3.6s
+  Prospective utility, exact P&L, factorization and common root action               |   726                 726   0.8s
+  Full demand law and bounded cumulative fill estimates                              |    64                  64   0.3s
+RNG of the outermost testset: Xoshiro(0xbbb99ab7617bcafe, 0x072582f465b16766, 0x4bedd75a36a09fea, 0x78f5d3b199b12541, 0x9b882232d78b2589)
+ERROR: LoadError: Some tests did not pass: 81811 passed, 1 failed, 1 errored, 0 broken.
+in expression starting at C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\runtests.jl:7

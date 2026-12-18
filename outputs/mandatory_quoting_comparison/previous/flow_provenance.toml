@@ -1,0 +1,15 @@
+controlled = ""
+latency_seed = "17240540519076596795"
+root_seed = "9426517753294057629"
+
+[generating_law]
+assets = ["pair_a/asset/1", "pair_a/asset/2", "pair_b/asset/1", "pair_b/asset/2"]
+buy_probability = 0.5
+distribution = "uniform"
+max_size = 3.0
+min_size = 1.0
+periods = 43200
+probability = 1.0
+quantity_tick = 1.0
+tolerance_mean = 0.001
+weights = []

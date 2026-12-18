@@ -1,0 +1,7 @@
+Exact zero-fee replay: 60 ticks, 259 fills
+Before/after agent seconds: 2.2604158 / 2.3844525
+Exact zero-fee replay: 43200 ticks, 180764 fills
+Before/after agent seconds: 0.4928169 / 0.4936452
+Default rates: 180176 fills in 0.5191544 seconds; venue fees 293897.30999997706
+Test Summary:                                             | Pass  Total   Time
+Original versus revised exchange with identical zero fees |   11     11  22.6s

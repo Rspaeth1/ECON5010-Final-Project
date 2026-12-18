@@ -1,0 +1,43 @@
+Source=C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\.cache\mandatory_quoting\before cache_version=2 periods=43200 seed=5010 H=10.0 latency=random
+Preparing identical reference/flow inputs...
+Common input SHA256=1cefc2fc0af7a484bd0c965d202c3e863f07cb31ab6935e7676146f82c87e45e; initializing specialists...
+Running public decisions; initialization seconds=5.5715602
+Simulation: 1/43201 steps (0.0%) | elapsed: 2s | ETA: 18h 19m 57s | EMA: 1.53 s/step
+Simulation: 371/43201 steps (0.9%) | elapsed: 32s | ETA: 9m 45s | EMA: 0.0136 s/step
+Simulation: 2165/43201 steps (5.0%) | elapsed: 1m 02s | ETA: 17m 55s | EMA: 0.0262 s/step
+Simulation: 3139/43201 steps (7.3%) | elapsed: 1m 33s | ETA: 2h 48m 34s | EMA: 0.252 s/step
+Simulation: 5248/43201 steps (12.1%) | elapsed: 2m 03s | ETA: 7m 59s | EMA: 0.0126 s/step
+Simulation: 5953/43201 steps (13.8%) | elapsed: 2m 33s | ETA: 9h 21m 38s | EMA: 0.905 s/step
+Simulation: 6050/43201 steps (14.0%) | elapsed: 3m 03s | ETA: 3h 29m 17s | EMA: 0.338 s/step
+Simulation: 6147/43201 steps (14.2%) | elapsed: 3m 34s | ETA: 5h 19m 50s | EMA: 0.518 s/step
+Simulation: 7421/43201 steps (17.2%) | elapsed: 4m 04s | ETA: 5m 50s | EMA: 0.00977 s/step
+Simulation: 9041/43201 steps (20.9%) | elapsed: 4m 34s | ETA: 5m 33s | EMA: 0.00972 s/step
+Simulation: 10838/43201 steps (25.1%) | elapsed: 5m 04s | ETA: 1h 16m 19s | EMA: 0.141 s/step
+Simulation: 11975/43201 steps (27.7%) | elapsed: 5m 34s | ETA: 44m 31s | EMA: 0.0855 s/step
+Simulation: 12250/43201 steps (28.4%) | elapsed: 6m 04s | ETA: 1h 00m 46s | EMA: 0.118 s/step
+Simulation: 14220/43201 steps (32.9%) | elapsed: 6m 34s | ETA: 4m 05s | EMA: 0.00844 s/step
+Simulation: 17380/43201 steps (40.2%) | elapsed: 7m 04s | ETA: 3m 31s | EMA: 0.00817 s/step
+Simulation: 17594/43201 steps (40.7%) | elapsed: 7m 34s | ETA: 1h 04m 32s | EMA: 0.151 s/step
+Simulation: 17711/43201 steps (41.0%) | elapsed: 8m 06s | ETA: 3h 38m 17s | EMA: 0.514 s/step
+Simulation: 17815/43201 steps (41.2%) | elapsed: 8m 36s | ETA: 1h 45m 09s | EMA: 0.248 s/step
+Simulation: 17941/43201 steps (41.5%) | elapsed: 9m 07s | ETA: 1h 56m 29s | EMA: 0.277 s/step
+Simulation: 19011/43201 steps (44.0%) | elapsed: 9m 38s | ETA: 33m 20s | EMA: 0.0827 s/step
+Simulation: 21470/43201 steps (49.7%) | elapsed: 10m 08s | ETA: 3m 47s | EMA: 0.0104 s/step
+Simulation: 23735/43201 steps (54.9%) | elapsed: 10m 38s | ETA: 3m 17s | EMA: 0.0101 s/step
+Simulation: 26153/43201 steps (60.5%) | elapsed: 11m 08s | ETA: 2m 49s | EMA: 0.00986 s/step
+Simulation: 29056/43201 steps (67.3%) | elapsed: 11m 38s | ETA: 2m 42s | EMA: 0.0114 s/step
+Simulation: 31459/43201 steps (72.8%) | elapsed: 12m 08s | ETA: 2m 06s | EMA: 0.0107 s/step
+Simulation: 33802/43201 steps (78.2%) | elapsed: 12m 38s | ETA: 2m 23s | EMA: 0.0152 s/step
+Simulation: 35963/43201 steps (83.2%) | elapsed: 13m 08s | ETA: 1m 40s | EMA: 0.0138 s/step
+Simulation: 37993/43201 steps (87.9%) | elapsed: 13m 38s | ETA: 1m 11s | EMA: 0.0136 s/step
+Simulation: 40107/43201 steps (92.8%) | elapsed: 14m 08s | ETA: 44s | EMA: 0.0141 s/step
+Simulation: 41776/43201 steps (96.7%) | elapsed: 14m 38s | ETA: 43s | EMA: 0.0295 s/step
+Simulation: 43201/43201 steps (100.0%) | elapsed: 15m 01s | ETA: 0s | EMA: 0.0167 s/step
+Simulation finished: seconds=900.3751545 fills=963. Writing tables and figures...
+WARNING: Detected access to binding `Main.write_outputs` in a world prior to its definition world.
+  Julia 1.12 has introduced more strict world age semantics for global bindings.
+  !!! This code may malfunction under Revise.
+  !!! This code will error in future versions of Julia.
+Hint: Add an appropriate `invokelatest` around the access to this binding.
+To make this warning an error, and hence obtain a stack trace, use `julia --depwarn=error`.
+Completed comparison case: C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\outputs\mandatory_quoting_comparison\previous

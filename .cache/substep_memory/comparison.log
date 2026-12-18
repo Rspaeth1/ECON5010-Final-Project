@@ -1,0 +1,4 @@
+Exact trading comparison: 180742 fills
+Test Summary:                                               | Pass  Total  Time
+Full research run preserves prices, diagnostics, and trades |   51     51  7.7s
+Dict{String, Real}("compact_reference_seconds" => 0.2278342, "old_reference_allocated_bytes" => 859858080, "old_combined_bytes" => 1053234362, "compact_combined_bytes" => 264364498, "old_reference_seconds" => 0.3308574, "old_path_bytes" => 841316790, "compact_path_bytes" => 17556574, "compact_reference_allocated_bytes" => 70296921, "ticks" => 43200, "substeps" => 2594963)

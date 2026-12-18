@@ -1,0 +1,17 @@
+time,agent,asset,order_id,side,price,queue_ahead,cumulative_fill_probability,reason,action,cancel_reason
+0,dealer_1,1,1,1,99.72,0,0.5854823937061757,eligible,cancel,economic_price_or_lifetime
+0,dealer_1,1,2,-1,100.5,0,0.6167735432807703,eligible,retain,none
+0,dealer_2,2,3,1,104.82000000000001,0,0.6071575248242171,eligible,cancel,economic_price_or_lifetime
+0,dealer_2,2,4,-1,105.5,0,0.6280197164045742,eligible,retain,none
+0,dealer_3,3,5,1,114.98,0,0.6107947932315746,eligible,cancel,economic_price_or_lifetime
+0,dealer_3,3,6,-1,115.84,0,0.607493736878348,eligible,retain,none
+0,dealer_4,4,7,1,91.65,0,0.4609955448248457,eligible,retain,none
+0,dealer_4,4,8,-1,92.39,0,0.5233216113123145,eligible,cancel,economic_price_or_lifetime
+8,dealer_1,1,2,-1,100.5,0,0.30692264346128084,eligible,retain,none
+8,dealer_1,1,56,1,98.2,0,0.22134456915787404,eligible,retain,none
+8,dealer_2,2,4,-1,105.5,0,0.3320725419678092,eligible,retain,none
+8,dealer_2,2,44,1,103.78,0,0.3238369040370048,eligible,retain,none
+8,dealer_3,3,6,-1,115.84,0,0.34752164325510604,eligible,retain,none
+8,dealer_3,3,61,1,113.65,0,0.2865901890782393,eligible,retain,none
+8,dealer_4,4,14,-1,92.43,0,0.3682400691952472,eligible,retain,none
+8,dealer_4,4,62,1,91.05,0,0.16254688260813432,eligible,retain,none

@@ -1,0 +1,6 @@
+All 43201 public closes, 85027 fills and all terminal account fields match exactly.
+Checked 86402 specialist cutoffs: no external resting orders.
+The final external-queue candidate refinement is therefore inactive on this baseline; its separate one-sided-book tests cover the active branch.
+Only saved numerical controls/publications were replayed. Beliefs, GTC reconciliation, other agents, latency, matching and accounting ran normally.
+Replay seconds=34.0030655
+

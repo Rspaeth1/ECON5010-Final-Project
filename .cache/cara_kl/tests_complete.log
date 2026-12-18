@@ -1,0 +1,6 @@
+IV moment check mean=1.0146397430765505e-5 analytic=1.0150684931506861e-5 standard_error=1.282423938528643e-8
+Coupled mean absolute market errors coarse=1.392210114949055e-5 medium=8.123323619189845e-6
+CARA two-stage absolute utility errors=[3.4166538182434786e-7, 3.348490755852862e-8, 3.0242823880616276e-8]
+Arbitrageur grid/domain sensitivity=NamedTuple[(label = :starting, root = 0.4092377218107842, states = 1161, iterations = 83, hits = 6, residual = 0.00014846397724532778), (label = :domain, root = 0.7240003716438671, states = 1161, iterations = 88, hits = 6, residual = 0.00015039182788356698), (label = :spread, root = 0.12910548813821887, states = 2193, iterations = 77, hits = 6, residual = 0.00015220455659714638), (label = :momentum, root = 0.40915567683240334, states = 1935, iterations = 83, hits = 10, residual = 0.0001484985914346204), (label = :inventory, root = 0.4379894739967183, states = 3861, iterations = 83, hits = 6, residual = 0.00015086490027238497), (label = :actions, root = 0.42706408768324766, states = 1161, iterations = 83, hits = 6, residual = 0.00014958169468615168)]
+Test Summary:                   |  Pass  Total     Time
+Market, agents, DGP and runtime | 90353  90353  1m29.7s

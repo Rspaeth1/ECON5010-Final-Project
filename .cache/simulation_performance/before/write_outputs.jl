@@ -1,0 +1,321 @@
+# GR can save the figures without opening a window.
+ENV["GKSwstype"] = "100"
+using Plots
+using .FinalProject: first_asset, hedge_ratio, time_index, aligned_tick_integrated_variance, asset_variance_rates
+
+# Use the center of the bid and ask to measure how far quotes are from reference.
+midpoint(quote_record) = (quote_record.bid + quote_record.ask) / 2
+
+# Write one row of the numeric and identifier fields used in these CSV files.
+function write_row(io, values...)
+    fields = map(values) do value
+        field = string(value)
+        occursin(r"[,\r\n\"]", field) ? "\"" * replace(field, "\"" => "\"\"") * "\"" : field
+    end
+    println(io, join(fields, ','))
+end
+
+# Write the public closing prices, including dealer indications for empty book sides.
+function write_public_quotes(outdir, run)
+    open(joinpath(outdir, "public_quotes.csv"), "w") do io
+        write_row(io, "time", "asset", "bid", "ask")
+        for observation in run.observations
+            for (asset, quote_record) in enumerate(observation.quotes)
+                write_row(io, observation.time, asset, quote_record.bid, quote_record.ask)
+            end
+        end
+    end
+end
+
+# Write public reference states with log units and variance quantities named explicitly.
+function write_diagnostics(outdir, config, path, run)
+    quoted_spreads = [closing_spread(run, pair, index) for (index, pair) in enumerate(config.pairs)]
+    open(joinpath(outdir, "reference_prices.csv"), "w") do io
+        write_row(io, "time", "asset", "reference_price", "log_reference_price", "diffusion_log_variance_rate",
+            "jump_log_variance_rate", "total_log_variance_rate", "price_diffusion_variance_rate")
+        for time in simulation_timestamps(path), asset in axes(path.reference_prices, 1)
+            column = time_index(time)
+            rates = asset_variance_rates(path, config, asset, time)
+            write_row(io, time, asset, path.reference_prices[asset, column], path.asset_log_prices[asset, column],
+                rates.diffusion_log_variance_rate, rates.jump_log_variance_rate,
+                rates.total_log_variance_rate, rates.price_diffusion_variance_rate)
+        end
+    end
+    open(joinpath(outdir, "market_reference.csv"), "w") do io
+        write_row(io, "time", "market_price", "market_log_price", "diffusion_variance_rate", "jump_variance_rate", "total_variance_rate",
+            "conditional_diffusion_iv", "numerical_diffusion_iv", "realized_jump_variation", "net_jump_return")
+        for time in simulation_timestamps(path)
+            column = time_index(time)
+            iv = sum(factor.weight^2 * path.factor_integrated_variance[index, column]
+                for (index, factor) in enumerate(config.fundamentals.factors))
+            write_row(io, time, path.market_prices[column], path.market_log_prices[column],
+                path.market_diffusion_variance[column], path.jump_variance_rate,
+                path.market_diffusion_variance[column] + path.jump_variance_rate, path.market_conditional_iv[column],
+                iv, path.jump_variation[column], path.market_jump_returns[column])
+        end
+    end
+    open(joinpath(outdir, "factor_variance.csv"), "w") do io
+        write_row(io, "time", "factor", "factor_level", "instantaneous_variance", "conditional_integrated_variance",
+            "numerical_integrated_variance", "continuous_innovation", "variance_brownian")
+        for time in simulation_timestamps(path), (factor, spec) in enumerate(config.fundamentals.factors)
+            column = time_index(time)
+            write_row(io, time, spec.id, path.factor_levels[factor, column], path.factor_variances[factor, column],
+                path.factor_conditional_iv[factor, column], path.factor_integrated_variance[factor, column],
+                path.continuous_innovations[factor, column], path.variance_brownian[factor, column])
+        end
+    end
+    open(joinpath(outdir, "pair_spreads.csv"), "w") do io
+        write_row(io, "time", "pair", "hedge_ratio", "reference_log_spread", "spread_target", "gap", "quoted_log_spread",
+            "diffusion_log_variance_rate")
+        for time in simulation_timestamps(path), (pair, spec) in enumerate(config.pairs)
+            column = time_index(time)
+            write_row(io, time, spec.id, spec.hedge_ratio, path.spreads[pair, column],
+                path.spread_targets[pair, column], path.gaps[pair, column], quoted_spreads[pair][column],
+                path.spread_diffusion_variance[pair, column])
+        end
+    end
+    open(joinpath(outdir, "dealer_inventory.csv"), "w") do io
+        write_row(io, "time", "asset", "dealer_inventory")
+        for time in simulation_timestamps(path), asset in eachindex(config.dealers)
+            write_row(io, time, asset, run.dealer_inventory[asset, time_index(time)])
+        end
+    end
+    write_event_diagnostics(outdir, config, path)
+    write_substep_diagnostics(outdir, config, path)
+end
+
+# Persist the shared event metadata and each pair's exact pre/post retention accounting.
+function write_event_diagnostics(outdir, config, path)
+    open(joinpath(outdir, "market_events.csv"), "w") do io
+        write_row(io, "event_id", "event_time", "sign", "poisson_magnitude", "signed_log_mark", "squared_mark")
+        for event in path.events
+            write_row(io, event.id, event.time, event.sign, event.magnitude, event.mark, event.mark^2)
+        end
+    end
+    open(joinpath(outdir, "retention_events.csv"), "w") do io
+        write_row(io, "event_id", "event_time", "pair", "retained", "spread_before", "spread_after",
+            "target_before", "target_after", "gap_before", "gap_after", "asset_1_log_before", "asset_1_log_after",
+            "asset_2_log_before", "asset_2_log_after")
+        for (event_index, record) in enumerate(path.event_records), (pair, spec) in enumerate(config.pairs)
+            write_row(io, record.event.id, record.event.time, spec.id, path.retention_marks[pair, event_index],
+                record.spread_before[pair], record.spread_after[pair], record.target_before[pair],
+                record.target_after[pair], record.gap_before[pair], record.gap_after[pair],
+                record.asset_logs_before[first_asset(pair)], record.asset_logs_after[first_asset(pair)],
+                record.asset_logs_before[first_asset(pair) + 1], record.asset_logs_after[first_asset(pair) + 1])
+        end
+    end
+end
+
+# Record substep variance contributions and pair identities on the actual common mesh.
+function write_substep_diagnostics(outdir, config, path)
+    trace = path.trace
+    open(joinpath(outdir, "variance_substeps.csv"), "w") do io
+        write_row(io, "time", "factor", "variance", "baseline", "alpha_C_squared", "eta_Q", "zeta_B_squared", "C", "B", "Q")
+        for point in eachindex(trace.times), (factor, spec) in enumerate(config.fundamentals.factors)
+            write_row(io, trace.times[point], spec.id, trace.factor_variances[factor, point],
+                trace.variance_baseline[factor, point], trace.continuous_feedback[factor, point],
+                trace.jump_feedback[factor, point], trace.brownian_feedback[factor, point],
+                trace.continuous_innovations[factor, point], trace.variance_brownian[factor, point], trace.jump_variation[point])
+        end
+    end
+    open(joinpath(outdir, "pair_substeps.csv"), "w") do io
+        write_row(io, "time", "pair", "market_log_price", "asset_1_log_price", "asset_2_log_price", "target", "gap")
+        for point in eachindex(trace.times), (pair, spec) in enumerate(config.pairs)
+            asset = first_asset(pair)
+            write_row(io, trace.times[point], spec.id, trace.market_log_prices[point],
+                trace.asset_log_prices[asset, point], trace.asset_log_prices[asset + 1, point],
+                trace.spread_targets[pair, point], trace.gaps[pair, point])
+        end
+    end
+end
+
+# Save the rank assignments, fill ledger, and final balances for checking trades and fees.
+function write_private_trading(outdir, run, n_assets)
+    open(joinpath(outdir, "latency_ranks.csv"), "w") do io
+        write_row(io, "asset", "rank", "agent", "group")
+        for turns in run.latency_schedule, turn in turns
+            write_row(io, turn.asset, turn.rank, turn.agent, turn.group)
+        end
+    end
+
+    open(joinpath(outdir, "fill_ledger.csv"), "w") do io
+        write_row(io, "time", "asset", "customer_side", "quantity", "price", "buyer", "seller",
+            "buyer_fee", "seller_fee", "buyer_inventory_before", "buyer_inventory_after",
+            "seller_inventory_before", "seller_inventory_after")
+        for fill in run.fills
+            write_row(io, fill.time, fill.asset, fill.side, fill.quantity, fill.price,
+                fill.buyer, fill.seller, fill.buyer_fee, fill.seller_fee, fill.buyer_before,
+                fill.buyer_after, fill.seller_before, fill.seller_after)
+        end
+    end
+
+    # Use one column per asset so we can compare customer holdings with dealer holdings.
+    open(joinpath(outdir, "accounts_terminal.csv"), "w") do io
+        write_row(io, "account", "cash", ("asset_$asset" for asset in 1:n_assets)...)
+        for account in run.accounts
+            write_row(io, account.id, account.cash, account.inventory...)
+        end
+    end
+end
+
+# Compute the quoted log-price spread with the same fixed hedge ratio as the reference pair.
+function closing_spread(run, parameters, pair)
+    asset = first_asset(pair)
+    log_midpoint(quote_record) = midpoint(quote_record) > 0 ? log(midpoint(quote_record)) : NaN
+    return log_midpoint.(run.closing_quotes[asset, :]) .-
+        parameters.hedge_ratio .* log_midpoint.(run.closing_quotes[asset + 1, :])
+end
+
+# Summarize quote deviations and how much inventory the dealers are absorbing.
+function write_error_statistics(outdir, config, path, run)
+    open(joinpath(outdir, "price_and_inventory_diagnostics.csv"), "w") do io
+        write_row(io, "asset", "midpoint_rmse", "mean_inventory", "max_abs_inventory",
+            "mean_abs_inventory_change", "at_limit_periods")
+        for (asset, dealer) in enumerate(config.dealers)
+            # Compare the quoted midpoint to the reference at the same date.
+            midpoint_error = midpoint.(run.closing_quotes[asset, :]) .- path.reference_prices[asset, :]
+            inventory = run.dealer_inventory[asset, :]  # Signed closing holdings for this specialist
+            absolute_changes = abs.(diff(inventory))  # Size of each close-to-close move
+            # Leave the average blank if there is no pair of consecutive dates.
+            average_change = isempty(absolute_changes) ? "" : sum(absolute_changes) / length(absolute_changes)
+            write_row(io, asset, sqrt(sum(abs2, midpoint_error) / length(midpoint_error)),
+                sum(inventory) / length(inventory), maximum(abs, inventory), average_change,
+                count(q -> abs(q) == dealer.limit, inventory))
+        end
+    end
+
+    open(joinpath(outdir, "spread_diagnostics.csv"), "w") do io
+        write_row(io, "pair", "log_spread_rmse")
+        for (pair, parameters) in enumerate(config.pairs)
+            # Compare reference and quoted spreads in the same log-price units.
+            error = closing_spread(run, parameters, pair) .- path.spreads[pair, :]
+            write_row(io, pair, sqrt(sum(abs2, error) / length(error)))
+        end
+    end
+end
+
+# Record the seed, Julia version, and totals used to identify this run.
+function write_summary(outdir, config, path, run)
+    open(joinpath(outdir, "summary.txt"), "w") do io
+        println(io, "ECON 5010 market simulation\n")
+        println(io, "Julia ", VERSION, "\nRandom seed ", config.seed)
+        println(io, "The complete experiment configuration is in config.toml.")
+        println(io, "Model = project-specific jump-aware GARCH-Ito extension")
+        println(io, "RNG = named FNV-1a-64 seeds, Xoshiro, independent Brownian streams")
+        println(io, "Primitive root seed = ", path.primitive_seed)
+        println(io, "Maximum numerical substep = ", config.fundamentals.max_substep, " tick")
+        println(io, "Public times = 0 through ", config.periods, ", one tick per decision")
+        println(io, "Plots version = ", Base.pkgversion(Plots))
+        println(io, "Nonzero market events = ", count(event -> !iszero(event.mark), path.events))
+        println(io, "Retained nonzero pair events = ", sum(count(identity, view(path.retention_marks, :, index))
+            for (index, event) in enumerate(path.events) if !iszero(event.mark); init = 0))
+        println(io, "\nBaseline market without arbitrageur activity")
+        println(io, "Total fills = ", length(run.fills))
+        println(io, "Venue fees at the last close = ", round(last(run.venue_cash); digits = 6))
+        println(io, "\nThe diagnostics compare closing midpoints and spreads to simulated reference values.")
+        println(io, "Inventory variation and capacity hits can be read alongside these errors.")
+    end
+end
+
+# Stack the plots into a figure with room for each panel's axes.
+function save_panels(outdir, filename, panels)
+    columns = min(2, length(panels))  # Use at most two panels across.
+    rows = cld(length(panels), columns)  # Round up to make room for a partial last row.
+    # Scale the image dimensions with the layout so individual panels stay readable.
+    figure = plot(panels...; layout = (rows, columns), size = (650 * columns, 330 * rows),
+        left_margin = 7 * Plots.mm, right_margin = 4 * Plots.mm,
+        top_margin = 3 * Plots.mm, bottom_margin = 3 * Plots.mm)
+    savefig(figure, joinpath(outdir, filename))
+end
+
+# Plot reference levels, log spreads and targets, variance diagnostics, and existing dealer holdings.
+function write_figures(outdir, config, path, run)
+    times = collect(simulation_timestamps(path))  # Use the market clock for every plot.
+    price_panels = Plots.Plot[]  # One reference-price and quote panel per asset
+    spread_panels = Plots.Plot[]  # One spread panel per pair, followed by market volatility
+    inventory_panels = Plots.Plot[]  # One inventory panel per specialist
+
+    for asset in eachindex(config.dealers)
+        quotes = run.closing_quotes[asset, :]  # Reported bid and ask at each close
+        # Start with the reference path, then add the reported closing quotes.
+        price_panel = plot(times, path.reference_prices[asset, :]; label = "Reference",
+            color = :black, linewidth = 2, title = "Asset $asset", ylabel = "Price", xlabel = "Tick")
+        plot!(price_panel, times, [quote_record.bid for quote_record in quotes]; label = "Bid", color = :steelblue)
+        plot!(price_panel, times, [quote_record.ask for quote_record in quotes]; label = "Ask", color = :darkorange)
+        push!(price_panels, price_panel)
+
+        # Plot signed dealer holdings with lines at the two inventory bounds.
+        inventory_panel = plot(times, run.dealer_inventory[asset, :]; title = "Dealer $asset",
+            xlabel = "Tick", ylabel = "Asset units", color = :steelblue, legend = false)
+        limit = config.dealers[asset].limit  # Absolute limit in units of this asset
+        hline!(inventory_panel, [-limit, limit]; color = :gray, linestyle = :dash)
+        push!(inventory_panels, inventory_panel)
+    end
+
+    for (pair, parameters) in enumerate(config.pairs)
+        # Add the quoted spread to the reference spread in the same units.
+        spread_panel = plot(times, path.spreads[pair, :]; label = "Reference spread",
+            color = :black, linewidth = 2, title = "Pair $pair", xlabel = "Tick", ylabel = "Log spread")
+        plot!(spread_panel, times, closing_spread(run, parameters, pair);
+            label = "Closing midpoint spread", color = :darkorange)
+        target = view(path.spread_targets, pair, :)  # Equilibrium level used at each date
+        plot!(spread_panel, times, target; label = "Active target", color = :green, linestyle = :dash, seriestype = :steppost)
+        retained = [record for (index, record) in enumerate(path.event_records)
+            if path.retention_marks[pair, index] && !iszero(record.event.mark)]
+        if !isempty(retained)
+            scatter!(spread_panel, [record.event.time for record in retained],
+                [record.target_after[pair] for record in retained]; label = "Retained shifts", markersize = 3)
+        end
+        push!(spread_panels, spread_panel)
+    end
+
+    # Show the volatility used for ordinary market innovations alongside the spread panels.
+    push!(spread_panels, plot(times, sqrt.(path.market_diffusion_variance); color = :black,
+        title = "Market diffusion standard deviation", xlabel = "Tick", ylabel = "Log units per sqrt(tick)", legend = false))
+
+    market_panel = plot(times, path.market_prices; label = "Nontraded market", xlabel = "Tick", ylabel = "Reference price")
+    nonzero_events = [record for record in path.event_records if !iszero(record.event.mark)]
+    if !isempty(nonzero_events)
+        scatter!(market_panel, [record.event.time for record in nonzero_events],
+            [exp(record.market_after) for record in nonzero_events]; label = "Market jumps", markersize = 3)
+    end
+    save_panels(outdir, "market_reference.png", [market_panel])
+    variance_panels = [plot(times, path.factor_variances[factor, :]; label = "Instantaneous variance",
+        title = spec.id, xlabel = "Tick", ylabel = "Log variance rate")
+        for (factor, spec) in enumerate(config.fundamentals.factors)]
+    push!(variance_panels, plot(times, path.market_diffusion_variance; label = "Market diffusion variance", xlabel = "Tick"))
+    comparison = aligned_tick_integrated_variance(path, 1)
+    push!(variance_panels, plot(comparison.ending_times, comparison.numerical;
+        label = "Numerical tick IV", xlabel = "Ending tick"))
+    plot!(last(variance_panels), comparison.ending_times, comparison.conditional;
+        label = "Conditional IV at prior tick")
+    save_panels(outdir, "factor_variances.png", variance_panels)
+    trace = path.trace
+    contributions = plot(trace.times, trace.variance_baseline[1, :]; label = "Interpolation baseline", xlabel = "Tick", ylabel = "Variance")
+    plot!(contributions, trace.times, trace.continuous_feedback[1, :]; label = "alpha C squared")
+    plot!(contributions, trace.times, trace.jump_feedback[1, :]; label = "eta Q")
+    plot!(contributions, trace.times, trace.brownian_feedback[1, :]; label = "zeta B squared")
+    save_panels(outdir, "variance_contributions.png", [contributions])
+    for (pair, spec) in enumerate(config.pairs)
+        push!(spread_panels, plot(times, path.gaps[pair, :]; title = spec.id * " gap", label = "Error-correction gap", xlabel = "Tick"))
+    end
+    save_panels(outdir, "market_prices.png", price_panels)
+    save_panels(outdir, "spreads_and_targets.png", spread_panels)
+    save_panels(outdir, "dealer_inventories.png", inventory_panels)
+end
+
+# Save the inputs and the tables and figures used to inspect the run.
+function write_outputs(outdir, config_text, config, path, run)
+    mkpath(outdir)
+    write(joinpath(outdir, "config.toml"), config_text)
+    write_public_quotes(outdir, run)
+    write_diagnostics(outdir, config, path, run)
+    write_private_trading(outdir, run, length(config.dealers))
+    write_error_statistics(outdir, config, path, run)
+    write_summary(outdir, config, path, run)
+    for filename in ("Project.toml", "Manifest.toml")
+        cp(joinpath(project_root, filename), joinpath(outdir, filename); force = true)
+    end
+    write_figures(outdir, config, path, run)
+    return nothing
+end

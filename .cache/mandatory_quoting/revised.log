@@ -1,0 +1,16 @@
+Source=C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\ cache_version=3 periods=43200 seed=5010 H=10.0 latency=random
+Preparing identical reference/flow inputs...
+Common input SHA256=1cefc2fc0af7a484bd0c965d202c3e863f07cb31ab6935e7676146f82c87e45e; initializing specialists...
+Running public decisions; initialization seconds=8.0477308
+Simulation: 1/43201 steps (0.0%) | elapsed: 3s | ETA: 25h 26m 28s | EMA: 2.12 s/step
+Research monitor: inventories=[0, 0, 0, 0] cache_hits=8 cache_misses=4
+Simulation: 221/43201 steps (0.5%) | elapsed: 33s | ETA: 5h 32m 20s | EMA: 0.464 s/step
+Research monitor: inventories=[-6, 4, 1, 0] cache_hits=1744 cache_misses=32
+Simulation: 309/43201 steps (0.7%) | elapsed: 1m 04s | ETA: 2h 06m 51s | EMA: 0.177 s/step
+Research monitor: inventories=[22, 12, 8, 26] cache_hits=2500 cache_misses=66
+Simulation: 421/43201 steps (1.0%) | elapsed: 1m 34s | ETA: 3h 22m 17s | EMA: 0.284 s/step
+Research monitor: inventories=[48, 46, -10, 25] cache_hits=3550 cache_misses=106
+Simulation: 545/43201 steps (1.3%) | elapsed: 2m 05s | ETA: 5h 05m 37s | EMA: 0.43 s/step
+Research monitor: inventories=[-17, 44, -42, 46] cache_hits=4875 cache_misses=147
+Simulation: 835/43201 steps (1.9%) | elapsed: 2m 35s | ETA: 2h 48m 01s | EMA: 0.238 s/step
+Research monitor: inventories=[14, -26, -3, 37] cache_hits=8103 cache_misses=183

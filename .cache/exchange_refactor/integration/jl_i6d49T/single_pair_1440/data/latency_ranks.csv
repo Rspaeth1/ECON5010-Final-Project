@@ -1,0 +1,9 @@
+asset,rank,agent,group
+1,1,dealer_1,dealer
+2,1,dealer_2,dealer
+1,2,liquidity_1,liquidity
+2,2,liquidity_2,liquidity
+1,3,informed,informed
+2,3,informed,informed
+1,4,arbitrageur,arbitrageur
+2,4,arbitrageur,arbitrageur

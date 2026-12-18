@@ -1,0 +1,6 @@
+order_id,owner,asset,side,kind,price,remaining_ticks,arrival_tick,rank,sequence,expiry,lifetime
+1,dealer_1,1,1,limit,99.09,7,-1,0,1,nothing,GTC
+3,dealer_2,2,1,limit,104.09,10,-1,0,3,nothing,GTC
+11,dealer_1,1,-1,limit,103.42,9,2,1,11,nothing,GTC
+12,dealer_2,2,-1,limit,107.71000000000001,9,2,1,12,nothing,GTC
+14,dealer_1,1,1,limit,99.78,3,3,1,14,nothing,GTC

@@ -1,0 +1,628 @@
+Cash funding and short collateral: Error During Test at C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\execution.jl:19
+  Got exception outside of a @test
+  FieldError: type Account has no field `fee`, available fields: `id`, `cash`, `inventory`, `limit`, `short_collateral`, `quantity_tick`, `open_bids`, `open_asks`, `resting_cash`
+  Stacktrace:
+    [1] getproperty(x::Account, f::Symbol)
+      @ Base .\Base_compiler.jl:54
+    [2] top-level scope
+      @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\execution.jl:20
+    [3] macro expansion
+      @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:1777 [inlined]
+    [4] macro expansion
+      @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\execution.jl:28 [inlined]
+    [5] include(mapexpr::Function, mod::Module, _path::String)
+      @ Base .\Base.jl:307
+    [6] top-level scope
+      @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\runtests.jl:37
+    [7] macro expansion
+      @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:1777 [inlined]
+    [8] macro expansion
+      @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\runtests.jl:37 [inlined]
+    [9] include(mod::Module, _path::String)
+      @ Base .\Base.jl:306
+   [10] exec_options(opts::Base.JLOptions)
+      @ Base .\client.jl:317
+   [11] _start()
+      @ Base .\client.jl:550
+Each order uses cash available at submission: Error During Test at C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\execution.jl:94
+  Test threw exception
+  Expression: market.venue_cash ≈ customer.fee + first_dealer.fee
+  FieldError: type Account has no field `fee`, available fields: `id`, `cash`, `inventory`, `limit`, `short_collateral`, `quantity_tick`, `open_bids`, `open_asks`, `resting_cash`
+  Stacktrace:
+   [1] getproperty(x::Account, f::Symbol)
+     @ Base .\Base_compiler.jl:54
+   [2] top-level scope
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\execution.jl:79
+   [3] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:1777 [inlined]
+   [4] macro expansion
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\execution.jl:94 [inlined]
+   [5] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:677 [inlined]
+Each order uses cash available at submission: Error During Test at C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\execution.jl:95
+  Test threw exception
+  Expression: customer.cash ≈ (110.0 - 100.0) - customer.fee
+  FieldError: type Account has no field `fee`, available fields: `id`, `cash`, `inventory`, `limit`, `short_collateral`, `quantity_tick`, `open_bids`, `open_asks`, `resting_cash`
+  Stacktrace:
+   [1] getproperty(x::Account, f::Symbol)
+     @ Base .\Base_compiler.jl:54
+   [2] top-level scope
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\execution.jl:79
+   [3] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:1777 [inlined]
+   [4] macro expansion
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\execution.jl:95 [inlined]
+   [5] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:677 [inlined]
+Specialist quoting and fill settlement: Test Failed at C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\execution.jl:128
+  Expression: new_bid ≈ floor(after_buys.bid / 0.01) * 0.01
+   Evaluated: 99.63 ≈ 99.67
+
+Stacktrace:
+ [1] top-level scope
+   @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\execution.jl:104
+ [2] macro expansion
+   @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:1777 [inlined]
+ [3] macro expansion
+   @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\execution.jl:128 [inlined]
+ [4] macro expansion
+   @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:680 [inlined]
+Specialist quoting and fill settlement: Error During Test at C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\execution.jl:148
+  Test threw exception
+  Expression: (market.fills[1]).buyer_fee == customer.fee
+  FieldError: type Account has no field `fee`, available fields: `id`, `cash`, `inventory`, `limit`, `short_collateral`, `quantity_tick`, `open_bids`, `open_asks`, `resting_cash`
+  Stacktrace:
+   [1] getproperty(x::Account, f::Symbol)
+     @ Base .\Base_compiler.jl:54
+   [2] top-level scope
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\execution.jl:104
+   [3] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:1777 [inlined]
+   [4] macro expansion
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\execution.jl:148 [inlined]
+   [5] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:677 [inlined]
+Specialist quoting and fill settlement: Error During Test at C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\execution.jl:149
+  Test threw exception
+  Expression: (market.fills[1]).seller_fee == dealer.fee
+  FieldError: type Account has no field `fee`, available fields: `id`, `cash`, `inventory`, `limit`, `short_collateral`, `quantity_tick`, `open_bids`, `open_asks`, `resting_cash`
+  Stacktrace:
+   [1] getproperty(x::Account, f::Symbol)
+     @ Base .\Base_compiler.jl:54
+   [2] top-level scope
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\execution.jl:104
+   [3] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:1777 [inlined]
+   [4] macro expansion
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\execution.jl:149 [inlined]
+   [5] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:677 [inlined]
+Specialist quoting and fill settlement: Error During Test at C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\execution.jl:150
+  Test threw exception
+  Expression: (market.fills[end]).buyer_fee == dealer.fee
+  FieldError: type Account has no field `fee`, available fields: `id`, `cash`, `inventory`, `limit`, `short_collateral`, `quantity_tick`, `open_bids`, `open_asks`, `resting_cash`
+  Stacktrace:
+   [1] getproperty(x::Account, f::Symbol)
+     @ Base .\Base_compiler.jl:54
+   [2] top-level scope
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\execution.jl:104
+   [3] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:1777 [inlined]
+   [4] macro expansion
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\execution.jl:150 [inlined]
+   [5] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:677 [inlined]
+Specialist quoting and fill settlement: Error During Test at C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\execution.jl:151
+  Test threw exception
+  Expression: (market.fills[end]).seller_fee == customer.fee
+  FieldError: type Account has no field `fee`, available fields: `id`, `cash`, `inventory`, `limit`, `short_collateral`, `quantity_tick`, `open_bids`, `open_asks`, `resting_cash`
+  Stacktrace:
+   [1] getproperty(x::Account, f::Symbol)
+     @ Base .\Base_compiler.jl:54
+   [2] top-level scope
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\execution.jl:104
+   [3] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:1777 [inlined]
+   [4] macro expansion
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\execution.jl:151 [inlined]
+   [5] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:677 [inlined]
+Specialist quoting and fill settlement: Error During Test at C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\execution.jl:152
+  Test threw exception
+  Expression: market.venue_cash ≈ 3 * (customer.fee + dealer.fee)
+  FieldError: type Account has no field `fee`, available fields: `id`, `cash`, `inventory`, `limit`, `short_collateral`, `quantity_tick`, `open_bids`, `open_asks`, `resting_cash`
+  Stacktrace:
+   [1] getproperty(x::Account, f::Symbol)
+     @ Base .\Base_compiler.jl:54
+   [2] top-level scope
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\execution.jl:104
+   [3] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:1777 [inlined]
+   [4] macro expansion
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\execution.jl:152 [inlined]
+   [5] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:677 [inlined]
+Invalid orders preserve previous fills: Error During Test at C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\execution.jl:194
+  Test threw exception
+  Expression: customer.cash ≈ -9.0 - 10 * customer.fee
+  FieldError: type Account has no field `fee`, available fields: `id`, `cash`, `inventory`, `limit`, `short_collateral`, `quantity_tick`, `open_bids`, `open_asks`, `resting_cash`
+  Stacktrace:
+   [1] getproperty(x::Account, f::Symbol)
+     @ Base .\Base_compiler.jl:54
+   [2] top-level scope
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\execution.jl:157
+   [3] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:1777 [inlined]
+   [4] macro expansion
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\execution.jl:194 [inlined]
+   [5] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:677 [inlined]
+Round-trip prices: Error During Test at C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\execution.jl:208
+  Test threw exception
+  Expression: customer.cash ≈ -((1 + 2 * customer.fee))
+  FieldError: type Account has no field `fee`, available fields: `id`, `cash`, `inventory`, `limit`, `short_collateral`, `quantity_tick`, `open_bids`, `open_asks`, `resting_cash`
+  Stacktrace:
+   [1] getproperty(x::Account, f::Symbol)
+     @ Base .\Base_compiler.jl:54
+   [2] top-level scope
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\execution.jl:199
+   [3] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:1777 [inlined]
+   [4] macro expansion
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\execution.jl:208 [inlined]
+   [5] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:677 [inlined]
+Round-trip prices: Error During Test at C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\execution.jl:220
+  Test threw exception
+  Expression: customer.cash ≈ 2 - 2 * customer.fee
+  FieldError: type Account has no field `fee`, available fields: `id`, `cash`, `inventory`, `limit`, `short_collateral`, `quantity_tick`, `open_bids`, `open_asks`, `resting_cash`
+  Stacktrace:
+   [1] getproperty(x::Account, f::Symbol)
+     @ Base .\Base_compiler.jl:54
+   [2] top-level scope
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\execution.jl:199
+   [3] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:1777 [inlined]
+   [4] macro expansion
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\execution.jl:220 [inlined]
+   [5] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:677 [inlined]
+Only submitted orders provide liquidity: Test Failed at C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\order_book.jl:75
+  Expression: market.venue_cash ≈ 0.14
+   Evaluated: 0.44000000000000006 ≈ 0.14
+
+Stacktrace:
+ [1] top-level scope
+   @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\order_book.jl:38
+ [2] macro expansion
+   @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:1777 [inlined]
+ [3] macro expansion
+   @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\order_book.jl:75 [inlined]
+ [4] macro expansion
+   @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:680 [inlined]
+Dealer replacement can take resting liquidity: Error During Test at C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\order_book.jl:284
+  Got exception outside of a @test
+  MethodError: no method matching dealer_order(::FinalProject.Dealer, ::OrderBook{Vector{FinalProject.RestingOrder}, Vector{FinalProject.RestingOrder}}, ::Float64)
+  The function `dealer_order` exists, but no method is defined for this combination of argument types.
+  
+  Closest candidates are:
+    dealer_order(::FinalProject.Dealer, ::OrderBook, ::Float64, !Matched::Market, !Matched::Int64)
+     @ FinalProject C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\src\agent_dealer.jl:114
+  
+  Stacktrace:
+    [1] top-level scope
+      @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\order_book.jl:285
+    [2] macro expansion
+      @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:1777 [inlined]
+    [3] macro expansion
+      @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\order_book.jl:291 [inlined]
+    [4] include(mapexpr::Function, mod::Module, _path::String)
+      @ Base .\Base.jl:307
+    [5] top-level scope
+      @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\runtests.jl:37
+    [6] macro expansion
+      @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:1777 [inlined]
+    [7] macro expansion
+      @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\runtests.jl:38 [inlined]
+    [8] include(mod::Module, _path::String)
+      @ Base .\Base.jl:306
+    [9] exec_options(opts::Base.JLOptions)
+      @ Base .\client.jl:317
+   [10] _start()
+      @ Base .\client.jl:550
+Managed dealer depth and capacity: Test Failed at C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\order_book.jl:338
+  Expression: displayed_asks ≈ expected_asks
+   Evaluated: [63.96, 63.97, 63.980000000000004] ≈ [63.93, 63.940000000000005, 63.95]
+
+Stacktrace:
+ [1] top-level scope
+   @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\order_book.jl:325
+ [2] macro expansion
+   @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:1777 [inlined]
+ [3] macro expansion
+   @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\order_book.jl:338 [inlined]
+ [4] macro expansion
+   @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:680 [inlined]
+Managed dealer depth and capacity: Test Failed at C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\order_book.jl:339
+  Expression: displayed_bids ≈ expected_bids
+   Evaluated: [62.84, 62.83, 62.82] ≈ [62.870000000000005, 62.86, 62.85]
+
+Stacktrace:
+ [1] top-level scope
+   @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\order_book.jl:325
+ [2] macro expansion
+   @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:1777 [inlined]
+ [3] macro expansion
+   @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\order_book.jl:339 [inlined]
+ [4] macro expansion
+   @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:680 [inlined]
+Funding preview: Error During Test at C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\order_book.jl:441
+  Test threw exception
+  Expression: first_maker.resting_cash ≈ 100.0 + first_maker.fee
+  FieldError: type Account has no field `fee`, available fields: `id`, `cash`, `inventory`, `limit`, `short_collateral`, `quantity_tick`, `open_bids`, `open_asks`, `resting_cash`
+  Stacktrace:
+   [1] getproperty(x::Account, f::Symbol)
+     @ Base .\Base_compiler.jl:54
+   [2] top-level scope
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\order_book.jl:430
+   [3] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:1777 [inlined]
+   [4] macro expansion
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\order_book.jl:441 [inlined]
+   [5] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:677 [inlined]
+Round both order sides to the configured grids: Test Failed at C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\order_book.jl:530
+  Expression: [fill.buyer_fee for fill = market.fills] ≈ [0.01, 0.01]
+   Evaluated: [0.05, 0.0] ≈ [0.01, 0.01]
+
+Stacktrace:
+ [1] top-level scope
+   @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\order_book.jl:507
+ [2] macro expansion
+   @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:1777 [inlined]
+ [3] macro expansion
+   @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\order_book.jl:530 [inlined]
+ [4] macro expansion
+   @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:680 [inlined]
+WARNING: Imported binding FinalProject.informed_order was undeclared at import time during import to Main.
+Strategies avoid overlapping own quotes: Error During Test at C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\book_views.jl:52
+  Test threw exception
+  Expression: isnothing(informed_order(buy_cross, 1, book, viewer))
+  UndefVarError: `informed_order` not defined in `Main`
+  Suggestion: this global was defined as `FinalProject.informed_order` but not assigned a value.
+  Stacktrace:
+   [1] top-level scope
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\book_views.jl:41
+   [2] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:1777 [inlined]
+   [3] macro expansion
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\book_views.jl:52 [inlined]
+   [4] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:677 [inlined]
+   [5] macro expansion
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\book_views.jl:52 [inlined]
+Strategies avoid overlapping own quotes: Error During Test at C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\book_views.jl:53
+  Test threw exception
+  Expression: isnothing(informed_order(sell_cross, -1, book, viewer))
+  UndefVarError: `informed_order` not defined in `Main`
+  Suggestion: this global was defined as `FinalProject.informed_order` but not assigned a value.
+  Stacktrace:
+   [1] top-level scope
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\book_views.jl:41
+   [2] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:1777 [inlined]
+   [3] macro expansion
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\book_views.jl:53 [inlined]
+   [4] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:677 [inlined]
+   [5] macro expansion
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\book_views.jl:53 [inlined]
+Strategies avoid overlapping own quotes: Error During Test at C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\book_views.jl:54
+  Test threw exception
+  Expression: (informed_order(buy_safe, 1, book, viewer)).price == 99.99
+  UndefVarError: `informed_order` not defined in `Main`
+  Suggestion: this global was defined as `FinalProject.informed_order` but not assigned a value.
+  Stacktrace:
+   [1] top-level scope
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\book_views.jl:41
+   [2] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:1777 [inlined]
+   [3] macro expansion
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\book_views.jl:54 [inlined]
+   [4] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:677 [inlined]
+Strategies avoid overlapping own quotes: Error During Test at C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\book_views.jl:55
+  Test threw exception
+  Expression: (informed_order(sell_safe, -1, book, viewer)).price == 98.01
+  UndefVarError: `informed_order` not defined in `Main`
+  Suggestion: this global was defined as `FinalProject.informed_order` but not assigned a value.
+  Stacktrace:
+   [1] top-level scope
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\book_views.jl:41
+   [2] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:1777 [inlined]
+   [3] macro expansion
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\book_views.jl:55 [inlined]
+   [4] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:677 [inlined]
+Strategies avoid overlapping own quotes: Error During Test at C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\book_views.jl:56
+  Test threw exception
+  Expression: (informed_order(((quantity, visible)->begin
+                #= C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\book_views.jl:56 =#
+                MarketOrder(quantity, (best_bid_ask(visible)).ask)
+            end), 1, book, viewer)).level == 101.0
+  UndefVarError: `informed_order` not defined in `Main`
+  Suggestion: this global was defined as `FinalProject.informed_order` but not assigned a value.
+  Stacktrace:
+   [1] top-level scope
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\book_views.jl:41
+   [2] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:1777 [inlined]
+   [3] macro expansion
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\book_views.jl:56 [inlined]
+   [4] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:677 [inlined]
+Strategies avoid overlapping own quotes: Error During Test at C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\book_views.jl:40
+  Got exception outside of a @test
+  UndefKeywordError: keyword argument `fees` not assigned
+  Stacktrace:
+    [1] dealer_ladder(account::Account, book::OrderBook{Vector{FinalProject.RestingOrder}, Vector{FinalProject.RestingOrder}}, reference_price::Float64, spec::DealerSpec, horizon::Float64, depth::Int64)
+      @ FinalProject C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\src\agent_dealer.jl:72
+    [2] top-level scope
+      @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\book_views.jl:41
+    [3] macro expansion
+      @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:1777 [inlined]
+    [4] macro expansion
+      @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\book_views.jl:62 [inlined]
+    [5] include(mapexpr::Function, mod::Module, _path::String)
+      @ Base .\Base.jl:307
+    [6] top-level scope
+      @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\runtests.jl:37
+    [7] macro expansion
+      @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:1777 [inlined]
+    [8] macro expansion
+      @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\runtests.jl:39 [inlined]
+    [9] include(mod::Module, _path::String)
+      @ Base .\Base.jl:306
+   [10] exec_options(opts::Base.JLOptions)
+      @ Base .\client.jl:317
+   [11] _start()
+      @ Base .\client.jl:550
+Resting quotes across dealer turns: Test Failed at C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\simulation.jl:222
+  Expression: (baseline.fills[1]).price ≈ (tick_count(new_quote.ask, tick, RoundUp) + 1) * tick
+   Evaluated: 106.17 ≈ 106.12
+
+Stacktrace:
+ [1] macro expansion
+   @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:680 [inlined]
+ [2] (::var"#273#274"{Dict{String, Any}, Float64, FinalProject.Quote, FinalProject.Quote, Float64, DealerSpec, FinalProject.ReferencePath, PrimitivePaths})(file::String, io::IOStream)
+   @ Main C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\simulation.jl:222
+ [3] mktemp(fn::var"#273#274"{Dict{String, Any}, Float64, FinalProject.Quote, FinalProject.Quote, Float64, DealerSpec, FinalProject.ReferencePath, PrimitivePaths}, parent::String)
+   @ Base.Filesystem .\file.jl:912
+ [4] mktemp(fn::Function)
+   @ Base.Filesystem .\file.jl:910
+ [5] top-level scope
+   @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\simulation.jl:198
+ [6] macro expansion
+   @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:1777 [inlined]
+ [7] macro expansion
+   @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\simulation.jl:217 [inlined]
+Resting quotes across dealer turns: Test Failed at C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\simulation.jl:230
+  Expression: (early.fills[1]).price ≈ (tick_count(old_quote.ask, tick, RoundUp) + 1) * tick
+   Evaluated: 100.87 ≈ 100.82000000000001
+
+Stacktrace:
+ [1] macro expansion
+   @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:680 [inlined]
+ [2] (::var"#273#274"{Dict{String, Any}, Float64, FinalProject.Quote, FinalProject.Quote, Float64, DealerSpec, FinalProject.ReferencePath, PrimitivePaths})(file::String, io::IOStream)
+   @ Main C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\simulation.jl:230
+ [3] mktemp(fn::var"#273#274"{Dict{String, Any}, Float64, FinalProject.Quote, FinalProject.Quote, Float64, DealerSpec, FinalProject.ReferencePath, PrimitivePaths}, parent::String)
+   @ Base.Filesystem .\file.jl:912
+ [4] mktemp(fn::Function)
+   @ Base.Filesystem .\file.jl:910
+ [5] top-level scope
+   @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\simulation.jl:198
+ [6] macro expansion
+   @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:1777 [inlined]
+ [7] macro expansion
+   @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\simulation.jl:217 [inlined]
+Resting quotes across dealer turns: Test Failed at C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\simulation.jl:234
+  Expression: (early.closing_quotes[1, 2]).ask ≈ tick_count(current_quote.ask, tick, RoundUp) * tick
+   Evaluated: 106.31 ≈ 106.26
+
+Stacktrace:
+ [1] macro expansion
+   @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:680 [inlined]
+ [2] (::var"#273#274"{Dict{String, Any}, Float64, FinalProject.Quote, FinalProject.Quote, Float64, DealerSpec, FinalProject.ReferencePath, PrimitivePaths})(file::String, io::IOStream)
+   @ Main C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\simulation.jl:234
+ [3] mktemp(fn::var"#273#274"{Dict{String, Any}, Float64, FinalProject.Quote, FinalProject.Quote, Float64, DealerSpec, FinalProject.ReferencePath, PrimitivePaths}, parent::String)
+   @ Base.Filesystem .\file.jl:912
+ [4] mktemp(fn::Function)
+   @ Base.Filesystem .\file.jl:910
+ [5] top-level scope
+   @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\simulation.jl:198
+ [6] macro expansion
+   @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:1777 [inlined]
+ [7] macro expansion
+   @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\simulation.jl:217 [inlined]
+Liquidity requests respect the live account: Error During Test at C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\simulation.jl:318
+  Got exception outside of a @test
+  FieldError: type Account has no field `fee`, available fields: `id`, `cash`, `inventory`, `limit`, `short_collateral`, `quantity_tick`, `open_bids`, `open_asks`, `resting_cash`
+  Stacktrace:
+    [1] getproperty(x::Account, f::Symbol)
+      @ Base .\Base_compiler.jl:54
+    [2] top-level scope
+      @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\simulation.jl:319
+    [3] macro expansion
+      @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:1777 [inlined]
+    [4] macro expansion
+      @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\simulation.jl:327 [inlined]
+    [5] include(mapexpr::Function, mod::Module, _path::String)
+      @ Base .\Base.jl:307
+    [6] top-level scope
+      @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\runtests.jl:37
+    [7] macro expansion
+      @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:1777 [inlined]
+    [8] macro expansion
+      @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\runtests.jl:40 [inlined]
+    [9] include(mod::Module, _path::String)
+      @ Base .\Base.jl:306
+   [10] exec_options(opts::Base.JLOptions)
+      @ Base .\client.jl:317
+   [11] _start()
+      @ Base .\client.jl:550
+Order forecasts use local balances and resting quantities: Test Failed at C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\simulation.jl:450
+  Expression: entry.balance.cash ≈ 199.99
+   Evaluated: 199.9 ≈ 199.99
+
+Stacktrace:
+ [1] top-level scope
+   @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\simulation.jl:436
+ [2] macro expansion
+   @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:1777 [inlined]
+ [3] macro expansion
+   @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\simulation.jl:450 [inlined]
+ [4] macro expansion
+   @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:680 [inlined]
+Order forecasts use local balances and resting quantities: Test Failed at C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\simulation.jl:452
+  Expression: maker_after.cash ≈ 499.99
+   Evaluated: 499.95 ≈ 499.99
+
+Stacktrace:
+ [1] top-level scope
+   @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\simulation.jl:436
+ [2] macro expansion
+   @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:1777 [inlined]
+ [3] macro expansion
+   @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\simulation.jl:452 [inlined]
+ [4] macro expansion
+   @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:680 [inlined]
+Order forecasts use local balances and resting quantities: Test Failed at C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\simulation.jl:464
+  Expression: exit.balance.cash ≈ 298.98
+   Evaluated: 298.81 ≈ 298.98
+
+Stacktrace:
+ [1] top-level scope
+   @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\simulation.jl:436
+ [2] macro expansion
+   @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:1777 [inlined]
+ [3] macro expansion
+   @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\simulation.jl:464 [inlined]
+ [4] macro expansion
+   @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:680 [inlined]
+Order forecasts use local balances and resting quantities: Error During Test at C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\simulation.jl:497
+  Test threw exception
+  Expression: projected.cash ≈ (entry.balance.cash + 101.0) - taker.fee
+  FieldError: type Account has no field `fee`, available fields: `id`, `cash`, `inventory`, `limit`, `short_collateral`, `quantity_tick`, `open_bids`, `open_asks`, `resting_cash`
+  Stacktrace:
+   [1] getproperty(x::Account, f::Symbol)
+     @ Base .\Base_compiler.jl:54
+   [2] top-level scope
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\simulation.jl:436
+   [3] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:1777 [inlined]
+   [4] macro expansion
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\simulation.jl:497 [inlined]
+   [5] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:677 [inlined]
+Valuation after a partial exit: Test Failed at C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\simulation.jl:644
+  Expression: trader.cash ≈ 103.86
+   Evaluated: 103.32000000000002 ≈ 103.86
+
+Stacktrace:
+ [1] top-level scope
+   @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\simulation.jl:624
+ [2] macro expansion
+   @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:1777 [inlined]
+ [3] macro expansion
+   @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\simulation.jl:644 [inlined]
+ [4] macro expansion
+   @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:680 [inlined]
+Valuation after a partial exit: Test Failed at C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\simulation.jl:645
+  Expression: realized_pnl(market.fills, trader) ≈ 8.88
+   Evaluated: 8.41500000000002 ≈ 8.88
+
+Stacktrace:
+ [1] top-level scope
+   @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\simulation.jl:624
+ [2] macro expansion
+   @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:1777 [inlined]
+ [3] macro expansion
+   @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\simulation.jl:645 [inlined]
+ [4] macro expansion
+   @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:680 [inlined]
+Valuation after a partial exit: Test Failed at C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\simulation.jl:646
+  Expression: marked_wealth(trader, PublicObservation(2, best_bid_ask.(books))) ≈ 9.36
+   Evaluated: 8.820000000000022 ≈ 9.36
+
+Stacktrace:
+ [1] top-level scope
+   @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\simulation.jl:624
+ [2] macro expansion
+   @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:1777 [inlined]
+ [3] macro expansion
+   @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\simulation.jl:646 [inlined]
+ [4] macro expansion
+   @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:680 [inlined]
+IV moment check mean=1.8412636568885646e-5 analytic=1.8400000000000027e-5 standard_error=5.500834982071152e-8
+Coupled mean absolute market errors coarse=1.8590601241306182e-5 medium=1.1074784787957389e-5
+Test Summary:                                                |  Pass  Fail  Error  Total   Time
+Exchange and simulation regressions                          | 67272    14     21  67307  33.1s
+  Cash funding and short collateral                          |     1            1      2   2.0s
+  Each order uses cash available at submission               |    12            2     14   0.3s
+  Specialist quoting and fill settlement                     |    28     1      5     34   1.4s
+  Invalid orders preserve previous fills                     |    24            1     25   0.1s
+  Round-trip prices                                          |    10            2     12   0.0s
+  Displayed price levels and liquidity sampling              |    17                  17   0.4s
+  Only submitted orders provide liquidity                    |    24     1            25   0.2s
+  Best resting price across the ladder                       |    22                  22   0.2s
+  Partial market fills on different books                    |    12                  12   0.1s
+  Market and limit orders trade independently                |    14                  14   0.0s
+  Market orders take one resting price                       |    20                  20   0.1s
+  Limit orders trade and then rest their remainder           |    13                  13   0.0s
+  Limit prices and partial IOC fills                         |    12                  12   0.0s
+  FIFO at the same price                                     |     8                   8   0.0s
+  Crossing replacement limits                                |     6                   6   0.0s
+  Dealer replacement can take resting liquidity              |                  1      1   0.5s
+  Dealer replacement resets queue priority                   |     7                   7   0.0s
+  Managed dealer depth and capacity                          |    13     2            15   0.4s
+  Resting bids and asks reserve capacity separately          |    22                  22   0.1s
+  Position limits of makers and takers                       |    11                  11   0.0s
+  Funding preview                                            |    12            1     13   0.1s
+  Market orders skip their own orders within one price level |    13                  13   0.1s
+  Limit orders skip their own orders across prices           |    12                  12   0.1s
+  Round both order sides to the configured grids             |    23     1            24   0.1s
+  Agent book views exclude their own orders                  |    21                  21   0.3s
+  Strategies avoid overlapping own quotes                    |     4            6     10   0.6s
+  Ranked turns can add a passive policy                      |     5                   5   7.0s
+  Orders on different assets report independent fills        |     3                   3   0.4s
+  All policy callbacks receive owner-filtered books          |     7                   7   0.4s
+  Per-asset latency                                          |    14                  14   1.4s
+  Resting quotes across dealer turns                         |     4     3             7   0.4s
+  Liquidity price and volume draws                           |    26                  26   1.5s
+  Liquidity requests respect the live account                |                  1      1   0.0s
+  Starting bankrolls                                         |    10                  10   0.4s
+  Market replay and observation boundary                     |    23                  23   0.4s
+  Input dimensions fail before execution                     |     4                   4   0.1s
+  Order forecasts use local balances and resting quantities  |    23     3      1     27   0.4s
+  Informed entry and shock-date exit                         |    30                  30   0.8s
+  Valuation after a partial exit                             |    11     3            14   0.0s
+  Rolling generation retains only public states by default   |   115                 115   0.2s
+  Equation-by-equation DGP audit                             |  1138                1138   0.6s
+  Numerical coefficients and interval conventions            |    21                  21   0.2s
+  Nonzero market drift forces a nonzero spread gap           |     5                   5   0.1s
+  Variance channel algebra and validation                    |    22                  22   0.9s
+  Cumulative Brownian variance driver                        |     4                   4   0.1s
+  Signed events, individual squared marks and retention      |    67                  67   0.1s
+  Pair identities and deterministic error correction         |     9                   9   0.1s
+  Named stream replay and isolation                          |    17                  17   0.4s
+  Conditional IV moments and coupled refinement              |     5                   5   0.6s
+  Informed window skips past and zero-mark events            |     7                   7   0.0s
+  Runtime information excludes latent DGP states             |     8                   8   0.1s
+  Variance contribution plots work without a substep history |    18                  18   0.5s
+  Display sampling preserves extrema and gaps                |    15                  15   0.6s
+  Output settings do not change simulation inputs            |    11                  11   0.8s
+  Exchange invariants under mixed order flow                 | 65289               65289   1.3s
+RNG of the outermost testset: Xoshiro(0x7787bc81cf42403a, 0x3702b1a4fd76d419, 0x12f6a48ef17ddf6d, 0x0a042e357850cd6e, 0xc17e4bb1c951b7a8)
+ERROR: LoadError: Some tests did not pass: 67272 passed, 14 failed, 21 errored, 0 broken.
+in expression starting at C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\runtests.jl:36

@@ -1,0 +1,3 @@
+DGP identity and user run/latency settings preserved
+Full initial export seconds=14.8087674 reporting_seconds=0.0349274 warm_table_seconds=0.0690923 warm_eight_figures_seconds=0.3864826
+Export passed: fills=18 informed_lot_rows=4 submitted_informed=8 PNL=-57.33630000000035

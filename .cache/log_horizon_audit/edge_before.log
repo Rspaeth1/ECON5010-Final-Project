@@ -1,0 +1,54 @@
+Test Summary:                                        | Pass  Total  Time
+Legacy units and direct constructors remain per tick |   25     25  4.1s
+Test Summary:                        | Pass  Total  Time
+Exact field map and horizon rebasing |  172    172  0.4s
+Invalid unit inputs and nonrepresentable conversions fail explicitly: Error During Test at C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\time_units.jl:163
+  Test threw exception
+  Expression: FinalProject.checked_unit_scale(0.0, 1.0e300, 1.0e-300, "test") == 0.0
+  ArgumentError: test conversion overflows or underflows Float64
+  Stacktrace:
+   [1] checked_unit_scale(value::Float64, numerator::Float64, denominator::Float64, name::String)
+     @ Main.FinalProject C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\src\main\time_units.jl:30
+   [2] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:677 [inlined]
+   [3] macro expansion
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\time_units.jl:163 [inlined]
+   [4] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:1777 [inlined]
+   [5] top-level scope
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\time_units.jl:127
+Invalid unit inputs and nonrepresentable conversions fail explicitly: Error During Test at C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\time_units.jl:126
+  Got exception outside of a @test
+  ArgumentError: fundamentals.factors.1.drift conversion overflows or underflows Float64
+  Stacktrace:
+    [1] checked_unit_scale(value::Float64, numerator::Float64, denominator::Float64, name::String)
+      @ Main.FinalProject C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\src\main\time_units.jl:30
+    [2] (::Main.FinalProject.var"#rebase_settings##0#rebase_settings##1"{Float64, TimeScaleSpec})(table::Dict{String, Any}, entry::@NamedTuple{scope::Symbol, field::String, kind::Symbol, domain::Symbol, runtime::Tuple{Symbol}, units::String}, index::Int64, name::String)
+      @ Main.FinalProject C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\src\main\time_units.jl:121
+    [3] map_dgp_fields!(transform::Main.FinalProject.var"#rebase_settings##0#rebase_settings##1"{Float64, TimeScaleSpec}, settings::Dict{String, Any}; include_missing::Bool)
+      @ Main.FinalProject C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\src\main\time_units.jl:105
+    [4] map_dgp_fields!
+      @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\src\main\time_units.jl:93 [inlined]
+    [5] rebase_settings(settings::Dict{String, Any}, new_parameter_horizon_ticks::Float64)
+      @ Main.FinalProject C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\src\main\time_units.jl:116
+    [6] macro expansion
+      @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\time_units.jl:164 [inlined]
+    [7] macro expansion
+      @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:1777 [inlined]
+    [8] top-level scope
+      @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\time_units.jl:127
+    [9] include(mapexpr::Function, mod::Module, _path::String)
+      @ Base .\Base.jl:307
+   [10] top-level scope
+      @ none:1
+   [11] eval(m::Module, e::Any)
+      @ Core .\boot.jl:489
+   [12] exec_options(opts::Base.JLOptions)
+      @ Base .\client.jl:283
+   [13] _start()
+      @ Base .\client.jl:550
+Test Summary:                                                        | Pass  Error  Total  Time
+Invalid unit inputs and nonrepresentable conversions fail explicitly |   49      2     51  2.4s
+RNG of the outermost testset: Xoshiro(0x989b90a88848b722, 0x62ad71c270550e5f, 0x1432cf0e72f74e69, 0xb7d7a621d5eac97f, 0x2c877c24f187ecc5)
+ERROR: LoadError: Some tests did not pass: 49 passed, 0 failed, 2 errored, 0 broken.
+in expression starting at C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\time_units.jl:126

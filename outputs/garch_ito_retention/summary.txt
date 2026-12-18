@@ -1,0 +1,20 @@
+ECON 5010 market simulation
+
+Julia 1.12.7
+Random seed 5010
+The complete experiment configuration is in config.toml.
+Model = project-specific jump-aware GARCH-Ito extension
+RNG = named FNV-1a-64 seeds, Xoshiro, independent Brownian streams
+Primitive root seed = 9426517753294057629
+Maximum numerical substep = 0.05 tick
+Public times = 0 through 240, one tick per decision
+Plots version = 1.41.10
+Nonzero market events = 13
+Retained nonzero pair events = 26
+
+Baseline market without arbitrageur activity
+Total fills = 531
+Venue fees at the last close = 7.965
+
+The diagnostics compare closing midpoints and spreads to simulated reference values.
+Inventory variation and capacity hits can be read alongside these errors.

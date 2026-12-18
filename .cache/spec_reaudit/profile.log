@@ -1,0 +1,16 @@
+Julia=1.12.7 CPU=znver3 threads=1 ticks=480 factors=3 pairs=2
+drivers first: seconds=1.6220565 allocated_bytes=172406091 gc_seconds=0.0905193
+path first: seconds=1.4750162 allocated_bytes=190107583 gc_seconds=0.0293366
+run first: seconds=6.4916839 allocated_bytes=632769510 gc_seconds=0.1009441
+drivers warm: seconds=0.0018613 allocated_bytes=3433236 gc_seconds=0.0
+path warm: seconds=0.0011057 allocated_bytes=325806 gc_seconds=0.0
+run full warm: seconds=0.0470739 allocated_bytes=50411923 gc_seconds=0.0
+run light warm: seconds=0.0592628 allocated_bytes=48394432 gc_seconds=0.0063326
+fine drivers: reachable_bytes=2752831
+public/diagnostic path: reachable_bytes=197263
+compact reference: reachable_bytes=18525
+compact flow: reachable_bytes=33084
+full result/state: reachable_bytes=1269578
+light result/state: reachable_bytes=81594
+full fills=2429 live=21 light fills=2429 light ledger length=0
+same accounts=true

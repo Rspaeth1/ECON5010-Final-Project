@@ -1,0 +1,72 @@
+[
+  {
+    "Path": "C:\\Users\\rjsyo\\Documents\\Grad Docs\\Fall 2026\\ECON5010\\Final Project\\outputs\\baseline\\config.toml",
+    "Length": 1509,
+    "Hash": "E8D0B9D918E565514A91482CBC812ECCFE61BC16F9F598A11FA2DBF7EB605CBA"
+  },
+  {
+    "Path": "C:\\Users\\rjsyo\\Documents\\Grad Docs\\Fall 2026\\ECON5010\\Final Project\\outputs\\baseline\\summary.txt",
+    "Length": 376,
+    "Hash": "F1E6DA61431C64A16EB58F5F9DBC32F3FBD5A999C8B7DA66B35293D4B8B9A476"
+  },
+  {
+    "Path": "C:\\Users\\rjsyo\\Documents\\Grad Docs\\Fall 2026\\ECON5010\\Final Project\\outputs\\garch_ito_baseline\\config.toml",
+    "Length": 2338,
+    "Hash": "C396A1D047DE9C386F97950BCBFA68AEACABBA2B13F3C8D98F775442B78B480F"
+  },
+  {
+    "Path": "C:\\Users\\rjsyo\\Documents\\Grad Docs\\Fall 2026\\ECON5010\\Final Project\\outputs\\garch_ito_baseline\\Manifest.toml",
+    "Length": 36218,
+    "Hash": "E57E53FBA41416ADC99410E7A2FF93894975B62017678DEBF91E4E85A841D6DA"
+  },
+  {
+    "Path": "C:\\Users\\rjsyo\\Documents\\Grad Docs\\Fall 2026\\ECON5010\\Final Project\\outputs\\garch_ito_baseline\\Project.toml",
+    "Length": 355,
+    "Hash": "7225CAF0840C6568935284011F9069FC0DDB5122B2B402AE3731B84B232DF3CE"
+  },
+  {
+    "Path": "C:\\Users\\rjsyo\\Documents\\Grad Docs\\Fall 2026\\ECON5010\\Final Project\\outputs\\garch_ito_baseline\\summary.txt",
+    "Length": 1072,
+    "Hash": "6064B6B09D7B5300291ABCE643A3C0BE264924943A1EB0F6835ADF821A2CE24E"
+  },
+  {
+    "Path": "C:\\Users\\rjsyo\\Documents\\Grad Docs\\Fall 2026\\ECON5010\\Final Project\\outputs\\garch_ito_retention\\config.toml",
+    "Length": 1908,
+    "Hash": "32A593BE942B7162C6CC2F5E2932DF5243D3EA828B95174B758556040CA3366A"
+  },
+  {
+    "Path": "C:\\Users\\rjsyo\\Documents\\Grad Docs\\Fall 2026\\ECON5010\\Final Project\\outputs\\garch_ito_retention\\Manifest.toml",
+    "Length": 36218,
+    "Hash": "E57E53FBA41416ADC99410E7A2FF93894975B62017678DEBF91E4E85A841D6DA"
+  },
+  {
+    "Path": "C:\\Users\\rjsyo\\Documents\\Grad Docs\\Fall 2026\\ECON5010\\Final Project\\outputs\\garch_ito_retention\\Project.toml",
+    "Length": 355,
+    "Hash": "7225CAF0840C6568935284011F9069FC0DDB5122B2B402AE3731B84B232DF3CE"
+  },
+  {
+    "Path": "C:\\Users\\rjsyo\\Documents\\Grad Docs\\Fall 2026\\ECON5010\\Final Project\\outputs\\garch_ito_retention\\summary.txt",
+    "Length": 717,
+    "Hash": "EFC191E3B3CD3B968E0F8EB0E523960FFC4D5713E9102EA4F095772D6628E87B"
+  },
+  {
+    "Path": "C:\\Users\\rjsyo\\Documents\\Grad Docs\\Fall 2026\\ECON5010\\Final Project\\outputs\\garch_ito_single_pair\\config.toml",
+    "Length": 1516,
+    "Hash": "1BA62A2950FE177336509AC0E0C0EED9CFB91C4D17B0D1E6FBD5048FC8EE248D"
+  },
+  {
+    "Path": "C:\\Users\\rjsyo\\Documents\\Grad Docs\\Fall 2026\\ECON5010\\Final Project\\outputs\\garch_ito_single_pair\\Manifest.toml",
+    "Length": 36218,
+    "Hash": "E57E53FBA41416ADC99410E7A2FF93894975B62017678DEBF91E4E85A841D6DA"
+  },
+  {
+    "Path": "C:\\Users\\rjsyo\\Documents\\Grad Docs\\Fall 2026\\ECON5010\\Final Project\\outputs\\garch_ito_single_pair\\Project.toml",
+    "Length": 355,
+    "Hash": "7225CAF0840C6568935284011F9069FC0DDB5122B2B402AE3731B84B232DF3CE"
+  },
+  {
+    "Path": "C:\\Users\\rjsyo\\Documents\\Grad Docs\\Fall 2026\\ECON5010\\Final Project\\outputs\\garch_ito_single_pair\\summary.txt",
+    "Length": 716,
+    "Hash": "005666618596C4B90EB2B09C1CFAEF9C6C229101B94FDB8C7D31FF723DCD75A7"
+  }
+]

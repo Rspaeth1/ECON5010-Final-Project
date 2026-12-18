@@ -1,0 +1,34 @@
+ECON 5010 market simulation
+
+Julia 1.12.7
+Random seed 5010
+The complete experiment configuration is in config.toml.
+Model = project-specific jump-aware GARCH-Ito extension
+RNG = named FNV-1a-64 seeds, Xoshiro, independent Brownian streams
+Primitive root seed = 9426517753294057629
+Maximum numerical substep = 0.05 tick
+Public times = 0 through 3, one tick per decision
+Source parameter horizon = 525600.0 ticks
+Reporting horizon = 1440 ticks (1 day)
+Actual regular mesh spacing = 0.05 ticks; events may split it further.
+Public tick duration = 60.0 seconds
+Elapsed duration = 3 ticks = 180.0 seconds
+Actual regular mesh spacing = 3.0 seconds
+Resolved per-tick parameters and inferred v0 are in resolved_config.toml; units are in unit_metadata.toml.
+Per-tick anchored GARCH-Ito recursion; alpha, beta and eta unchanged. Horizon-scaled instantaneous rates are not integrated-variance forecasts.
+Plots version = 1.41.10
+Maker fee rate = 0.0005
+Taker fee rate = 0.001
+Fees use absolute fill notional, rounded down to the book price tick.
+Full substep CSV export = true
+Full substep trace retained = true
+Display point budget per line = 5000
+Nonzero market events = 2
+Retained nonzero pair events = 4
+
+Baseline market without arbitrageur activity
+Total fills = 12
+Venue fees at the last close = 1.78
+
+The diagnostics compare closing midpoints and spreads to simulated reference values.
+Inventory variation and capacity hits can be read alongside these errors.

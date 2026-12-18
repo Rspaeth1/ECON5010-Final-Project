@@ -1,0 +1,5 @@
+include(joinpath(pwd(),"scripts/add_performance_figures.jl"))
+panel=inventory_metric_panel(["dealer_1","liquidity_1"],[2.0 0.0;-2.0 0.0],"Inventory test","Units")
+println("axis ticks=",panel.subplots[1][:yaxis][:ticks])
+println("axis show=",panel.subplots[1][:yaxis][:showaxis])
+savefig(panel,".cache/performance_reporting/labels.png")

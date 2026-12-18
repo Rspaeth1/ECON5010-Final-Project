@@ -1,0 +1,4 @@
+Wrote the sensitivity summary and case configs to C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\.cache\exchange_refactor\final_sweep\sweep-4121jW
+Test Summary:                                    | Pass  Total  Time
+Actual sensitivity entry point and reusable data |   82     82  0.2s
+Verified sensitivity artifacts: .cache/exchange_refactor/final_sweep\sweep-4121jW

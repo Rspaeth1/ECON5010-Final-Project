@@ -1,0 +1,52 @@
+Source=C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\ cache_version=3 periods=43200 seed=5010 H=10.0 latency=random
+Preparing identical reference/flow inputs...
+Common input SHA256=1cefc2fc0af7a484bd0c965d202c3e863f07cb31ab6935e7676146f82c87e45e; initializing specialists...
+Running public decisions; initialization seconds=8.2372953
+Simulation: 1/43201 steps (0.0%) | elapsed: 3s | ETA: 28h 46m 44s | EMA: 2.4 s/step
+Research monitor: inventories=[0, 0, 0, 0] cache_hits=8 cache_misses=4
+Simulation: 220/43201 steps (0.5%) | elapsed: 35s | ETA: 4h 50m 04s | EMA: 0.405 s/step
+Research monitor: inventories=[-6, 4, 0, 0] cache_hits=1737 cache_misses=31
+Simulation: 280/43201 steps (0.6%) | elapsed: 1m 05s | ETA: 13h 07m 20s | EMA: 1.1 s/step
+Research monitor: inventories=[7, 6, 14, 11] cache_hits=2216 cache_misses=58
+Simulation: 387/43201 steps (0.9%) | elapsed: 1m 36s | ETA: 4h 36m 27s | EMA: 0.387 s/step
+Research monitor: inventories=[40, 28, -12, 30] cache_hits=3227 cache_misses=97
+Simulation: 503/43201 steps (1.2%) | elapsed: 2m 06s | ETA: 2h 28m 31s | EMA: 0.209 s/step
+Research monitor: inventories=[12, 4, -25, 12] cache_hits=4425 cache_misses=133
+Simulation: 692/43201 steps (1.6%) | elapsed: 2m 36s | ETA: 17m 46s | EMA: 0.0251 s/step
+Research monitor: inventories=[-3, 16, -29, 47] cache_hits=6516 cache_misses=167
+Simulation: 916/43201 steps (2.1%) | elapsed: 3m 06s | ETA: 2h 39m 28s | EMA: 0.226 s/step
+Research monitor: inventories=[-6, -4, 27, 55] cache_hits=8944 cache_misses=202
+Simulation: 1084/43201 steps (2.5%) | elapsed: 3m 36s | ETA: 2h 59m 04s | EMA: 0.255 s/step
+Research monitor: inventories=[1, 5, -3, 30] cache_hits=10766 cache_misses=229
+Simulation: 1427/43201 steps (3.3%) | elapsed: 4m 07s | ETA: 4h 07m 05s | EMA: 0.355 s/step
+Research monitor: inventories=[-7, -4, -1, -35] cache_hits=14628 cache_misses=254
+Simulation: 1725/43201 steps (4.0%) | elapsed: 4m 37s | ETA: 1h 24m 01s | EMA: 0.122 s/step
+Research monitor: inventories=[-43, 12, -13, -21] cache_hits=17959 cache_misses=286
+Simulation: 2053/43201 steps (4.8%) | elapsed: 5m 07s | ETA: 1h 37m 56s | EMA: 0.143 s/step
+Research monitor: inventories=[-72, 27, -17, -69] cache_hits=21588 cache_misses=322
+Simulation: 2273/43201 steps (5.3%) | elapsed: 5m 37s | ETA: 1h 10m 50s | EMA: 0.104 s/step
+Research monitor: inventories=[-150, 22, -47, -124] cache_hits=24024 cache_misses=360
+Simulation: 2494/43201 steps (5.8%) | elapsed: 6m 08s | ETA: 2h 57m 54s | EMA: 0.262 s/step
+Research monitor: inventories=[-196, 5, -115, -105] cache_hits=26479 cache_misses=401
+Simulation: 2701/43201 steps (6.3%) | elapsed: 6m 38s | ETA: 2h 24m 14s | EMA: 0.214 s/step
+Research monitor: inventories=[-200, 26, -150, -154] cache_hits=28709 cache_misses=442
+Simulation: 3049/43201 steps (7.1%) | elapsed: 7m 08s | ETA: 1h 18m 03s | EMA: 0.117 s/step
+Research monitor: inventories=[-175, 12, -154, -166] cache_hits=32387 cache_misses=482
+Simulation: 3300/43201 steps (7.6%) | elapsed: 7m 39s | ETA: 1h 17m 51s | EMA: 0.117 s/step
+Research monitor: inventories=[-183, 8, -170, -166] cache_hits=35063 cache_misses=528
+Simulation: 3810/43201 steps (8.8%) | elapsed: 8m 09s | ETA: 1h 45m 24s | EMA: 0.161 s/step
+Research monitor: inventories=[-200, -51, -137, -185] cache_hits=40532 cache_misses=563
+Simulation: 4273/43201 steps (9.9%) | elapsed: 8m 39s | ETA: 2h 26m 49s | EMA: 0.226 s/step
+Research monitor: inventories=[-149, -77, -176, -185] cache_hits=45437 cache_misses=596
+Simulation: 4480/43201 steps (10.4%) | elapsed: 9m 10s | ETA: 1h 13m 25s | EMA: 0.114 s/step
+Research monitor: inventories=[-156, -45, -181, -188] cache_hits=47581 cache_misses=639
+Simulation: 4862/43201 steps (11.3%) | elapsed: 9m 40s | ETA: 54m 51s | EMA: 0.0858 s/step
+Research monitor: inventories=[-176, -99, -146, -177] cache_hits=51702 cache_misses=678
+Simulation: 5216/43201 steps (12.1%) | elapsed: 10m 11s | ETA: 2h 29m 19s | EMA: 0.236 s/step
+Research monitor: inventories=[-191, -110, -178, -183] cache_hits=55377 cache_misses=718
+Simulation: 5433/43201 steps (12.6%) | elapsed: 10m 41s | ETA: 1h 47m 51s | EMA: 0.171 s/step
+Research monitor: inventories=[-177, -161, -198, -190] cache_hits=57592 cache_misses=761
+Simulation: 5712/43201 steps (13.2%) | elapsed: 11m 13s | ETA: 3h 36m 58s | EMA: 0.347 s/step
+Research monitor: inventories=[-144, -183, -193, -147] cache_hits=60562 cache_misses=805
+Simulation: 5973/43201 steps (13.8%) | elapsed: 11m 44s | ETA: 55m 17s | EMA: 0.0891 s/step
+Research monitor: inventories=[-136, -174, -186, -200] cache_hits=63280 cache_misses=849

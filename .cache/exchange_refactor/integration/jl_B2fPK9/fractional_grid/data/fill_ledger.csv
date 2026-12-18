@@ -1,0 +1,5 @@
+time,asset,incoming_side,quantity,price,buyer,seller,buyer_fee,seller_fee,buyer_inventory_before,buyer_inventory_after,seller_inventory_before,seller_inventory_after,execution_rank,taker_order_id,maker_order_id
+0,1,1,2.0,100.91,liquidity_1,dealer_1,0.20182,0.10091,0.0,2.0,0.0,-2.0,2,9,2
+0,2,1,2.0,105.91,liquidity_2,dealer_2,0.21182,0.10591,0.0,2.0,0.0,-2.0,2,10,4
+0,3,1,2.0,115.92,liquidity_3,dealer_3,0.23184000000000002,0.11592000000000001,0.0,2.0,0.0,-2.0,2,11,6
+0,4,1,2.0,92.9,liquidity_4,dealer_4,0.18580000000000002,0.09290000000000001,0.0,2.0,0.0,-2.0,2,12,8

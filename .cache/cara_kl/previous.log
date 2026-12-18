@@ -1,0 +1,6 @@
+Running stage=previous periods=240 seed=5010
+Simulation: 0/241 steps | ETA: estimating...
+Simulation: 1/241 steps (0.4%) | elapsed: 3s | ETA: 9m 37s | EMA: 2.4 s/step
+Simulation: 201/241 steps (83.4%) | elapsed: 24s | ETA: 24s | EMA: 0.593 s/step
+Simulation: 241/241 steps (100.0%) | elapsed: 28s | ETA: 0s | EMA: 0.284 s/step
+Completed stage=previous timing=Dict{String, Any}("simulation_seconds" => 29.0068492, "periods" => 240, "generation_seconds" => 0.2557645, "simulation_allocated_bytes" => 1074979877, "arrival_direction_size_sha256" => "27017d60636028e67beefe67c04b9994c9883fec1357714cf48d021ac99448cd", "initialization_seconds" => 9.3121645, "initialization_allocated_bytes" => 324883419, "stage" => "previous", "latent_path_sha256" => "69541d71b1aea4085c9ca803fc34eeb05a0dc44c9c5d316f100667bf6e006fe9", "fill_count" => 16, "retained_runtime_bytes" => 9982901, "seed" => 5010)

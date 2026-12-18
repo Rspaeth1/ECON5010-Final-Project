@@ -1,0 +1,21 @@
+baseline.toml: max reference-price difference = 0.0; 52 fills and all trading records identical
+single_pair.toml: max reference-price difference = 0.0; 10 fills and all trading records identical
+retention.toml: max reference-price difference = 0.0; 29 fills and all trading records identical
+Test Summary:               | Pass  Total  Time
+Saved pre-migration replays |    6      6  7.7s
+baseline.toml: 480 ticks, 1950 fills; draws, full trace, trading records and policy inputs identical
+single_pair.toml: 240 ticks, 255 fills; draws, full trace, trading records and policy inputs identical
+retention.toml: 240 ticks, 531 fills; draws, full trace, trading records and policy inputs identical
+depth_and_latency: 32 ticks, 136 fills; draws, full trace, trading records and policy inputs identical
+funded_accounts: 32 ticks, 134 fills; draws, full trace, trading records and policy inputs identical
+lookahead_and_explicit_v0: 32 ticks, 136 fills; draws, full trace, trading records and policy inputs identical
+Test Summary:                                             | Pass  Total   Time
+Independent original implementation and source boundaries |   84     84  13.9s
+Source horizon 1.0: max price difference 0.0; trading records identical
+Source horizon 1440.0: max price difference 6.679101716144942e-13; trading records identical
+Source horizon 2.5: max price difference 0.0; trading records identical
+Source horizon 3.1536e7: max price difference 0.0; trading records identical
+Test Summary:                                                        | Pass  Total  Time
+Annual/daily source re-expression and independent reporting horizons |  174    174  1.3s
+Test Summary:                               | Pass  Total  Time
+Normalized source-horizon variance equation |    4      4  0.1s

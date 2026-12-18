@@ -1,0 +1,13 @@
+controlled = "all-buy export check"
+latency_seed = "17240540519076596795"
+root_seed = "9426517753294057629"
+
+[generating_law]
+assets = ["pair_a/asset/1", "pair_a/asset/2", "pair_b/asset/1", "pair_b/asset/2"]
+distribution = "uniform"
+max_size = 3.0
+min_size = 3.0
+periods = 0
+probability = 1.0
+quantity_tick = 0.5
+weights = []

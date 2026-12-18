@@ -1,0 +1,44 @@
+Conditional IV moments and coupled refinement: Test Failed at C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\reference_prices.jl:394
+  Expression: coarse.events === fine.events
+   Evaluated: MarketEvent[] === MarketEvent[]
+
+Stacktrace:
+ [1] top-level scope
+   @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\reference_prices.jl:377
+ [2] macro expansion
+   @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:1777 [inlined]
+ [3] macro expansion
+   @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\reference_prices.jl:394 [inlined]
+ [4] macro expansion
+   @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:680 [inlined]
+IV moment check mean=1.8412636568885646e-5 analytic=1.8400000000000027e-5 standard_error=5.500834982071152e-8
+Coupled mean absolute market errors coarse=1.8590601241306182e-5 medium=1.1074784787957389e-5
+Test Summary:                                                                   | Pass  Fail  Total   Time
+Stage one                                                                       | 2196     1   2197  27.1s
+  Rolling generation retains only public states by default                      |  117          117   3.9s
+  Equation-by-equation DGP audit                                                | 1138         1138   0.6s
+  Numerical coefficients and interval conventions                               |   21           21   0.4s
+  Nonzero market drift forces a nonzero spread gap                              |    5            5   0.1s
+  Variance channel algebra and validation                                       |   22           22   0.9s
+  Cumulative Brownian variance driver                                           |    4            4   0.1s
+  Signed events, individual squared marks and retention                         |   67           67   0.1s
+  Pair identities and deterministic error correction                            |    9            9   0.2s
+  Named stream replay and isolation                                             |   18           18   0.5s
+  Conditional IV moments and coupled refinement                                 |    4     1      5   2.2s
+  Informed window skips past and zero-mark events                               |    7            7   0.0s
+  Legacy units and direct constructors remain per tick                          |   25           25   0.7s
+  Exact field map and horizon rebasing                                          |  172          172   0.2s
+  Invalid unit inputs and nonrepresentable conversions fail explicitly          |   54           54   0.4s
+  Reporting and physical labels cannot alter simulation or private agent inputs |   34           34   2.7s
+  Resolved configurations replay once and active examples load                  |   34           34   0.6s
+  Canonical grids, defaults and economic limits                                 |   30           30   0.2s
+  Best price, stable identity and price-time priority                           |   53           53   1.5s
+  Self-skip and prohibited own-crossed remainders                               |   52           52   0.0s
+  Persistent market requests use later liquidity and one reservation            |   59           59   0.1s
+  Older pending self-blockage permits a later eligible request                  |   50           50   0.0s
+  Asset-local lifetimes include the entire final step                           |   62           62   0.1s
+  Frozen replacements, stale outcomes and fixed reductions                      |   54           54   0.2s
+  Unrounded fees follow realized liquidity role                                 |   54           54   0.1s
+  Numerically invalid fills leave both sides unsettled                          |   51           51   0.1s
+RNG of the outermost testset: Xoshiro(0x7faf0236e57648f9, 0xd76a12560f9ac29e, 0x7a014295c9de7279, 0xd3134677f0b28226, 0x2d7a736d9a805c3a)
+ERROR: Some tests did not pass: 2196 passed, 1 failed, 0 errored, 0 broken.

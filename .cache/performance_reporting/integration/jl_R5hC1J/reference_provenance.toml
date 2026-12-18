@@ -1,0 +1,88 @@
+controlled = ""
+forced_events = false
+forced_retention = false
+root_seed = "9426517753294057629"
+
+[input_units]
+parameter_horizon_ticks = 525600.0
+reporting_horizon_ticks = 525600.0
+tick_duration_seconds = 60.0
+
+[resolved_dgp]
+initial_price = 100.0
+jump_magnitude_mean = 10.0
+jump_rate = 6.84931506849315e-5
+jump_scale = 0.01
+jump_up_probability = 0.5
+log_growth = 1.463089802130898e-7
+max_substep = 0.016667
+model = "project_garch_ito"
+periods = 3
+requested_seed = 5010
+schema = 2
+
+    [[resolved_dgp.factors]]
+    drift = 0.0
+    id = "common_1"
+    weight = 1.0
+
+        [resolved_dgp.factors.variance]
+        alpha = 0.05
+        beta = 0.9
+        eta = 0.01
+        initial_variance = 1.0150684931506861e-5
+        omega = 4.0e-7
+        zeta = 1.0e-7
+    [[resolved_dgp.factors]]
+    drift = 0.0
+    id = "common_2"
+    weight = 0.5
+
+        [resolved_dgp.factors.variance]
+        alpha = 0.05
+        beta = 0.9
+        eta = 0.005
+        initial_variance = 5.0753424657534304e-6
+        omega = 2.0e-7
+        zeta = 5.0e-8
+    [[resolved_dgp.factors]]
+    drift = 0.0
+    id = "common_3"
+    weight = 0.5
+
+        [resolved_dgp.factors.variance]
+        alpha = 0.05
+        beta = 0.9
+        eta = 0.02
+        initial_variance = 1.7701369863013723e-5
+        omega = 8.0e-7
+        zeta = 7.0e-8
+
+    [[resolved_dgp.pairs]]
+    correction_1 = 0.04
+    correction_2 = 0.04
+    hedge_ratio = 1.0
+    id = "pair_a"
+    initial_gap = 0.0
+    initial_price_1 = 100.0
+    initial_price_2 = 105.0
+    initial_target = -0.04879016416943127
+    loading_1 = 1.0
+    loading_2 = 0.8
+    residual_sigma_1 = 0.0015
+    residual_sigma_2 = 0.0015
+    retention_probability = 0.0
+    [[resolved_dgp.pairs]]
+    correction_1 = 0.06
+    correction_2 = 0.04
+    hedge_ratio = 1.5
+    id = "pair_b"
+    initial_gap = 0.0
+    initial_price_1 = 115.0
+    initial_price_2 = 92.0
+    initial_target = -2.0377507372103105
+    loading_1 = 0.9
+    loading_2 = 0.5
+    residual_sigma_1 = 0.002
+    residual_sigma_2 = 0.0015
+    retention_probability = 0.0

@@ -1,0 +1,382 @@
+# The reusable variance channel is anchored at each public tick.
+struct VarianceChannel
+    omega::Float64  # Positive baseline variance input per tick
+    alpha::Float64  # Feedback from the squared cumulative continuous innovation
+    beta::Float64  # Direct persistence of the tick-start variance
+    eta::Float64  # Feedback from the shared squared market-jump marks
+    zeta::Float64  # Coefficient of the squared independent Brownian variance driver
+    initial_variance::Float64  # Positive deterministic initial diffusion-variance rate
+end
+
+# One primitive cumulative factor-return process contributes weighted increments to the market.
+struct FactorSpec
+    id::String  # Stable identifier used to name both Brownian streams
+    weight::Float64  # Fixed market exposure to this factor's increments
+    drift::Float64  # Configured constant conditional log-return drift per tick
+    variance::VarianceChannel
+end
+
+# The nontraded market combines factor increments with one shared marked jump process.
+struct FundamentalSpec
+    initial_price::Float64
+    log_growth::Float64  # Deterministic market log growth per public tick
+    max_substep::Float64  # Maximum continuous integration interval in tick units
+    jump_rate::Float64  # Compound Poisson event intensity per tick
+    jump_up_probability::Float64
+    jump_magnitude_mean::Float64  # Mean of the independent Poisson magnitude mark
+    jump_scale::Float64  # Log-price units per magnitude unit
+    factors::Vector{FactorSpec}
+end
+
+# Asset logs follow the common market and correct their spread toward a latent target.
+struct PairSpec
+    id::String  # Stable stream identifier, independent of array position
+    initial_price_1::Float64
+    initial_price_2::Float64
+    hedge_ratio::Float64  # Fixed h in log(P1) - h log(P2)
+    loading_1::Float64  # Asset 1 exposure to the aggregate market log increment dL
+    loading_2::Float64  # Asset 2 exposure to the aggregate market log increment dL
+    correction_1::Float64  # First-leg error-correction coefficient per tick
+    correction_2::Float64  # Second-leg error-correction coefficient per tick
+    residual_sigma_1::Float64  # Constant first-leg idiosyncratic log diffusion scale
+    residual_sigma_2::Float64  # Constant second-leg idiosyncratic log diffusion scale
+    initial_gap::Float64
+    initial_target::Float64
+    retention_probability::Float64  # Chance each market event permanently shifts this pair's target
+end
+
+# Risk and limit settings for one specialist.
+struct DealerSpec
+    gamma::Float64  # Risk aversion used in the reservation price and spread
+    sigma::Float64  # Price volatility per square root of one simulation step
+    k::Float64  # How sensitive order arrival is to quote distance in the quoting formula
+    limit::Int  # Maximum absolute inventory the specialist may hold
+end
+
+# Customer order sizes, inventory limits, and fees.
+struct FlowSpec
+    liquidity_probability::Float64  # Order arrival chance per asset and period
+    liquidity_min_size::Float64  # Smallest allowed request in asset units
+    liquidity_max_size::Float64  # Largest allowed request in asset units
+    liquidity_price_distribution::Symbol  # How a liquidity trader chooses an occupied price
+    liquidity_price_weights::Vector{Float64}  # Weight by occupied price rank on each side, best first
+    liquidity_volume_distribution::Symbol  # How a liquidity order chooses its size
+    liquidity_volume_weights::Vector{Float64}  # Weight for each feasible order quantity, smallest first
+    liquidity_limit::Int  # Largest absolute asset holding of a liquidity trader
+    liquidity_fee::Float64  # Fee a liquidity trader pays per unit filled
+    informed_size::Int  # Optional cap per asset for one informed event, zero disables entry
+    informed_limit::Int  # Largest absolute holding per asset for the informed trader
+    informed_fee::Float64  # Fee the informed trader pays per unit filled
+    informed_lookahead::Int  # Number of future steps to scan for the first market-wide jump
+end
+
+# Use the default distributions when callers provide the original flow settings.
+function FlowSpec(liquidity_probability, liquidity_max_size, liquidity_limit, liquidity_fee,
+                  informed_size, informed_limit, informed_fee, informed_lookahead)
+    return FlowSpec(liquidity_probability, 1, liquidity_max_size, :uniform, Float64[],
+        :uniform, Float64[], liquidity_limit, liquidity_fee, informed_size, informed_limit,
+        informed_fee, informed_lookahead)
+end
+
+# The funding rule and cash each account starts with are separate from inventory limits.
+struct MarginSpec
+    unlimited::Bool  # Allow borrowing and shorting without a bankroll check
+    bankrolls::Dict{Symbol,Float64}  # Starting cash by account name, defaulting to zero
+end
+
+# List the baseline policy groups in their default rank order.
+const DEFAULT_LATENCY_GROUPS = (:dealer, :liquidity, :informed, :arbitrageur)
+
+# Use fixed baseline ranks when the run omits latency settings.
+LatencySpec() = LatencySpec(:fixed, collect(DEFAULT_LATENCY_GROUPS), Dict{Int,Vector{Symbol}}(), nothing)
+
+# Collect the inputs needed to replay one experiment.
+struct RunConfig
+    periods::Int  # Number of elapsed ticks, with observations at 0 through periods
+    seed::Int  # Seed for the separate simulation draws
+    pairs::Vector{PairSpec}  # Parameters in the order the pairs are simulated
+    fundamentals::FundamentalSpec  # Market factor volatility and aggregate jump settings
+    flow::FlowSpec  # Liquidity and informed trader parameters
+    dealers::Vector{DealerSpec}  # One dealer per asset, in the same order as the price rows
+    dealer_horizon::Float64  # Rolling quote risk horizon measured in simulation steps
+    dealer_fee::Float64  # Fee each dealer pays per unit filled
+    arbitrageur_fee::Float64  # Fee per filled unit for the arbitrageur's account
+    margin::MarginSpec  # Whether to enforce cash constraints and each account's starting cash
+    latency::LatencySpec  # How to assign the order of agent turns on each asset
+    book_depth::Int  # Number of displayed price levels the dealer can quote on each side
+    price_tick::Float64  # Minimum spacing between executable prices
+    quantity_tick::Float64  # Smallest tradable quantity in asset units
+end
+
+# Public timestamps start at zero. Julia storage column time + 1 holds that observation.
+simulation_timestamps(config::RunConfig) = 0:config.periods
+
+# Convert a public timestamp to its one-based storage column.
+time_index(time::Int) = time + 1
+
+# Keep the default ticks for callers that use the older run settings.
+function RunConfig(periods, seed, pairs, fundamentals, flow, dealers, dealer_horizon, dealer_fee,
+                   arbitrageur_fee, margin, latency = LatencySpec(), book_depth = 1)
+    return RunConfig(periods, seed, pairs, fundamentals, flow, dealers, dealer_horizon, dealer_fee,
+        arbitrageur_fee, margin, latency, book_depth, 0.01, 1.0)
+end
+
+# Open a flat account with the run's quantity tick and the bankroll configured for its ID.
+function open_agent_account(config::RunConfig, id::Symbol, limit::Real, fee::Float64)
+    return Account(id, 2 * length(config.pairs), limit, fee;
+        starting_cash = get(config.margin.bankrolls, id, 0.0), quantity_tick = config.quantity_tick)
+end
+
+# The two legs of a pair sit next to each other in the asset arrays.
+first_asset(pair_index::Int) = 2 * pair_index - 1
+
+# Read the fixed log-price hedge ratio supplied independently of market exposures.
+hedge_ratio(pair::PairSpec) = pair.hedge_ratio
+
+# Validate each nonnegative variance contribution and the finite-mean parameter region.
+function validate_variance(channel::VarianceChannel)
+    all(isfinite, (channel.omega, channel.alpha, channel.beta, channel.eta, channel.zeta,
+        channel.initial_variance)) || throw(ArgumentError("variance channel parameters must be finite"))
+    channel.omega > 0 && channel.initial_variance > 0 ||
+        throw(ArgumentError("omega and initial_variance must be positive"))
+    all(>=(0), (channel.alpha, channel.beta, channel.eta, channel.zeta)) ||
+        throw(ArgumentError("alpha, beta, eta and zeta must be nonnegative"))
+    channel.alpha + channel.beta < 1 || throw(ArgumentError("each channel requires alpha + beta < 1"))
+    return channel
+end
+
+# A weighted draw needs one finite, nonnegative weight per outcome and some positive mass.
+function validate_liquidity_weights(weights::Vector{Float64}, n_values::Int, field)
+    length(weights) == n_values || throw(ArgumentError("$field needs $n_values weights"))
+    all(weight -> isfinite(weight) && weight >= 0, weights) && 0 < sum(weights) < Inf ||
+        throw(ArgumentError("$field must have finite nonnegative weights and a positive finite sum"))
+end
+
+# Only sizes on the quantity grid that fall inside the requested volume range are eligible.
+function liquidity_size_ticks(flow::FlowSpec, quantity_tick::Float64)
+    largest = tick_count(flow.liquidity_max_size, quantity_tick)
+    smallest = -tick_count(-flow.liquidity_min_size, quantity_tick)  # Round the lower bound up.
+    1 <= smallest <= largest ||
+        throw(ArgumentError("liquidity size range must contain a positive multiple of book.quantity_tick"))
+    return smallest:largest
+end
+
+# Catch invalid inputs before building price paths or executing any orders.
+function validate(config::RunConfig)
+    config.periods >= 0 || throw(ArgumentError("elapsed ticks must be nonnegative"))
+    config.seed >= 0 || throw(ArgumentError("seed must be nonnegative"))
+    isempty(config.pairs) && throw(ArgumentError("configure at least one pair"))
+    length(config.dealers) == 2 * length(config.pairs) ||
+        throw(ArgumentError("configure one dealer per asset, in pair order"))
+    validate_latency(config.latency, length(config.dealers))
+    config.book_depth >= 1 || throw(ArgumentError("book.depth must be a positive integer"))
+    isfinite(config.price_tick) && config.price_tick > 0 ||
+        throw(ArgumentError("book.price_tick must be finite and positive"))
+    isfinite(config.quantity_tick) && config.quantity_tick > 0 ||
+        throw(ArgumentError("book.quantity_tick must be finite and positive"))
+
+    # Validate the common market independently of the number and properties of the pairs.
+    fundamental = config.fundamentals
+    isfinite(fundamental.initial_price) && fundamental.initial_price > 0 ||
+        throw(ArgumentError("market initial_price must be finite and positive"))
+    isfinite(fundamental.log_growth) || throw(ArgumentError("log_growth must be finite"))
+    isfinite(fundamental.max_substep) && fundamental.max_substep > 0 ||
+        throw(ArgumentError("max_substep must be finite and positive in tick units"))
+    mesh_step = 1 / subdivisions_per_tick(fundamental.max_substep)
+    all(x -> isfinite(x) && x >= 0, (fundamental.jump_rate, fundamental.jump_magnitude_mean)) ||
+        throw(ArgumentError("jump_rate and jump_magnitude_mean must be finite and nonnegative"))
+    0 <= fundamental.jump_up_probability <= 1 || throw(ArgumentError("jump_up_probability must lie in [0, 1]"))
+    isfinite(fundamental.jump_scale) && fundamental.jump_scale > 0 ||
+        throw(ArgumentError("jump_scale must be finite and positive"))
+    isfinite(fundamental.jump_rate * fundamental.jump_scale^2 *
+        (fundamental.jump_magnitude_mean + fundamental.jump_magnitude_mean^2)) ||
+        throw(ArgumentError("configured jump variance rate exceeds floating-point range"))
+    !isempty(fundamental.factors) && allunique(factor.id for factor in fundamental.factors) ||
+        throw(ArgumentError("provide factors with unique stable IDs"))
+    for factor in fundamental.factors
+        !isempty(factor.id) && isfinite(factor.weight) && isfinite(factor.drift) ||
+            throw(ArgumentError("factor ID, weight and drift must be valid"))
+        validate_variance(factor.variance)
+    end
+    allunique(pair.id for pair in config.pairs) || throw(ArgumentError("pair IDs must be unique"))
+    for pair in config.pairs
+        !isempty(pair.id) && all(isfinite, (pair.initial_price_1, pair.initial_price_2,
+            pair.hedge_ratio, pair.loading_1, pair.loading_2, pair.correction_1,
+            pair.correction_2, pair.residual_sigma_1, pair.residual_sigma_2,
+            pair.initial_gap, pair.initial_target)) || throw(ArgumentError("pair parameters must be finite"))
+        pair.initial_price_1 > 0 && pair.initial_price_2 > 0 && pair.hedge_ratio > 0 ||
+            throw(ArgumentError("initial asset prices and hedge_ratio must be positive"))
+        all(>=(0), (pair.correction_1, pair.correction_2, pair.residual_sigma_1, pair.residual_sigma_2)) ||
+            throw(ArgumentError("correction coefficients and residual sigmas must be nonnegative"))
+        kappa = pair.correction_1 + pair.hedge_ratio * pair.correction_2
+        kappa > 0 || throw(ArgumentError("pair $(pair.id) requires positive error correction"))
+        kappa * mesh_step <= 0.1 ||
+            throw(ArgumentError("pair $(pair.id) requires max_substep <= $(0.1 / kappa) for Euler accuracy"))
+        0 <= pair.retention_probability <= 1 || throw(ArgumentError("retention_probability must lie in [0, 1]"))
+        target = log(pair.initial_price_1) - pair.hedge_ratio * log(pair.initial_price_2) - pair.initial_gap
+        isapprox(pair.initial_target, target; atol = 1e-12, rtol = 1e-12) ||
+            throw(ArgumentError("initial_target disagrees with initial prices and initial_gap for $(pair.id)"))
+    end
+
+    # Check order probabilities and sizes before checking fees and dealer risk parameters.
+    flow = config.flow
+    0 <= flow.liquidity_probability <= 1 || throw(ArgumentError("invalid liquidity probability"))
+    0 < flow.liquidity_min_size <= flow.liquidity_max_size < Inf ||
+        throw(ArgumentError("liquidity sizes must be finite and satisfy 0 < min_size <= max_size"))
+    size_ticks = liquidity_size_ticks(flow, config.quantity_tick)
+    flow.liquidity_limit >= 0 && flow.informed_size >= 0 && flow.informed_limit >= 0 ||
+        throw(ArgumentError("invalid order size or customer inventory limit"))
+    flow.liquidity_price_distribution in (:uniform, :weighted, :market) ||
+        throw(ArgumentError("liquidity_price_distribution must be uniform, weighted, or market"))
+    flow.liquidity_volume_distribution in (:uniform, :weighted) ||
+        throw(ArgumentError("liquidity_volume_distribution must be uniform or weighted"))
+    if flow.liquidity_price_distribution === :weighted
+        validate_liquidity_weights(flow.liquidity_price_weights, config.book_depth, "liquidity_price_weights")
+    end
+    if flow.liquidity_volume_distribution === :weighted
+        validate_liquidity_weights(flow.liquidity_volume_weights, length(size_ticks), "liquidity_volume_weights")
+    end
+    flow.informed_lookahead >= 0 ||
+        throw(ArgumentError("informed lookahead must be a nonnegative number of periods"))
+    all(x -> isfinite(x) && x >= 0,
+        (flow.liquidity_fee, flow.informed_fee, config.dealer_fee, config.arbitrageur_fee)) ||
+        throw(ArgumentError("fees must be finite and nonnegative"))
+    isfinite(config.dealer_horizon) && config.dealer_horizon > 0 ||
+        throw(ArgumentError("dealer horizon must be finite and positive"))
+    for dealer in config.dealers
+        all(x -> isfinite(x) && x > 0, (dealer.gamma, dealer.k)) &&
+            isfinite(dealer.sigma) && dealer.sigma >= 0 && dealer.limit >= 0 ||
+            throw(ArgumentError("invalid dealer risk or inventory parameters"))
+    end
+
+    for (id, bankroll) in config.margin.bankrolls
+        isfinite(bankroll) && bankroll >= 0 ||
+            throw(ArgumentError("starting bankroll for $id must be finite and nonnegative"))
+    end
+    return config
+end
+
+# Read an optional array of weights without treating booleans as numbers.
+function read_liquidity_weights(flow, field)
+    weights = get(flow, field, Float64[])
+    weights isa AbstractVector && all(weight -> weight isa Real && !(weight isa Bool), weights) ||
+        throw(ArgumentError("$field must be an array of numbers"))
+    return Float64.(weights)
+end
+
+# Read a factor channel with an explicit or finite-mean benchmark initial variance.
+function load_factor(settings, jump_variance_rate::Float64)
+    omega = Float64(settings["omega"])
+    alpha = Float64(settings["alpha"])
+    beta = Float64(settings["beta"])
+    eta = Float64(settings["eta"])
+    zeta = Float64(settings["zeta"])
+    validate_variance(VarianceChannel(omega, alpha, beta, eta, zeta, 1.0))
+    initial = get(settings, "initial_variance", (omega + eta * jump_variance_rate + zeta) / (1 - alpha - beta))
+    return FactorSpec(settings["id"], settings["weight"], settings["drift"],
+        VarianceChannel(omega, alpha, beta, eta, zeta, initial))
+end
+
+# Read group or account names from TOML in their configured rank order.
+function latency_names(values, field)
+    values isa AbstractVector && all(value -> value isa AbstractString && !isempty(value), values) ||
+        throw(ArgumentError("$field must be an array of names"))
+    return Symbol[Symbol(value) for value in values]
+end
+
+# Turn the optional latency config tables into one set of settings for the run.
+function load_latency(settings)
+    settings isa AbstractDict || throw(ArgumentError("latency must be a TOML table"))
+    mode = get(settings, "mode", "fixed")  # Keep fixed ranks for older configs.
+    mode isa AbstractString || throw(ArgumentError("latency.mode must be fixed or random"))
+    seed = get(settings, "seed", nothing)  # The market supplies the default seed.
+    (isnothing(seed) || seed isa Int) || throw(ArgumentError("latency.seed must be a nonnegative integer"))
+    group_order = latency_names(get(settings, "group_order", String.(collect(DEFAULT_LATENCY_GROUPS))),
+        "latency.group_order")
+    asset_tables = get(settings, "asset_orders", [])  # Each table gives one asset's entire order.
+    asset_tables isa AbstractVector || throw(ArgumentError("use [[latency.asset_orders]] for asset overrides"))
+    asset_orders = Dict{Int,Vector{Symbol}}()
+    for table in asset_tables
+        table isa AbstractDict || throw(ArgumentError("use [[latency.asset_orders]] for asset overrides"))
+        asset = get(table, "asset", nothing)
+        asset isa Int || throw(ArgumentError("latency.asset_orders needs an integer asset index"))
+        haskey(asset_orders, asset) && throw(ArgumentError("multiple latency overrides for asset $asset"))
+        asset_orders[asset] = latency_names(get(table, "agents", nothing), "latency.asset_orders.agents")
+    end
+    return LatencySpec(Symbol(mode), group_order, asset_orders, seed)
+end
+
+# Read the TOML sections and turn them into the parameter types used by the simulator.
+function load_config(file::AbstractString)
+    settings = TOML.parsefile(file)  # Raw tables keyed by section name
+    run = settings["run"]  # Length and random seed
+    market = settings["fundamentals"]  # Ordinary market moves and aggregate jump settings
+    flow = settings["flow"]  # Customer trading settings
+    dealer = settings["dealer"]  # Default quote parameters and fees
+    margin = get(settings, "margin", Dict())  # Older configs have unrestricted funding and zero starting cash.
+    latency = load_latency(get(settings, "latency", Dict()))  # Keep the baseline ranks when omitted.
+    book = get(settings, "book", Dict())
+    book isa AbstractDict || throw(ArgumentError("book must be a TOML table"))
+    book_depth = get(book, "depth", 1)
+    book_depth isa Int || throw(ArgumentError("book.depth must be a positive integer"))
+    price_tick = get(book, "price_tick", 0.01)
+    quantity_tick = get(book, "quantity_tick", 1.0)
+    all(tick -> tick isa Real && !(tick isa Bool), (price_tick, quantity_tick)) ||
+        throw(ArgumentError("book.price_tick and book.quantity_tick must be numbers"))
+
+    get(market, "model", "") == "project_garch_ito" ||
+        throw(ArgumentError("fundamentals.model must be project_garch_ito; discrete GARCH settings require migration"))
+    rate, magnitude, scale = market["jump_rate"], market["jump_magnitude_mean"], market["jump_scale"]
+    jump_variance_rate = Float64(rate * scale^2 * (magnitude + magnitude^2))
+    factors = [load_factor(factor, jump_variance_rate) for factor in market["factors"]]
+    fundamentals = FundamentalSpec(market["initial_price"], market["log_growth"], market["max_substep"],
+        rate, market["jump_up_probability"], magnitude, scale, factors)
+    pairs = PairSpec[]
+    for pair in settings["pairs"]
+        get(pair, "residual_model", "constant") == "constant" ||
+            throw(ArgumentError("this configuration uses constant residual diffusion scales"))
+        all(price -> price isa Real && isfinite(price) && price > 0,
+            (pair["initial_price_1"], pair["initial_price_2"])) ||
+            throw(ArgumentError("initial asset prices must be finite and positive"))
+        gap = get(pair, "initial_gap", 0.0)
+        target = log(pair["initial_price_1"]) - pair["hedge_ratio"] * log(pair["initial_price_2"]) - gap
+        push!(pairs, PairSpec(pair["id"], pair["initial_price_1"], pair["initial_price_2"],
+            pair["hedge_ratio"], pair["loading_1"], pair["loading_2"], pair["correction_1"],
+            pair["correction_2"], pair["residual_sigma_1"], pair["residual_sigma_2"], gap,
+            get(pair, "initial_target", target), get(pair, "retention_probability", 0.0)))
+    end
+
+    min_size = get(flow, "liquidity_min_size", 1.0)
+    max_size = flow["liquidity_max_size"]
+    all(size -> size isa Real && !(size isa Bool), (min_size, max_size)) ||
+        throw(ArgumentError("liquidity sizes must be numbers"))
+    price_distribution = get(flow, "liquidity_price_distribution", "uniform")
+    volume_distribution = get(flow, "liquidity_volume_distribution", "uniform")
+    price_distribution isa String && volume_distribution isa String ||
+        throw(ArgumentError("liquidity distributions must be strings"))
+    flows = FlowSpec(flow["liquidity_probability"], min_size, max_size,
+        Symbol(price_distribution), read_liquidity_weights(flow, "liquidity_price_weights"),
+        Symbol(volume_distribution), read_liquidity_weights(flow, "liquidity_volume_weights"),
+        flow["liquidity_limit"], flow["liquidity_fee"], get(flow, "informed_size", typemax(Int)),
+        flow["informed_limit"], flow["informed_fee"], get(flow, "informed_lookahead", 1))
+
+    # Store starting bankrolls by the same account names that appear in the fill ledger.
+    bankrolls = Dict{Symbol,Float64}(Symbol(id) => bankroll for
+        (id, bankroll) in get(margin, "bankrolls", Dict()))
+    margin_spec = MarginSpec(get(margin, "unlimited", true), bankrolls)
+
+    # Default to the same quoting parameters on each asset. Per-asset tables may override them.
+    dealers = fill(DealerSpec(dealer["gamma"], dealer["sigma"], dealer["k"], dealer["limit"]),
+        2 * length(pairs))
+    for asset in get(settings, "dealer_overrides", [])
+        index = asset["asset"]  # Asset number whose dealer settings change
+        original = dealers[index]  # Keep these values for any fields left out.
+        dealers[index] = DealerSpec(get(asset, "gamma", original.gamma),
+            get(asset, "sigma", original.sigma), get(asset, "k", original.k),
+            get(asset, "limit", original.limit))
+    end
+
+    return validate(RunConfig(run["periods"], run["seed"], pairs, fundamentals, flows,
+        dealers, dealer["horizon"], dealer["fee"], flow["arbitrageur_fee"], margin_spec, latency,
+        book_depth, Float64(price_tick), Float64(quantity_tick)))
+end

@@ -1,0 +1,1 @@
+time,asset,incoming_side,quantity,price,buyer,seller,buyer_fee,seller_fee,buyer_inventory_before,buyer_inventory_after,seller_inventory_before,seller_inventory_after,execution_rank,taker_order_id,maker_order_id

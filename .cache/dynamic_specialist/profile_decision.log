@@ -1,0 +1,19 @@
+warm plan seconds=0.032921 bytes=5547328
+warm plan seconds=0.0183568 bytes=5547328
+warm plan seconds=0.0132484 bytes=5547328
+"dealer_positive_fill_probability:20 Base.Generator{Base.Iterators.Filter{Main.FinalProject.var\"#dealer_positive_fill_probability##2#dealer_positive_fill_probability##3\"{Int64}, Base.Iterators.Zip{Tuple{Tuple{Int64, Int64, Int64}, Tuple{Float64, Float64, Float64}}}}, Main.FinalProject.var\"#dealer_positive_fill_probability##0#dealer_positive_fill_probability##1\"}" => (11328, 177)
+"dealer_positive_fill_probability:20 Base.Iterators.Zip{Tuple{Tuple{Int64, Int64, Int64}, Tuple{Float64, Float64, Float64}}}" => (10944, 171)
+"dealer_positive_fill_probability:20 Base.Iterators.Filter{Main.FinalProject.var\"#dealer_positive_fill_probability##2#dealer_positive_fill_probability##3\"{Int64}, Base.Iterators.Zip{Tuple{Tuple{Int64, Int64, Int64}, Tuple{Float64, Float64, Float64}}}}" => (10624, 166)
+"dealer_positive_fill_probability:20 Tuple{Tuple{Int64, Int64, Int64}, Tuple{Float64, Float64, Float64}}" => (8400, 175)
+"#dealer_cumulative_fill_probability#212:50 Memory{Float64}" => (3240, 5)
+"dealer_positive_fill_probability:20 Float64" => (2912, 182)
+"dealer_positive_fill_probability:20 Main.FinalProject.var\"#dealer_positive_fill_probability##2#dealer_positive_fill_probability##3\"{Int64}" => (2848, 178)
+"#dealer_cumulative_fill_probability#212:52 Memory{Float64}" => (1992, 3)
+"#dealer_cumulative_fill_probability#212:48 Memory{Float64}" => (1328, 2)
+"#dealer_root_quotes#217:67 Main.FinalProject.DealerProblem" => (544, 1)
+"#dealer_cumulative_fill_probability#212:50 Vector{Float64}" => (160, 5)
+"#dealer_cumulative_fill_probability#212:48 Vector{Float64}" => (128, 4)
+"#dealer_queue_ahead#209:7 Base.Iterators.Filter{Main.FinalProject.var\"#visible_orders##0#visible_orders##1\"{Main.FinalProject.BookView}, Tuple{Main.FinalProject.PublicOrder}}" => (112, 1)
+"#dealer_cumulative_fill_probability#212:42 NTuple{5, Float64}" => (48, 1)
+"#dealer_cumulative_fill_probability#212:52 Vector{Float64}" => (32, 1)
+"#dealer_root_quotes#217:67 Float64" => (32, 2)

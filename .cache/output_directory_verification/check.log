@@ -1,0 +1,6 @@
+Test Summary:                               | Pass  Total  Time
+Existing output roots create missing groups |   32     32  3.2s
+Wrote the sensitivity summary and case configs to C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\.cache\jl_S5RMKl\missing_sensitivity_parent\outputs\sweep-ABczgn
+Wrote the sensitivity summary and case configs to C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\.cache\jl_S5RMKl\missing_sensitivity_parent\outputs\sweep-3q5CZJ
+Test Summary:                                              | Pass  Total  Time
+Sensitivity creates missing parents and unique run folders |   14     14  2.5s

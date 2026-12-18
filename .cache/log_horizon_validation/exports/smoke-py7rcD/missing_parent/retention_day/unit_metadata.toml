@@ -1,0 +1,65 @@
+convention = "Per-tick anchored GARCH-Ito recursion; alpha, beta and eta unchanged. Horizon-scaled instantaneous rates are not integrated-variance forecasts."
+elapsed_seconds = 180.0
+elapsed_ticks = 3
+parameter_horizon_seconds = 3.1536e7
+parameter_horizon_ticks = 525600.0
+physical_tick_specified = true
+regular_substep_seconds = 3.0
+regular_substep_ticks = 0.05
+reporting_horizon_label = "1440 ticks (1 day)"
+reporting_horizon_seconds = 86400.0
+reporting_horizon_ticks = 1440.0
+requested_max_substep_ticks = 0.05
+resolved_parameter_horizon_ticks = 1.0
+tick_duration_seconds = 60.0
+
+[[fields]]
+field = "log_growth"
+normalization = "divide by parameter_horizon_ticks"
+scope = "market"
+source_units = "log-return per horizon"
+[[fields]]
+field = "jump_rate"
+normalization = "divide by parameter_horizon_ticks"
+scope = "market"
+source_units = "events per horizon"
+[[fields]]
+field = "drift"
+normalization = "divide by parameter_horizon_ticks"
+scope = "factor"
+source_units = "log-return per horizon"
+[[fields]]
+field = "omega"
+normalization = "divide by parameter_horizon_ticks"
+scope = "factor"
+source_units = "log variance per horizon"
+[[fields]]
+field = "zeta"
+normalization = "divide by parameter_horizon_ticks"
+scope = "factor"
+source_units = "log variance per horizon"
+[[fields]]
+field = "initial_variance"
+normalization = "divide by parameter_horizon_ticks"
+scope = "factor"
+source_units = "log variance per horizon"
+[[fields]]
+field = "correction_1"
+normalization = "divide by parameter_horizon_ticks"
+scope = "pair"
+source_units = "inverse horizon"
+[[fields]]
+field = "correction_2"
+normalization = "divide by parameter_horizon_ticks"
+scope = "pair"
+source_units = "inverse horizon"
+[[fields]]
+field = "residual_sigma_1"
+normalization = "divide by sqrt(parameter_horizon_ticks)"
+scope = "pair"
+source_units = "log-return per sqrt(horizon)"
+[[fields]]
+field = "residual_sigma_2"
+normalization = "divide by sqrt(parameter_horizon_ticks)"
+scope = "pair"
+source_units = "log-return per sqrt(horizon)"

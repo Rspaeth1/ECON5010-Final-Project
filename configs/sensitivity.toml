@@ -1,0 +1,14 @@
+# Dimensional sweep values use the base config's raw 525600-tick source horizon.
+# Rebase these axes when changing the input horizon; reporting-only changes need no rebase.
+# Run every combination below. Settings omitted here come from the base config.
+# The seed stays at the base value unless run.seed is itself varied.
+
+[[sweep]]
+parameter = "dealer.gamma"
+start = 0.04
+stop = 0.08
+step = 0.02
+
+[[sweep]]
+parameter = "pairs.1.correction_1"  # The 1 selects the first pair in the base config.
+values = [10512.0, 31536.0]

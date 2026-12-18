@@ -1,0 +1,118 @@
+# ECON 5010 Final Project
+
+A Julia market simulation with a reference-price DGP, a persistent virtual exchange, and frozen-information agent plans. The arbitrageur participates with capacity but its policy remains inactive.
+
+## Run
+
+```powershell
+julia final_project.jl
+julia final_project.jl configs/single_pair.toml outputs/single_pair
+julia --project=. test/runtests.jl
+```
+
+Use Julia 1.12. `include("final_project.jl")` also runs from the Julia REPL/VS Code. Local source loading needs no `Pkg.add("FinalProject")`: use `include("src/main/FinalProject.jl"); using .FinalProject`. Restore plotting dependencies once on a fresh installation with `julia --project=. -e 'using Pkg; Pkg.instantiate()'`. Restart an existing Julia session after the changed type definitions.
+
+## Responsibilities
+
+- `src/virtual_exchange/`: canonical grids/book storage, admission/matching/lifetimes, deterministic accounting, fixed-message execution, latency rank assignment.
+- `src/agents/`: permitted policy interface, shared feasible actions/reconciliation, and each implemented policy.
+- `src/main/`: configuration/units, compact flow and reference-data preparation, public-tick runtime, metrics and serialization.
+- `src/price_series_generation/`: primitive DGP draws, provenance, reference equations and variance mathematics.
+
+See [exchange rules](docs/exchange.md), [agent interfaces](docs/agents.md), [dynamic specialist mathematics](docs/specialist_model.md), [runtime/data contracts](docs/runtime.md), [DGP/horizon units](docs/model.md), and [specialist verification](docs/specialist_verification.md). The arbitrageur policy remains deferred.
+
+## Current configuration and migration
+
+The user's current baseline is **43200 ticks, three factors, two pairs**, with `max_substep=0.016667` (actual regular spacing 1/60 tick) and random latency. These run/DGP settings are preserved. Numerical substeps do not add agent decisions or evolve physical time between latency ranks. The dynamic policy is substantially more expensive than the legacy rule; benchmark a shorter run before a long experiment.
+
+| Setting | Default/meaning |
+| --- | --- |
+| `dealer.quote_quantity` | 10 physical units of desired **total outstanding** quantity per side |
+| `dealer.limit` | 200 physical units of absolute inventory on the dealer's asset |
+| `dealer.policy`, `dealer.horizon` | `"dynamic"`, 10 integer public ticks; `"legacy_as"` is an explicit comparison only |
+| `dealer.model.capital_coefficient` | .10; fixed risk capital = coefficient × effective physical inventory limit × configured initial own price |
+| `dealer.model.utility_epsilon`, `minimum_fill_probability` | .10 extended-log threshold, .01 cumulative H-tick fill threshold |
+| Dealer numerical grids | Wealth31, price21, quotes9 per side, gap5, innovations5; starting resolutions, not a convergence claim |
+| `flow.informed_limit` | 200 physical units per asset; total gross capacity is `2N * effective_limit` |
+| `flow.arbitrageur_limit` | 200 physical units per asset; policy remains inactive |
+| `flow.liquidity_limit` | `"unlimited"`; a finite nonnegative bound is optional |
+| `flow.informed_enabled` | `true`; false disables event entries while retaining target-zero liquidation |
+| `flow.informed_lookahead` | 1 public tick, locating the first qualifying nonzero event anywhere inside the window |
+| `flow.liquidity_probability` | 1 arrival probability per asset/public tick |
+| `flow.liquidity_buy_probability`, `liquidity_tolerance_mean` | .5 direction probability, .001 mean exponential log-price concession |
+| Liquidity size | Uniform over quantity ticks in the physical range 1–3; weighted volumes remain configurable |
+| `book.price_tick`, `book.quantity_tick` | 0.01 currency units and 1 physical asset unit |
+| Exchange fees | Maker 0.0005, taker 0.001, using full-precision notional fees and realized per-fill roles |
+| `margin.unlimited` | `true`; false is rejected because funded-mode development is deferred |
+| Latency | Fixed mode uses dealer/liquidity/informed/arbitrageur group order; `mode="random"` draws a fresh uniform per-asset permutation at the start of every public tick; explicit per-asset overrides remain fixed |
+
+`book.depth`, old liquidity price-distribution/price-weight settings, and `flow.informed_size` are retired. Dealers select one new bid/ask, while favorable retained orders can occupy other prices subject to the fill-probability cancellation rule. Liquidity now submits price-sensitive, explicitly marketable TICK limits. Informed event entries retain their DATE-limit strategy. Taking limit remainders stay pending for the public tick; only surviving GTC/future-DATE quantities become passive at tick end with fresh resting priority. TICK/current-DATE expire first; custom IOC never converts. IOC retains the project's next-asset-latency-step meaning.
+
+Dealers now filter noisy own-price observations and use only their paired asset's public BBO midpoint. They do not receive true current references or realized volatility. The .002/.0005 noise defaults and all new preference/numerical defaults are demonstration choices. `gamma`, `sigma`, and `k` affect only `legacy_as`. Dynamic beliefs require fixed cointegration intercepts; the retention example explicitly selects the legacy comparison while preserving the DGP's retention support.
+
+All ordinary plans use a common beginning-of-tick cutoff and are materialized before execution. Actual arrivals can reject stale infeasible requests without resizing/replanning. Outstanding orders, pending markets, priority and reservations persist until fills, amendments or their specified expiry.
+
+In random mode, ranks are drawn at logical latency zero before any ordinary tick plans execute, including tick zero after bootstrap. A dedicated latency RNG advances across ticks and is reproducible from `latency.seed` or the flow's latency seed. Random rank changes do not reprioritize previously accepted orders or change price/flow draws. `data/latency_ranks.csv` records `time,asset,rank,agent,group` for each public tick in either mode. Lightweight collection retains the RNG/current schedule but omits rank history.
+
+## Input and reporting horizons
+
+The current examples preserve the completed unit migration and its prior numerical DGP scale. This is not annual volatility calibration. For annual-input coefficients with daily reports:
+
+```toml
+[time]
+tick_duration_seconds = 60.0
+parameter_horizon_ticks = 525600.0
+reporting_horizon_ticks = 1440.0
+```
+
+Changing only the reporting horizon leaves generated prices and trading unchanged. To re-express source coefficients themselves:
+
+```julia
+using TOML
+settings = TOML.parsefile("configs/baseline.toml")
+daily_inputs = rebase_settings(settings, 1440.0)
+config = load_config(daily_inputs)
+```
+
+The pure helper preserves the effective reporting horizon and source object. Changing the input horizon without converting dimensional values changes the model. Only the listed DGP fields normalize at loading; legacy dealer currency sigma and all agent horizons remain per public tick. The [exact mapping and normalized GARCH–Ito convention](docs/model.md#configurable-source-and-reporting-horizons) remain authoritative. Missing time metadata defaults both horizons to one and physical duration to unspecified.
+
+## Prepared transitions and reusable data
+
+```julia
+config = load_config("configs/baseline.toml")
+reference = prepare_reference_data(config)  # reference_data/, separate from experiment output
+flow = draw_trading_inputs(config)
+state = prepare_run(config, reference.dataset.path, flow)
+transition = step!(state)
+result = simulate(state)  # continue the same state, preserving live orders and caches
+```
+
+Use `collection=:light` in `prepare_run`/`simulate` for repeated rollouts without research histories or fill-ledger retention. Full collection remains the export default. Fine drivers and full traces are explicit replay/refinement/diagnostic modes, not runtime requirements. For a different flow realization on the same compatible reference path, use `draw_trading_inputs(config; seed=UInt64(99))`.
+
+## Sensitivity analysis
+
+```powershell
+julia scripts/run_sensitivity.jl configs/baseline.toml configs/sensitivity.toml outputs/sensitivity
+```
+
+Each `[[sweep]]` gives a parameter and either `values` or `start/stop/step`. Axes use raw source units: correction values `[10512.0,31536.0]` at the 525600-tick input horizon resolve to `[0.02,0.06]` per tick. Rebase dimensional axes too when rebasing inputs; reporting-only changes need no axis conversion. Compatible agent/exchange cases reuse cached DGP data. Every case saves source/resolved configs, unit metadata and separate flow provenance; sweep metrics use the same indicative-close validity convention as ordinary reporting.
+
+## Outputs
+
+Missing run, `data/`, and `figures/` directories are created. CSVs go in `data/`, PNGs in `figures/`; source `config.toml`, reloadable per-tick `resolved_config.toml`, unit/flow metadata, environment TOMLs and `summary.txt` stay in the run root. Historical results are not rewritten.
+
+Executable BBO prices/quantities/availability remain distinct from positive indicative closes. Empty executable sides remain missing; plots preserve gaps. Existing price, spread and inventory panels identify the series used. Terminal orders and commitments are exported without forced cancellation or invented terminal fills.
+
+Unsuffixed DGP variance-rate columns remain per tick. `_per_horizon` columns and rate/decomposition plots use the selected reporting horizon; standard deviations use its square root. Actual tick IV, conditional next-tick IV, C/B/Q, jumps and levels keep their original units. Scaled instantaneous rates are not forecasts of future integrated variance.
+
+Substep CSVs/traces are disabled by default. Enable `output.write_substep_csv=true` only for inspection; normal simulation/strategies never read CSVs or require the full fine trace. `output.plot_max_points=5000` affects display sampling only; zero plots all available points.
+
+Two additional summary PNGs are written with normal runs: `figures/agent_performance.png` (six agent panels) and `figures/asset_performance.png` (two asset panels). To add just these figures to an existing exported run without repeating its simulation:
+
+```powershell
+julia --project=. scripts/add_performance_figures.jl outputs/garch_ito_baseline
+```
+
+Agent P&L includes fees and unrealized inventory marked to reference midpoints. Sharpe is mean tick P&L change divided by its sample standard deviation, with risk-free rate zero and no annualization. Drawdown uses cumulative P&L; percentages require a positive running P&L peak, and the absolute drawdown is also shown. Final inventory and average signed holdings divided by the inventory limit are displayed per asset. Unlimited/zero limits and undefined risk metrics display N/A. Trade counts count each individual fill involving the agent; the venue is not an agent. Asset summaries use valid two-sided public BBOs, show observation counts, and omit missing quotes rather than substitute indicative prices. Exact definitions are in [runtime/reporting](docs/runtime.md#additional-performance-reporting).
+
+New researcher-only tables include `dealer_decisions.csv`, `dealer_order_retention.csv`, `informed_decisions.csv`, `informed_orders.csv` and `informed_pnl_decomposition.csv`. Set `dealer.model.diagnostic_interval=0` to disable sampled dealer records. No diagnostic table is a strategy input. See the [requirement audit and measured runtime/convergence results](docs/specialist_verification.md), and run `scripts/benchmark_specialist.jl` / `scripts/check_specialist_numerics.jl` before a long refined-grid experiment.

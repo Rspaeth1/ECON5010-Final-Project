@@ -1,0 +1,12 @@
+ECON 5010 market simulation
+
+Julia 1.12.7
+Random seed 5010
+The complete experiment configuration is in config.toml.
+
+Baseline market without arbitrageur activity
+Total fills = 572
+Venue fees at the last close = 8.58
+
+The diagnostics compare closing midpoints and spreads to simulated reference values.
+Inventory variation and capacity hits can be read alongside these errors.

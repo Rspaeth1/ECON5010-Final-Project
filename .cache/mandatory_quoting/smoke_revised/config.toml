@@ -1,0 +1,137 @@
+[exchange]
+taker_fee_rate = 0.001
+maker_fee_rate = 0.0005
+
+[time]
+reporting_horizon_ticks = 525600.0
+parameter_horizon_ticks = 525600.0
+tick_duration_seconds = 60.0
+
+[output]
+plot_max_points = 5000
+write_substep_csv = false
+
+[latency]
+group_order = ["dealer", "liquidity", "informed", "arbitrageur"]
+mode = "random"
+
+[flow]
+liquidity_probability = 1.0
+liquidity_volume_distribution = "uniform"
+informed_lookahead = 1
+liquidity_min_size = 1
+liquidity_tolerance_mean = 0.001
+informed_limit = 200
+arbitrageur_limit = 200.0
+liquidity_limit = "unlimited"
+liquidity_max_size = 3
+informed_enabled = true
+liquidity_buy_probability = 0.5
+
+[dealer]
+sigma = 0.8
+policy = "dynamic"
+quote_quantity = 10.0
+k = 1.35
+gamma = 0.06
+horizon = 10.0
+limit = 200
+
+    [dealer.model]
+    quote_nodes = 9
+    cache_entries = 32
+    minimum_fill_probability = 0.01
+    price_nodes = 21
+    gap_half_width = 0.02
+    specialist_noise_std = 0.002
+    distance_nodes = 81
+    inventory_block_ticks = 10
+    wealth_nodes = 31
+    capital_coefficient = 0.1
+    quote_range_multiple = 4.0
+    solver = "cached"
+    information_precision = 0.0
+    utility_epsilon = 0.1
+    integrated_noise_std = 0.0005
+    gap_nodes = 5
+    price_half_width = 0.03
+    diagnostic_interval = 100
+    scenario_count = 5
+
+[book]
+price_tick = 0.01
+quantity_tick = 1.0
+
+[run]
+seed = 5010
+periods = 8
+
+[fundamentals]
+max_substep = 0.016667
+jump_rate = 36.0
+model = "project_garch_ito"
+initial_price = 100.0
+log_growth = 0.0769
+jump_up_probability = 0.5
+jump_magnitude_mean = 10.0
+jump_scale = 0.01
+
+    [[fundamentals.factors]]
+    weight = 1.0
+    omega = 0.21023999999999998
+    alpha = 0.05
+    id = "common_1"
+    drift = 0.0
+    zeta = 0.052559999999999996
+    eta = 0.01
+    beta = 0.9
+    [[fundamentals.factors]]
+    weight = 0.5
+    omega = 0.10511999999999999
+    alpha = 0.05
+    id = "common_2"
+    drift = 0.0
+    zeta = 0.026279999999999998
+    eta = 0.005
+    beta = 0.9
+    [[fundamentals.factors]]
+    weight = 0.5
+    omega = 0.42047999999999996
+    alpha = 0.05
+    id = "common_3"
+    drift = 0.0
+    zeta = 0.036792000000000005
+    eta = 0.02
+    beta = 0.9
+
+[[pairs]]
+retention_probability = 0.0
+correction_1 = 21024.0
+correction_2 = 21024.0
+initial_gap = 0.0
+initial_price_1 = 100.0
+hedge_ratio = 1.0
+id = "pair_a"
+loading_1 = 1.0
+residual_model = "constant"
+initial_price_2 = 105.0
+residual_sigma_1 = 1.0874741376235115
+residual_sigma_2 = 1.0874741376235115
+loading_2 = 0.8
+[[pairs]]
+retention_probability = 0.0
+correction_1 = 31536.0
+correction_2 = 21024.0
+initial_gap = 0.0
+initial_price_1 = 115.0
+hedge_ratio = 1.5
+id = "pair_b"
+loading_1 = 0.9
+residual_model = "constant"
+initial_price_2 = 92.0
+residual_sigma_1 = 1.4499655168313486
+residual_sigma_2 = 1.0874741376235115
+loading_2 = 0.5
+
+[margin]
+unlimited = true

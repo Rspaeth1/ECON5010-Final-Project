@@ -1,0 +1,7 @@
+Exported and checked baseline_day
+Exported and checked baseline_year
+Exported and checked single_pair_day
+Exported and checked retention_day
+Test Summary:                          | Pass  Total   Time
+Real CSV, figure, and metadata exports | 7148   7148  17.6s
+Smoke artifacts: C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\.cache\log_horizon_validation\exports\smoke-O6oFnu

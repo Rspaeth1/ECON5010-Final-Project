@@ -1,0 +1,8 @@
+account,limit,buy_commitment_1,buy_commitment_2,sell_commitment_1,sell_commitment_2
+dealer_1,200.0,10.0,0.0,8.0,0.0
+dealer_2,200.0,0.0,10.0,0.0,8.0
+liquidity_1,unlimited,0.0,0.0,0.0,0.0
+liquidity_2,unlimited,0.0,0.0,0.0,0.0
+informed,200.0,0.0,0.0,0.0,0.0
+arbitrageur,200.0,0.0,0.0,0.0,0.0
+venue,unlimited,0.0,0.0,0.0,0.0

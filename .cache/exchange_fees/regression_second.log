@@ -1,0 +1,390 @@
+Cash funding and short collateral: Test Failed at C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\execution.jl:33
+  Expression: admission.ticks == 1
+   Evaluated: 0 == 1
+
+Stacktrace:
+ [1] top-level scope
+   @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\execution.jl:20
+ [2] macro expansion
+   @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:1777 [inlined]
+ [3] macro expansion
+   @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\execution.jl:33 [inlined]
+ [4] macro expansion
+   @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:680 [inlined]
+Cash funding and short collateral: Test Failed at C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\execution.jl:38
+  Expression: submit_order!(market, customer, 1, order, book) == 1
+   Evaluated: 0.0 == 1
+
+Stacktrace:
+ [1] top-level scope
+   @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\execution.jl:20
+ [2] macro expansion
+   @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:1777 [inlined]
+ [3] macro expansion
+   @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\execution.jl:38 [inlined]
+ [4] macro expansion
+   @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:680 [inlined]
+Cash funding and short collateral: Test Failed at C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\execution.jl:39
+  Expression: ≈(customer.cash, 0.0, atol = 1.0e-12)
+   Evaluated: 100.1 ≈ 0.0 (atol=1.0e-12)
+
+Stacktrace:
+ [1] top-level scope
+   @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\execution.jl:20
+ [2] macro expansion
+   @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:1777 [inlined]
+ [3] macro expansion
+   @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\execution.jl:39 [inlined]
+ [4] macro expansion
+   @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:680 [inlined]
+Cash funding and short collateral: Test Failed at C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\execution.jl:40
+  Expression: dealer.short_collateral[1] ≈ 2ask
+   Evaluated: 0.0 ≈ 200.0
+
+Stacktrace:
+ [1] top-level scope
+   @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\execution.jl:20
+ [2] macro expansion
+   @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:1777 [inlined]
+ [3] macro expansion
+   @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\execution.jl:40 [inlined]
+ [4] macro expansion
+   @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:680 [inlined]
+Cash funding and short collateral: Test Failed at C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\execution.jl:41
+  Expression: dealer.open_asks[1] == (only(book.asks)).quantity == 1
+   Evaluated: 2 == 2 == 1
+
+Stacktrace:
+ [1] top-level scope
+   @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\execution.jl:20
+ [2] macro expansion
+   @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:1777 [inlined]
+ [3] macro expansion
+   @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\execution.jl:41 [inlined]
+ [4] macro expansion
+   @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:680 [inlined]
+Liquidity requests respect the live account: Error During Test at C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\simulation.jl:335
+  Test threw exception
+  Expression: (agent_order(trader, FinalProject.agent_context(context, trader), 1)).signed_quantity == 1.0
+  FieldError: type Nothing has no field `signed_quantity`; Nothing has no fields at all.
+  Stacktrace:
+   [1] getproperty(x::Nothing, f::Symbol)
+     @ Base .\Base_compiler.jl:54
+   [2] top-level scope
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\simulation.jl:322
+   [3] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:1777 [inlined]
+   [4] macro expansion
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\simulation.jl:335 [inlined]
+   [5] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:677 [inlined]
+IV moment check mean=1.8412636568885646e-5 analytic=1.8400000000000027e-5 standard_error=5.500834982071152e-8
+Coupled mean absolute market errors coarse=1.8590601241306182e-5 medium=1.1074784787957389e-5
+Rounded fees preserve fill boundaries and firm reservations: Test Failed at C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\fees.jl:60
+  Expression: post_limit_order!(book, market, maker, -4, 13.37, 0) == -4
+   Evaluated: -3.0 == -4
+
+Stacktrace:
+ [1] top-level scope
+   @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\fees.jl:43
+ [2] macro expansion
+   @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:1777 [inlined]
+ [3] macro expansion
+   @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\fees.jl:60 [inlined]
+ [4] macro expansion
+   @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:680 [inlined]
+Rounded fees preserve fill boundaries and firm reservations: Test Failed at C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\fees.jl:61
+  Expression: maker.resting_cash ≈ 53.5
+   Evaluated: 40.13 ≈ 53.5
+
+Stacktrace:
+ [1] top-level scope
+   @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\fees.jl:43
+ [2] macro expansion
+   @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:1777 [inlined]
+ [3] macro expansion
+   @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\fees.jl:61 [inlined]
+ [4] macro expansion
+   @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:680 [inlined]
+Rounded fees preserve fill boundaries and firm reservations: Test Failed at C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\fees.jl:63
+  Expression: maker.resting_cash ≈ 13.37
+   Evaluated: 0.0 ≈ 13.37
+
+Stacktrace:
+ [1] top-level scope
+   @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\fees.jl:43
+ [2] macro expansion
+   @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:1777 [inlined]
+ [3] macro expansion
+   @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\fees.jl:63 [inlined]
+ [4] macro expansion
+   @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:680 [inlined]
+Rounded fees preserve fill boundaries and firm reservations: Error During Test at C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\fees.jl:64
+  Test threw exception
+  Expression: (only(book.asks)).reserved_cash ≈ 13.37
+  ArgumentError: Collection is empty, must contain exactly 1 element
+  Stacktrace:
+   [1] _only
+     @ .\iterators.jl:1556 [inlined]
+   [2] only(x::Vector{FinalProject.RestingOrder})
+     @ Base.Iterators .\iterators.jl:1551
+   [3] top-level scope
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\fees.jl:43
+   [4] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:1777 [inlined]
+   [5] macro expansion
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\fees.jl:64 [inlined]
+   [6] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:677 [inlined]
+Rounded fees preserve fill boundaries and firm reservations: Test Failed at C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\fees.jl:65
+  Expression: maker.cash ≈ sum(maker.short_collateral) + maker.resting_cash
+   Evaluated: 93.59 ≈ 80.22
+
+Stacktrace:
+ [1] top-level scope
+   @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\fees.jl:43
+ [2] macro expansion
+   @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:1777 [inlined]
+ [3] macro expansion
+   @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\fees.jl:65 [inlined]
+ [4] macro expansion
+   @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:680 [inlined]
+Rounded fees preserve fill boundaries and firm reservations: Test Failed at C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\fees.jl:67
+  Expression: submit_order!(market, taker, 2, MarketOrder(1), book) == 1
+   Evaluated: 0.0 == 1
+
+Stacktrace:
+ [1] top-level scope
+   @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\fees.jl:43
+ [2] macro expansion
+   @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:1777 [inlined]
+ [3] macro expansion
+   @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\fees.jl:67 [inlined]
+ [4] macro expansion
+   @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:680 [inlined]
+Rounded fees preserve fill boundaries and firm reservations: Test Failed at C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\fees.jl:68
+  Expression: maker.inventory == [-4] && maker.resting_cash == 0
+
+Stacktrace:
+ [1] top-level scope
+   @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\fees.jl:43
+ [2] macro expansion
+   @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:1777 [inlined]
+ [3] macro expansion
+   @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\fees.jl:68 [inlined]
+ [4] macro expansion
+   @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:680 [inlined]
+Rounded fees preserve fill boundaries and firm reservations: Error During Test at C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\fees.jl:69
+  Test threw exception
+  Expression: [fill.seller_fee for fill = market.fills] ≈ [0.02, 0.0]
+  DimensionMismatch: a has size (1,), b has size (2,), mismatch at dim 1
+  Stacktrace:
+    [1] throw_promote_shape_mismatch(a::Tuple{Base.OneTo{Int64}}, b::Tuple{Base.OneTo{Int64}}, i::Int64)
+      @ Base .\indices.jl:135
+    [2] promote_shape
+      @ .\indices.jl:196 [inlined]
+    [3] promote_shape
+      @ .\indices.jl:188 [inlined]
+    [4] -(A::Vector{Float64}, B::Vector{Float64})
+      @ Base .\arraymath.jl:7
+    [5] isapprox(x::Vector{Float64}, y::Vector{Float64}; atol::Int64, rtol::Float64, nans::Bool, norm::typeof(LinearAlgebra.norm))
+      @ LinearAlgebra C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\LinearAlgebra\src\generic.jl:1985
+    [6] isapprox(x::Vector{Float64}, y::Vector{Float64})
+      @ LinearAlgebra C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\LinearAlgebra\src\generic.jl:1981
+    [7] eval_test(evaluated::Expr, quoted::Expr, source::LineNumberNode, negate::Bool)
+      @ Test C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:363
+    [8] top-level scope
+      @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\fees.jl:43
+    [9] macro expansion
+      @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:1777 [inlined]
+   [10] macro expansion
+      @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\fees.jl:69 [inlined]
+   [11] macro expansion
+      @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:677 [inlined]
+Rounded fees preserve fill boundaries and firm reservations: Test Failed at C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\fees.jl:70
+  Expression: maker.cash ≈ sum(maker.short_collateral)
+   Evaluated: 93.59 ≈ 80.22
+
+Stacktrace:
+ [1] top-level scope
+   @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\fees.jl:43
+ [2] macro expansion
+   @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:1777 [inlined]
+ [3] macro expansion
+   @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\fees.jl:70 [inlined]
+ [4] macro expansion
+   @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:680 [inlined]
+Fee-aware funding and alternative ticks: Error During Test at C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\fees.jl:83
+  Test threw exception
+  Expression: order.signed_quantity == 1
+  FieldError: type Nothing has no field `signed_quantity`; Nothing has no fields at all.
+  Stacktrace:
+   [1] getproperty(x::Nothing, f::Symbol)
+     @ Base .\Base_compiler.jl:54
+   [2] top-level scope
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\fees.jl:74
+   [3] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:1777 [inlined]
+   [4] macro expansion
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\fees.jl:83 [inlined]
+   [5] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:677 [inlined]
+Fee-aware funding and alternative ticks: Error During Test at C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\fees.jl:84
+  Test threw exception
+  Expression: submit_order!(market, taker, 1, order, book) == 1
+  MethodError: no method matching submit_order!(::Market, ::Account, ::Int64, ::Nothing, ::OrderBook{Vector{FinalProject.RestingOrder}, Vector{FinalProject.RestingOrder}})
+  The function `submit_order!` exists, but no method is defined for this combination of argument types.
+  
+  Closest candidates are:
+    submit_order!(::Market, ::Account, ::Int64, !Matched::LimitOrder, ::OrderBook{Vector{FinalProject.RestingOrder}, Vector{FinalProject.RestingOrder}}; ioc)
+     @ FinalProject C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\src\matching_engine.jl:143
+    submit_order!(::Market, ::Account, ::Int64, !Matched::MarketOrder, ::OrderBook{Vector{FinalProject.RestingOrder}, Vector{FinalProject.RestingOrder}})
+     @ FinalProject C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\src\matching_engine.jl:135
+    submit_order!(::Market, ::Account, ::Int64, !Matched::ReplaceOrders, ::OrderBook{Vector{FinalProject.RestingOrder}, Vector{FinalProject.RestingOrder}})
+     @ FinalProject C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\src\execution.jl:50
+  
+  Stacktrace:
+   [1] top-level scope
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\fees.jl:74
+   [2] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:1777 [inlined]
+   [3] macro expansion
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\fees.jl:84 [inlined]
+   [4] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:677 [inlined]
+Fee-aware funding and alternative ticks: Test Failed at C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\fees.jl:85
+  Expression: abs(taker.cash) < 1.0e-10
+   Evaluated: 100.1 < 1.0e-10
+
+Stacktrace:
+ [1] top-level scope
+   @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\fees.jl:74
+ [2] macro expansion
+   @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:1777 [inlined]
+ [3] macro expansion
+   @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\fees.jl:85 [inlined]
+ [4] macro expansion
+   @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:680 [inlined]
+Generic forecasts agree with actual fees and balances: Error During Test at C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\fees.jl:107
+  Test threw exception
+  Expression: submit_order!(market, taker, 1, order, book) == quantity_units(taker, forecast.ticks)
+  UndefVarError: `quantity_units` not defined in `Main`
+  Suggestion: check for spelling errors or missing imports.
+  Stacktrace:
+   [1] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:677 [inlined]
+   [2] macro expansion
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\fees.jl:107 [inlined]
+   [3] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:1777 [inlined]
+   [4] top-level scope
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\fees.jl:94
+Generic forecasts agree with actual fees and balances: Error During Test at C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\fees.jl:107
+  Test threw exception
+  Expression: submit_order!(market, taker, 1, order, book) == quantity_units(taker, forecast.ticks)
+  UndefVarError: `quantity_units` not defined in `Main`
+  Suggestion: check for spelling errors or missing imports.
+  Stacktrace:
+   [1] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:677 [inlined]
+   [2] macro expansion
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\fees.jl:107 [inlined]
+   [3] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:1777 [inlined]
+   [4] top-level scope
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\fees.jl:94
+Generic forecasts agree with actual fees and balances: Error During Test at C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\fees.jl:107
+  Test threw exception
+  Expression: submit_order!(market, taker, 1, order, book) == quantity_units(taker, forecast.ticks)
+  UndefVarError: `quantity_units` not defined in `Main`
+  Suggestion: check for spelling errors or missing imports.
+  Stacktrace:
+   [1] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:677 [inlined]
+   [2] macro expansion
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\fees.jl:107 [inlined]
+   [3] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:1777 [inlined]
+   [4] top-level scope
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\fees.jl:94
+Generic forecasts agree with actual fees and balances: Error During Test at C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\fees.jl:107
+  Test threw exception
+  Expression: submit_order!(market, taker, 1, order, book) == quantity_units(taker, forecast.ticks)
+  UndefVarError: `quantity_units` not defined in `Main`
+  Suggestion: check for spelling errors or missing imports.
+  Stacktrace:
+   [1] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:677 [inlined]
+   [2] macro expansion
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\fees.jl:107 [inlined]
+   [3] macro expansion
+     @ C:\Users\rjsyo\.julia\juliaup\julia-1.12.7+0.x64.w64.mingw32\share\julia\stdlib\v1.12\Test\src\Test.jl:1777 [inlined]
+   [4] top-level scope
+     @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\fees.jl:94
+Test Summary:                                                              |  Pass  Fail  Error  Total   Time
+Exchange and simulation regressions                                        | 67428    13      9  67450  34.6s
+  Cash funding and short collateral                                        |    21     5            26   2.7s
+  Each order uses cash available at submission                             |    14                  14   0.0s
+  Specialist quoting and fill settlement                                   |    34                  34   0.5s
+  Invalid orders preserve previous fills                                   |    25                  25   0.1s
+  Round-trip prices                                                        |    12                  12   0.0s
+  Displayed price levels and liquidity sampling                            |    17                  17   0.4s
+  Only submitted orders provide liquidity                                  |    25                  25   0.2s
+  Best resting price across the ladder                                     |    22                  22   0.2s
+  Partial market fills on different books                                  |    12                  12   0.1s
+  Market and limit orders trade independently                              |    14                  14   0.0s
+  Market orders take one resting price                                     |    20                  20   0.1s
+  Limit orders trade and then rest their remainder                         |    13                  13   0.0s
+  Limit prices and partial IOC fills                                       |    12                  12   0.0s
+  FIFO at the same price                                                   |     8                   8   0.0s
+  Crossing replacement limits                                              |     6                   6   0.0s
+  Dealer replacement can take resting liquidity                            |     6                   6   0.4s
+  Dealer replacement resets queue priority                                 |     7                   7   0.0s
+  Managed dealer depth and capacity                                        |    15                  15   0.4s
+  Resting bids and asks reserve capacity separately                        |    22                  22   0.1s
+  Position limits of makers and takers                                     |    11                  11   0.0s
+  Funding preview                                                          |    13                  13   0.1s
+  Market orders skip their own orders within one price level               |    13                  13   0.1s
+  Limit orders skip their own orders across prices                         |    12                  12   0.1s
+  Round both order sides to the configured grids                           |    24                  24   0.1s
+  Agent book views exclude their own orders                                |    21                  21   0.4s
+  Strategies avoid overlapping own quotes                                  |    10                  10   0.2s
+  Ranked turns can add a passive policy                                    |     5                   5   6.9s
+  Orders on different assets report independent fills                      |     3                   3   0.3s
+  All policy callbacks receive owner-filtered books                        |     7                   7   0.4s
+  Per-asset latency                                                        |    14                  14   1.3s
+  Resting quotes across dealer turns                                       |     7                   7   0.5s
+  Liquidity price and volume draws                                         |    26                  26   1.6s
+  Liquidity requests respect the live account                              |     5            1      6   0.8s
+  Starting bankrolls                                                       |    10                  10   0.3s
+  Market replay and observation boundary                                   |    23                  23   0.4s
+  Input dimensions fail before execution                                   |     4                   4   0.1s
+  Order forecasts use local balances and resting quantities                |    27                  27   0.5s
+  Informed entry and shock-date exit                                       |    30                  30   0.8s
+  Valuation after a partial exit                                           |    14                  14   0.0s
+  Rolling generation retains only public states by default                 |   115                 115   0.2s
+  Equation-by-equation DGP audit                                           |  1138                1138   0.5s
+  Numerical coefficients and interval conventions                          |    21                  21   0.2s
+  Nonzero market drift forces a nonzero spread gap                         |     5                   5   0.0s
+  Variance channel algebra and validation                                  |    22                  22   0.9s
+  Cumulative Brownian variance driver                                      |     4                   4   0.1s
+  Signed events, individual squared marks and retention                    |    67                  67   0.1s
+  Pair identities and deterministic error correction                       |     9                   9   0.1s
+  Named stream replay and isolation                                        |    17                  17   0.4s
+  Conditional IV moments and coupled refinement                            |     5                   5   0.8s
+  Informed window skips past and zero-mark events                          |     7                   7   0.0s
+  Runtime information excludes latent DGP states                           |     8                   8   0.1s
+  Exchange fee configuration                                               |    13                  13   0.3s
+  Liquidity role determines each execution fee                             |    11                  11   0.2s
+  Rounded fees preserve fill boundaries and firm reservations              |    12     7      2     21   0.2s
+  Fee-aware funding and alternative ticks                                  |     9     1      2     12   0.7s
+  Generic forecasts agree with actual fees and balances                    |    28            4     32   0.3s
+  Shared replacement forecasts preserve caller order and partial-fill fees |    13                  13   0.1s
+  Informed profitability includes both execution fees                      |     7                   7   0.0s
+  Variance contribution plots work without a substep history               |    18                  18   0.6s
+  Display sampling preserves extrema and gaps                              |    15                  15   0.7s
+  Output settings do not change simulation inputs                          |    11                  11   0.8s
+  Exchange invariants under mixed order flow                               | 65289               65289   1.3s
+RNG of the outermost testset: Xoshiro(0x1c4a90a941f588f1, 0x27af9404d71f382b, 0xa3f8a7b99e49ef9f, 0xa2e06162a825334a, 0x3b573d0a77c94693)
+ERROR: LoadError: Some tests did not pass: 67428 passed, 13 failed, 9 errored, 0 broken.
+in expression starting at C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\runtests.jl:36

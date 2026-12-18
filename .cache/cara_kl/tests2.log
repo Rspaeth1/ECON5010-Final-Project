@@ -1,0 +1,25 @@
+ERROR: LoadError: ParseError:
+# Error @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\src\main\research_diagnostics.jl:47:36
+            q=account.inventory[asset]*account.quantity_tick
+            book=books[asset];quote=best_bid_ask(book)
+#                                  ╙ ── unexpected `=`
+Stacktrace:
+ [1] top-level scope
+   @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\src\main\research_diagnostics.jl:47
+ [2] include(mapexpr::Function, mod::Module, _path::String)
+   @ Base .\Base.jl:307
+ [3] top-level scope
+   @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\src\main\FinalProject.jl:41
+ [4] include(mapexpr::Function, mod::Module, _path::String)
+   @ Base .\Base.jl:307
+ [5] top-level scope
+   @ C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\runtests.jl:2
+ [6] include(mod::Module, _path::String)
+   @ Base .\Base.jl:306
+ [7] exec_options(opts::Base.JLOptions)
+   @ Base .\client.jl:317
+ [8] _start()
+   @ Base .\client.jl:550
+in expression starting at C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\src\main\research_diagnostics.jl:47
+in expression starting at C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\src\main\FinalProject.jl:2
+in expression starting at C:\Users\rjsyo\Documents\Grad Docs\Fall 2026\ECON5010\Final Project\test\runtests.jl:2

@@ -1,0 +1,46 @@
+tick=23 asset=3 reference=111.62389618108394 indicated=110.39509618108393
+  dealer plan=(Main.FinalProject.CancelOrder(3, 216), Main.FinalProject.NewOrder(3, Main.FinalProject.LimitOrder(3.0, 109.63, Main.FinalProject.GTC(), false)), Main.FinalProject.NewOrder(3, Main.FinalProject.LimitOrder(-10.0, 111.47, Main.FinalProject.GTC(), false)))
+  fills=[(1.0, 109.63, :dealer_3, :liquidity_3, 225)]
+  close bids=[(225, 109.63, 2, 23), (174, 105.63, 7, 18)]
+  close asks=[(226, 111.47, 10, 23)]
+tick=26 asset=3 reference=111.93445778776181 indicated=110.09125778776182
+  dealer plan=(Main.FinalProject.CancelOrder(3, 243), Main.FinalProject.NewOrder(3, Main.FinalProject.LimitOrder(2.0, 109.64, Main.FinalProject.GTC(), false)), Main.FinalProject.NewOrder(3, Main.FinalProject.LimitOrder(-1.0, 111.47, Main.FinalProject.GTC(), false)))
+  fills=[(2.0, 109.64, :dealer_3, :liquidity_3, 251), (1.0, 108.56, :dealer_3, :liquidity_3, 234)]
+  close bids=[(174, 105.63, 7, 18)]
+  close asks=[(226, 111.47, 9, 23), (252, 111.47, 1, 26)]
+tick=272 asset=3 reference=94.85800795064665 indicated=83.03080795064665
+  dealer plan=(Main.FinalProject.NewOrder(3, Main.FinalProject.LimitOrder(-1.0, 83.77, Main.FinalProject.GTC(), false)),)
+  fills=[(1.0, 83.77, :liquidity_3, :dealer_3, 2463)]
+  close bids=[(2455, 81.8, 10, 271)]
+  close asks=[(2435, 85.32000000000001, 2, 269), (226, 111.47, 6, 23), (252, 111.47, 1, 26)]
+tick=273 asset=3 reference=94.50279416878637 indicated=83.13639416878637
+  dealer plan=(Main.FinalProject.CancelOrder(3, 2455), Main.FinalProject.NewOrder(3, Main.FinalProject.LimitOrder(10.0, 81.79, Main.FinalProject.GTC(), false)), Main.FinalProject.NewOrder(3, Main.FinalProject.LimitOrder(-1.0, 83.57000000000001, Main.FinalProject.GTC(), false)))
+  fills=[(1.0, 83.57000000000001, :liquidity_3, :dealer_3, 2472), (2.0, 85.32000000000001, :liquidity_3, :dealer_3, 2435)]
+  close bids=[(2471, 81.79, 10, 273)]
+  close asks=[(226, 111.47, 6, 23), (252, 111.47, 1, 26)]
+tick=274 asset=3 reference=94.1357424094166 indicated=83.23014240941659
+  dealer plan=(Main.FinalProject.NewOrder(3, Main.FinalProject.LimitOrder(-3.0, 83.66, Main.FinalProject.GTC(), false)),)
+  fills=[(3.0, 83.66, :liquidity_3, :dealer_3, 2480)]
+  close bids=[(2471, 81.79, 10, 273)]
+  close asks=[(226, 111.47, 6, 23), (252, 111.47, 1, 26)]
+tick=275 asset=3 reference=94.17016011684049 indicated=83.72536011684049
+  dealer plan=(Main.FinalProject.NewOrder(3, Main.FinalProject.LimitOrder(-3.0, 84.16, Main.FinalProject.GTC(), false)),)
+  fills=[(3.0, 84.16, :liquidity_3, :dealer_3, 2488)]
+  close bids=[(2471, 81.79, 10, 273)]
+  close asks=[(226, 111.47, 6, 23), (252, 111.47, 1, 26)]
+tick=354 asset=3 reference=95.88822036910278 indicated=88.82262036910278
+  dealer plan=(Main.FinalProject.NewOrder(3, Main.FinalProject.LimitOrder(-1.0, 89.72, Main.FinalProject.GTC(), false)),)
+  fills=[(3.0, 87.08, :dealer_3, :liquidity_3, 3159), (1.0, 89.72, :informed, :dealer_3, 3177), (1.0, 90.27, :informed, :dealer_3, 3142), (1.0, 90.39, :informed, :dealer_3, 3131)]
+  close bids=[(2555, 81.45, 7, 283)]
+  close asks=[(226, 111.47, 6, 23), (252, 111.47, 1, 26)]
+tick=375 asset=1 reference=87.9450939117544 indicated=90.8634939117544
+  dealer plan=(Main.FinalProject.CancelOrder(1, 3325), Main.FinalProject.NewOrder(1, Main.FinalProject.LimitOrder(-4.0, 92.22, Main.FinalProject.GTC(), false)))
+  fills=[(2.0, 89.54, :dealer_1, :liquidity_1, 3362), (1.0, 85.22, :dealer_1, :liquidity_1, 3235)]
+  close bids=[(2520, 75.57000000000001, 7, 279)]
+  close asks=[(3370, 92.22, 4, 375), (678, 92.31, 6, 71)]
+tick=414 asset=2 reference=95.6517862068321 indicated=99.3381862068321
+  dealer plan=(Main.FinalProject.NewOrder(2, Main.FinalProject.LimitOrder(-2.0, 100.71000000000001, Main.FinalProject.GTC(), false)),)
+  fills=[(1.0, 98.73, :dealer_2, :liquidity_2, 3711), (2.0, 92.77, :dealer_2, :liquidity_2, 3646)]
+  close bids=[(2656, 82.54, 7, 295)]
+  close asks=[(3730, 100.71000000000001, 2, 414), (3721, 100.77, 1, 413), (3703, 101.53, 5, 411), (661, 101.54, 2, 69)]
+Exactly reproduced 1924 exported BBO rows and 2429 fills.

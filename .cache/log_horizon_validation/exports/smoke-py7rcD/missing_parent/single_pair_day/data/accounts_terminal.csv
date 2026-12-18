@@ -1,0 +1,8 @@
+account,cash,asset_1,asset_2
+dealer_1,203.01,-2.0,0.0
+dealer_2,-103.88,0.0,1.0
+liquidity_1,-203.60999999999996,2.0,0.0
+liquidity_2,103.73,0.0,-1.0
+informed,0.0,0.0,0.0
+arbitrageur,0.0,0.0,0.0
+venue,0.7500000000000001,0.0,0.0

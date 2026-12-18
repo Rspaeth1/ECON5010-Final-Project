@@ -1,0 +1,12 @@
+Running stage=complete periods=240 seed=5010
+Simulation: 0/241 steps | ETA: estimating...
+Simulation: 1/241 steps (0.4%) | elapsed: 11s | ETA: 41m 22s | EMA: 10.3 s/step
+Simulation: 26/241 steps (10.8%) | elapsed: 31s | ETA: 5m 23s | EMA: 1.5 s/step
+Simulation: 52/241 steps (21.6%) | elapsed: 52s | ETA: 2m 51s | EMA: 0.904 s/step
+Simulation: 82/241 steps (34.0%) | elapsed: 1m 12s | ETA: 1m 48s | EMA: 0.674 s/step
+Simulation: 113/241 steps (46.9%) | elapsed: 1m 33s | ETA: 1m 19s | EMA: 0.616 s/step
+Simulation: 157/241 steps (65.1%) | elapsed: 1m 53s | ETA: 37s | EMA: 0.44 s/step
+Simulation: 196/241 steps (81.3%) | elapsed: 2m 13s | ETA: 30s | EMA: 0.649 s/step
+Simulation: 235/241 steps (97.5%) | elapsed: 2m 33s | ETA: 4s | EMA: 0.51 s/step
+Simulation: 241/241 steps (100.0%) | elapsed: 2m 36s | ETA: 0s | EMA: 0.485 s/step
+Completed stage=complete timing=Dict{String, Any}("simulation_seconds" => 157.3883551, "periods" => 240, "generation_seconds" => 0.4124374, "simulation_allocated_bytes" => 30294411516, "arrival_direction_size_sha256" => "27017d60636028e67beefe67c04b9994c9883fec1357714cf48d021ac99448cd", "initialization_seconds" => 6.5613829, "initialization_allocated_bytes" => 401645174, "stage" => "complete", "latent_path_sha256" => "69541d71b1aea4085c9ca803fc34eeb05a0dc44c9c5d316f100667bf6e006fe9", "fill_count" => 184, "retained_runtime_bytes" => 2319349, "seed" => 5010)

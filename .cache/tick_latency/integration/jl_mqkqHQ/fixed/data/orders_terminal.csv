@@ -1,0 +1,11 @@
+order_id,owner,asset,side,kind,price,remaining_ticks,arrival_tick,rank,sequence,expiry,lifetime
+16,dealer_4,4,-1,limit,93.25,7,1,1,16,nothing,GTC
+21,dealer_1,1,-1,limit,101.26,9,2,1,21,nothing,GTC
+30,dealer_2,2,1,limit,103.69,8,3,1,30,nothing,GTC
+31,dealer_3,3,1,limit,112.43,7,3,1,31,nothing,GTC
+32,dealer_4,4,1,limit,88.87,10,3,1,32,nothing,GTC
+37,dealer_1,1,-1,limit,100.10000000000001,1,4,1,37,nothing,GTC
+45,dealer_1,1,1,limit,97.15,8,5,1,45,nothing,GTC
+46,dealer_2,2,-1,limit,106.89,10,5,1,46,nothing,GTC
+47,dealer_3,3,-1,limit,116.48,10,5,1,47,nothing,GTC
+48,dealer_4,4,-1,limit,92.59,1,5,1,48,nothing,GTC

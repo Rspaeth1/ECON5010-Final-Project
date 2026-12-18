@@ -1,0 +1,115 @@
+[book]
+depth = 1
+price_tick = 0.01
+quantity_tick = 1.0
+
+[dealer]
+gamma = 0.06
+horizon = 4.0
+k = 1.35
+limit = 24
+sigma = 0.8
+
+[exchange]
+maker_fee_rate = 0.0005
+taker_fee_rate = 0.001
+
+[flow]
+informed_limit = 24
+informed_lookahead = 1
+liquidity_limit = 48
+liquidity_max_size = 3
+liquidity_min_size = 1
+liquidity_price_distribution = "uniform"
+liquidity_probability = 1.0
+liquidity_volume_distribution = "uniform"
+
+[fundamentals]
+initial_price = 100.0
+jump_magnitude_mean = 2.0
+jump_rate = 0.07
+jump_scale = 0.01
+jump_up_probability = 0.5
+log_growth = 0.0001
+max_substep = 0.016667
+model = "project_garch_ito"
+
+    [[fundamentals.factors]]
+    alpha = 0.05
+    beta = 0.9
+    drift = 0.0
+    eta = 0.01
+    id = "common_1"
+    initial_variance = 1.8400000000000024e-5
+    omega = 4.0e-7
+    weight = 1.0
+    zeta = 1.0e-7
+    [[fundamentals.factors]]
+    alpha = 0.05
+    beta = 0.9
+    drift = 0.0
+    eta = 0.005
+    id = "common_2"
+    initial_variance = 9.200000000000012e-6
+    omega = 2.0e-7
+    weight = 0.5
+    zeta = 5.0e-8
+    [[fundamentals.factors]]
+    alpha = 0.05
+    beta = 0.9
+    drift = 0.0
+    eta = 0.02
+    id = "common_3"
+    initial_variance = 3.4200000000000045e-5
+    omega = 8.0e-7
+    weight = 0.5
+    zeta = 7.0e-8
+
+[latency]
+group_order = ["dealer", "liquidity", "informed", "arbitrageur"]
+mode = "fixed"
+
+[margin]
+unlimited = true
+
+[output]
+plot_max_points = 5000
+write_substep_csv = true
+
+[[pairs]]
+correction_1 = 0.04
+correction_2 = 0.04
+hedge_ratio = 1.0
+id = "pair_a"
+initial_gap = 0.0
+initial_price_1 = 100.0
+initial_price_2 = 105.0
+loading_1 = 1.0
+loading_2 = 0.8
+residual_model = "constant"
+residual_sigma_1 = 0.0015
+residual_sigma_2 = 0.0015
+retention_probability = 0.0
+[[pairs]]
+correction_1 = 0.06
+correction_2 = 0.04
+hedge_ratio = 1.5
+id = "pair_b"
+initial_gap = 0.0
+initial_price_1 = 115.0
+initial_price_2 = 92.0
+loading_1 = 0.9
+loading_2 = 0.5
+residual_model = "constant"
+residual_sigma_1 = 0.002
+residual_sigma_2 = 0.0015
+retention_probability = 0.0
+
+[run]
+periods = 3
+seed = 5010
+
+[time]
+parameter_horizon_ticks = 1.0
+reporting_horizon_ticks = 1440.0
+tick_duration_seconds = 60.0

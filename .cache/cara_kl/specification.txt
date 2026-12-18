@@ -1,0 +1,1509 @@
+# Implement CARA Specialists and a KL-Adaptive Dynamic Cross-Asset Arbitrageur
+
+## 1. Objective and scope
+
+Implement the next revision of the computational economics simulation.
+
+The primary research objective is to investigate how a cross-asset statistical arbitrageur optimally deploys scarce, recoverable inventory capacity when observed cointegration deviations reflect both fundamental price dynamics and endogenous market behavior, and how its participation affects market quality and price discovery.
+
+This implementation should:
+
+1. Reduce the default simulation to one cointegrated asset pair.
+2. Replace the specialist's extended-log utility with CARA utility, eliminating its wealth-state dimension.
+3. Preserve the previously requested mandatory-quoting modification.
+4. Introduce a fee-adjusted minimum specialist bid–ask spread.
+5. Replace the liquidity trader's endogenous public-midpoint valuation reference with a noisy contemporaneous fundamental valuation.
+6. Implement the cross-asset arbitrageur's KL-regularized recursive predictive model.
+7. Implement its continuing discounted, risk-sensitive dynamic programming problem.
+8. Exploit the mathematical structure of both optimization problems to minimize computational cost.
+
+Before modifying the code, inspect the existing implementation, configuration files, tests, and exchange interfaces. Reuse established abstractions where appropriate.
+
+Do not unnecessarily rewrite the exchange, latent-price DGP, informed trader, latency engine, order lifecycle, settlement logic, or inventory-feasibility mechanisms.
+
+Where this specification conflicts with the existing implementation, determine whether the conflict reflects an intentional change specified here or an unrelated implementation discrepancy. Report substantive discrepancies.
+
+---
+
+# Part I. Simulation configuration
+
+## 2. Single-pair simulation
+
+Configure the default experiment to simulate one cointegrated pair consisting of:
+
+- Two traded assets.
+- One specialist per asset.
+- One liquidity trader per asset.
+- The existing informed trader.
+- One cross-asset arbitrageur.
+
+Retain multi-pair infrastructure where practical, but do not optimize the arbitrageur jointly across multiple pairs in this implementation.
+
+Use the existing first pair's parameters unless the configuration explicitly selects another pair. Preserve the established latent-price DGP, market factors, stochastic volatility, jumps, and time-unit conventions.
+
+Do not modify the DGP merely to generate more favorable arbitrage opportunities.
+
+## 3. Configuration parameters
+
+Introduce or update the following configurable parameters.
+
+### Specialist
+
+- `capital_coefficient`: preserve the existing value and interpretation.
+- Planning horizon: preserve the existing value, previously specified as 10 public ticks.
+- Physical inventory limits: preserve existing values.
+- Mandatory quoting: retain the existing implementation.
+- Minimum fee-adjusted quoted spread: enabled.
+
+### Liquidity trader
+
+- `observation_std`: 0.005, expressed in log-price units.
+- `price_tolerance_rate`: 100.0, expressed per unit of log-price distance.
+- Preserve existing arrival probabilities, exogenous direction probabilities, and uniform quantity distributions.
+
+The new price-tolerance rate is distinct from any historical Avellaneda–Stoikov intensity parameter. Do not confuse dollar, tick, and log-price units.
+
+### Arbitrageur
+
+- `capital_coefficient`: 0.1.
+- `discount_halflife_multiplier`: 1.0.
+- `reference_weight`: 100.0.
+- `forgetting_factor`: 1.0.
+- Per-asset physical inventory limit: 200 units.
+- Initial signed spread grid: 17 points.
+- Initial predictive momentum grid: 5 points.
+- Initial signed average inventory-utilization grid: 21 points.
+- Maximum residual-imbalance points per utilization level: 9.
+- Initial target inventory-utilization action grid: 21 points over [0,1], plus an explicit no-trade action.
+- Configurable Bellman convergence tolerance, expressed in monetary certainty-equivalent units.
+
+Treat these numerical resolutions and economic parameters as experimental defaults, not calibrated values.
+
+---
+
+# Part II. Liquidity trader
+
+## 4. Noisy fundamental valuation
+
+The existing liquidity trader uses the public midpoint as the reference against which it determines acceptable execution prices.
+
+This creates a self-referential demand mechanism because the specialist largely determines the public midpoint through its own quotes. Simultaneously shifting the quotes and midpoint can leave liquidity-demand eligibility unchanged, undermining the specialist's inventory-management mechanism.
+
+Replace this valuation reference with a noisy contemporaneous observation of the latent log price.
+
+For asset i, define
+
+\[
+x_{i,t}=\log S_{i,t}.
+\]
+
+At the beginning of public tick t, the liquidity trader receives the private signal
+
+\[
+Y_{i,t}^{L}=x_{i,t}+\epsilon_{i,t}^{L},
+\qquad
+\epsilon_{i,t}^{L}\sim N(0,\sigma_L^2).
+\]
+
+The liquidity trader's valuation is
+
+\[
+P_{i,t}^{L}=\exp(Y_{i,t}^{L}).
+\]
+
+The observation noise should be independent across assets and public ticks and independent of the specialist's observation noise and underlying demand draws.
+
+Use reproducible, appropriately separated random-number streams.
+
+Preserve the existing exogenous arrival, direction, and quantity mechanisms:
+
+\[
+I_t\sim\operatorname{Bernoulli}(p_L),
+\]
+
+\[
+D_t\sim\operatorname{Bernoulli}(p_{\mathrm{buy}}),
+\]
+
+\[
+Q_t\sim\operatorname{DiscreteUniform}(Q_{\min},Q_{\max}),
+\]
+
+\[
+U_t\sim\operatorname{Exponential}(k_L).
+\]
+
+The exponential distribution is parameterized by rate, so its mean is \(1/k_L\).
+
+The liquidity trader's limit prices are
+
+\[
+p_t^L=
+\begin{cases}
+\exp(Y_t^L+U_t),&\text{buy},\\
+\exp(Y_t^L-U_t),&\text{sell}.
+\end{cases}
+\]
+
+Preserve the established price-tick rounding rules and order submission semantics.
+
+The liquidity trader must not:
+
+- Observe future latent prices.
+- Predict returns.
+- Choose its underlying direction based on mispricing.
+- Optimize order quantity based on anticipated profit.
+- Receive the specialist's private signal.
+
+It remains a liquidity-motivated trader possessing imperfect contemporaneous valuation information.
+
+## 5. Analytical demand-eligibility probabilities
+
+Derive and implement the survival function of
+
+\[
+W=\epsilon_L+U,
+\]
+
+where
+
+\[
+\epsilon_L\sim N(0,\sigma_L^2),
+\qquad
+U\sim\operatorname{Exponential}(k_L),
+\]
+
+independently.
+
+Define
+
+\[
+H_L(c)=\Pr(W\ge c).
+\]
+
+Then
+
+\[
+H_L(c)=
+\Phi\left(-\frac{c}{\sigma_L}\right)
++
+\exp\left(-k_Lc+\frac{k_L^2\sigma_L^2}{2}\right)
+\Phi\left(\frac{c}{\sigma_L}-k_L\sigma_L\right).
+\]
+
+Conditional on the current latent log price x, the probability of eligible liquidity buying at specialist ask price \(p_a\) is
+
+\[
+\lambda_a(p_a\mid x)
+=
+p_Lp_{\mathrm{buy}}H_L(\log p_a-x).
+\]
+
+The probability of eligible liquidity selling at specialist bid price \(p_b\) is
+
+\[
+\lambda_b(p_b\mid x)
+=
+p_L(1-p_{\mathrm{buy}})H_L(x-\log p_b).
+\]
+
+Implement the zero-observation-noise limit separately:
+
+\[
+H_L(c)=\exp[-k_L\max(c,0)]
+\qquad\text{when }\sigma_L=0.
+\]
+
+Use numerically stable evaluation of the Gaussian CDF and exponential product, including extreme arguments. Do not allow overflow, underflow-induced invalid probabilities, or NaNs.
+
+Both the specialist and arbitrageur should reuse a shared implementation of this survival function.
+
+Distinguish demand eligibility from actual execution. Actual execution additionally depends on available depth, queue position, competing orders, and the exchange's latency and matching mechanisms.
+
+---
+
+# Part III. Specialist CARA dynamic program
+
+## 6. Economic objective
+
+Replace the specialist's extended-log prospective wealth utility with constant absolute risk aversion utility:
+
+\[
+U_D(\Pi)=1-\exp(-\gamma_D\Pi).
+\]
+
+Retain its existing monetary risk-capital convention:
+
+\[
+K_D=c_D L_D S_{i,0},
+\qquad
+\gamma_D=\frac{1}{K_D}.
+\]
+
+The capital coefficient is a risk-preference parameter, not a financing or margin constraint.
+
+The specialist maximizes expected utility of total prospective marked monetary P&L over its existing finite planning horizon.
+
+Do not introduce an explicit inventory-holding penalty.
+
+Preserve the existing terminal inventory-marking convention. Do not introduce forced terminal liquidation.
+
+## 7. Eliminate prospective wealth from the state
+
+Let P denote accumulated prospective monetary P&L, q inventory, and S hypothetical fundamental price.
+
+The exponential utility structure permits the factorization
+
+\[
+V_h(q,P,S)=1-e^{-\gamma_DP}J_h(q,S).
+\]
+
+Consequently,
+
+\[
+J_h(q,S)
+=
+\min_a
+E\left[
+e^{-\gamma_DG}J_{h-1}(q',S')
+\right],
+\]
+
+with terminal condition
+
+\[
+J_0(q,S)=1.
+\]
+
+Equivalently, define the monetary certainty-equivalent value
+
+\[
+C_h(q,S)=-\frac{1}{\gamma_D}\log J_h(q,S).
+\]
+
+Then
+
+\[
+C_h(q,S)
+=
+\max_a
+\left[
+-\frac{1}{\gamma_D}
+\log E\left(
+e^{-\gamma_D[G+C_{h-1}(q',S')]}
+\right)
+\right],
+\]
+
+and
+
+\[
+C_0(q,S)=0.
+\]
+
+The numerical state is now
+
+\[
+s_D=(q,S).
+\]
+
+Remove the normalized wealth grid and all wealth-state interpolation from the specialist solver.
+
+Preserve its existing structural price forecasts, Gaussian filtering, posterior uncertainty, deterministic conditional gap forecast, inventory reachability optimization, and finite-scenario innovation approximation.
+
+## 8. Dealer information and execution probabilities
+
+The specialist does not observe the true current latent price or the liquidity trader's realized private signal.
+
+It maintains its existing Gaussian posterior:
+
+\[
+x_t\mid\mathcal I_t^D
+\sim N(\widehat x_t,P_t).
+\]
+
+At the actual root decision, retain the posterior fundamental-price scenarios.
+
+Conditional on a particular latent-price scenario, evaluate liquidity eligibility using the new survival function with observation noise \(\sigma_L\).
+
+Select one common quote action across all posterior scenarios.
+
+Do not optimize a separate quote action for each latent-price realization and then average the optimized values.
+
+At future hypothetical states, the subjective fundamental price is represented by the state variable S. Evaluate the demand-eligibility probabilities conditional on \(\log S\).
+
+Do not simultaneously add the specialist's posterior variance to the liquidity observation variance when already integrating over latent-price scenarios. That would double-count posterior uncertainty.
+
+The specialist must not receive realized liquidity-trader observation noise or future random draws.
+
+## 9. Preserve bid–ask factorization
+
+Let
+
+\[
+G=G_{\mathrm{exec}}+q'(S'-S).
+\]
+
+For specialist maker executions, use
+
+\[
+G_b(f,p_b)=f[S-(1+f_m)p_b],
+\]
+
+\[
+G_a(f,p_a)=f[(1-f_m)p_a-S].
+\]
+
+Preserve the existing fill-size distribution and inventory-feasible quote quantities.
+
+Define the post-decision continuation function
+
+\[
+B_h(q',S)=
+\sum_j\pi_j
+e^{-\gamma_Dq'(S'_j-S)}
+J_{h-1}(q',S'_j).
+\]
+
+The no-fill contribution is \(B_h(q,S)\).
+
+Define
+
+\[
+D_b(p_b)=
+\lambda_b(p_b)
+\sum_f\rho_f
+\left[
+e^{-\gamma_DG_b(f,p_b)}
+B_h(q+f,S)-B_h(q,S)
+\right],
+\]
+
+and
+
+\[
+D_a(p_a)=
+\lambda_a(p_a)
+\sum_f\rho_f
+\left[
+e^{-\gamma_DG_a(f,p_a)}
+B_h(q-f,S)-B_h(q,S)
+\right].
+\]
+
+Because the subjective liquidity trader has mutually exclusive directional demand within each public tick,
+
+\[
+J_h(q,S)=B_h(q,S)
++\min_{(p_b,p_a)\in\mathcal A_D}
+[D_b(p_b)+D_a(p_a)].
+\]
+
+Exploit this factorization rather than repeatedly performing complete price-transition calculations for every bid–ask combination.
+
+Update any existing outstanding-order fill-probability screens to use the new liquidity valuation model.
+
+## 10. Mandatory quoting and fee-adjusted minimum spread
+
+Mandatory quoting has already been requested. Preserve and verify the existing modification rather than reverting to optional quoting.
+
+Whenever a quote side is inventory-feasible, the specialist must maintain an admissible quote on that side, subject to the existing exchange and order-reconciliation constraints.
+
+In addition, impose the minimum fee-adjusted spread constraint:
+
+\[
+(1-f_m)p_a-(1+f_m)p_b\ge0.
+\]
+
+Equivalently,
+
+\[
+p_a\ge\frac{1+f_m}{1-f_m}p_b.
+\]
+
+If the quote center is r and quoted spread is \(\delta\),
+
+\[
+p_b=r-\frac{\delta}{2},
+\qquad
+p_a=r+\frac{\delta}{2},
+\]
+
+then the constraint is
+
+\[
+\delta\ge2f_mr.
+\]
+
+Apply the exact constraint to tick-rounded prices.
+
+This is a joint quote-feasibility constraint, not an additional reward penalty.
+
+Retain independent evaluation of the bid and ask contributions, followed by optimization over jointly feasible combinations.
+
+If the candidate-price grid contains no feasible mandatory quote pair, expand or adjust the candidate search rather than silently choosing no quote.
+
+Ensure that retained GTC orders and newly submitted intended quotes are reconciled consistently with the fee-adjusted spread requirement. Preserve existing order priority wherever admissible.
+
+When only one quote side is inventory-feasible, permit that side to operate without an artificial constraint based on a nonexistent opposite quote.
+
+This condition guarantees nonnegative maker revenue for a matched round trip at the quoted prices. It does not guarantee positive total specialist P&L or positive revenue for every sequence of historical executions.
+
+---
+
+# Part IV. Arbitrageur statistical model
+
+## 11. Information set
+
+The arbitrageur observes:
+
+- Public order books and their histories.
+- Valid public midprices.
+- Its own inventories, orders, executions, and cash account.
+- Known structural cointegration coefficients and structural spread statistics.
+- The liquidity trader's statistical demand distributions.
+- The distribution of exchange latency assignments.
+
+The arbitrageur must not observe:
+
+- True latent prices or latent-price paths.
+- Specialist private observations or posterior estimates.
+- Specialist inventories or intended actions.
+- Realized liquidity-trader private observations.
+- Informed-trader signals.
+- Future order arrivals or latency realizations.
+
+Preserve the existing beginning-of-tick information freeze and submission semantics.
+
+## 12. Structural reference model
+
+Let the public centered log spread be
+
+\[
+z_t=\log M_{1,t}-h\log M_{2,t}-s^*,
+\]
+
+where h is the known cointegration coefficient and \(s^*\) is the structural long-run spread center, including the established stationary mean correction.
+
+Define recent spread movement
+
+\[
+v_t=z_t-z_{t-1}.
+\]
+
+Reuse the existing analytical DGP moment calculations to obtain the structural mean-reversion coefficient \(\kappa\), spread quadratic-variation rate \(Q_e\), and structural individual-asset moments.
+
+Define
+
+\[
+\phi_0=e^{-\kappa\Delta},
+\]
+
+\[
+\gamma_0^{(0)}=\frac{Q_e}{2\kappa},
+\]
+
+\[
+\sigma_0^2=\gamma_0^{(0)}(1-\phi_0^2).
+\]
+
+The subjective structural reference kernel is the Gaussian, moment-matched OU approximation:
+
+\[
+P_0(\cdot\mid z)=N(\phi_0z,\sigma_0^2).
+\]
+
+This reference does not assert that the true jump-stochastic-volatility DGP is Gaussian.
+
+Use consistent time units throughout. Do not independently annualize or rescale moments that have already been converted by the existing configuration loader.
+
+The initial implementation assumes the established nonretained-intercept structural specification. Explicitly validate this assumption or implement the corresponding structural correction if supporting retained intercept shifts.
+
+## 13. KL-regularized recursive estimation
+
+Define the predictive state
+
+\[
+X_t=(z_t,v_t)^\top
+\]
+
+and the observed structural forecast error
+
+\[
+Y_{t+1}=z_{t+1}-\phi_0z_t.
+\]
+
+The learned predictive family is
+
+\[
+z_{t+1}
+=
+\phi_0z_t+X_t^\top\theta+\sigma Z_{t+1}.
+\]
+
+The structural reference-state covariance is
+
+\[
+R_0=
+\gamma_0^{(0)}
+\begin{pmatrix}
+1&1-\phi_0\\
+1-\phi_0&2(1-\phi_0)
+\end{pmatrix}.
+\]
+
+The estimator minimizes the empirical Gaussian negative log predictive density plus a persistent KL regularization term of the form
+
+\[
+\nu_0 E_{X_0}
+[D_{\mathrm{KL}}(P_0\Vert P_{\theta,\sigma})].
+\]
+
+Maintain recursive sufficient statistics:
+
+\[
+A_t=\lambda_R A_{t-1}+X_{t-1}X_{t-1}^\top,
+\]
+
+\[
+b_t^{\mathrm{stat}}
+=
+\lambda_R b_{t-1}^{\mathrm{stat}}
++X_{t-1}Y_t,
+\]
+
+\[
+c_t=\lambda_Rc_{t-1}+Y_t^2,
+\]
+
+\[
+n_t=\lambda_Rn_{t-1}+1.
+\]
+
+Initialize these statistics at zero.
+
+The default forgetting factor is one.
+
+The unconstrained coefficient estimate is
+
+\[
+\widehat\theta_t=
+(A_t+\nu_0R_0)^{-1}b_t^{\mathrm{stat}}.
+\]
+
+Implement this using a stable linear solve rather than explicit matrix inversion.
+
+The innovation-variance estimate is
+
+\[
+\widehat\sigma_t^2=
+\frac{
+c_t-2\widehat\theta_t^\top b_t^{\mathrm{stat}}
++\widehat\theta_t^\top A_t\widehat\theta_t
++\nu_0[
+\sigma_0^2+\widehat\theta_t^\top R_0\widehat\theta_t]
+}{
+n_t+\nu_0
+}.
+\]
+
+The initialization must recover
+
+\[
+\widehat\theta_0=0,
+\qquad
+\widehat\sigma_0^2=\sigma_0^2.
+\]
+
+Do not independently introduce Mahalanobis distances, additional model-discrepancy scores, or distance-based inventory scaling.
+
+## 14. Stability constraints
+
+The predictive process is equivalent to an AR(2) model.
+
+Enforce stability using
+
+\[
+|\theta_2|<1,
+\]
+
+\[
+\phi_0+\theta_1<1,
+\]
+
+\[
+\phi_0+\theta_1+2\theta_2>-1.
+\]
+
+Use a closed feasible region strictly inside the stability boundaries, with a documented numerical margin that preserves feasibility of the structural reference.
+
+If the unconstrained estimate lies outside this region, solve the two-dimensional constrained quadratic estimation problem:
+
+\[
+\min_\theta
+\left[
+\theta^\top(A_t+\nu_0R_0)\theta
+-2\theta^\top b_t^{\mathrm{stat}}
+\right].
+\]
+
+Recompute innovation variance using the constrained estimate.
+
+Do not independently clip coefficients without respecting the joint stability constraints.
+
+Local expected divergence must remain possible. Do not impose a condition requiring the spread to move toward equilibrium in conditional expectation at every state.
+
+## 15. Causal estimation and missing observations
+
+Update the sufficient statistics only using observations available at the current public tick.
+
+A valid regression observation requires the corresponding consecutive valid spread observations, including the lag needed to construct \(v_{t-1}\).
+
+Do not treat a carried-forward stale midpoint as a newly observed price.
+
+If the observation sequence is interrupted, suspend regression updates until the necessary consecutive valid observations are available again.
+
+Last-valid midprices may be used for approximate marking and reducing existing exposure, but not as fabricated statistical observations.
+
+When a current valid midpoint is unavailable, prohibit new convergence exposure and permit feasible risk-reducing inventory management.
+
+If recent spread movement is unavailable following an interruption, do not fabricate a momentum observation.
+
+---
+
+# Part V. Arbitrageur predictive transition law
+
+## 16. Fixed-parameter hypothetical continuation
+
+At each actual tick, update the recursive estimator.
+
+During the corresponding Bellman optimization, hold
+
+\[
+\widehat\theta_t,\quad\widehat\sigma_t
+\]
+
+fixed throughout all hypothetical continuation transitions.
+
+Do not include estimator sufficient statistics or future estimator uncertainty as additional dynamic-programming states.
+
+The subjective predictive transition is
+
+\[
+z'=
+(\phi_0+\widehat\theta_1)z+
+\widehat\theta_2v+
+\widehat\sigma Z_1.
+\]
+
+Define the predictive momentum contribution
+
+\[
+\eta=\widehat\theta_2v.
+\]
+
+Then
+
+\[
+z'=(\phi_0+\widehat\theta_1)z+\eta+\widehat\sigma Z_1,
+\]
+
+\[
+\eta'=\widehat\theta_2(z'-z).
+\]
+
+When \(\widehat\theta_2=0\), remove the momentum dimension exactly.
+
+For nonzero momentum coefficients, use adaptive numerical resolution rather than automatically dropping the dimension.
+
+## 17. Joint spread and individual-asset return law
+
+Residual hedge exposure requires modeling the joint distribution of spread movements and individual asset returns.
+
+Use the structural reference covariance between next-period spread innovations and the second asset's log return, denoted \(C_0\), and the structural second-asset conditional return variance \(\sigma_{2,0}^2\).
+
+Where these moments are not already implemented, derive them consistently from the existing structural model.
+
+For \(a(u)=(1-e^{-\kappa u})/\kappa\), and structural instantaneous asset-2/spread covariance \(C_2\),
+
+\[
+C_0=
+\int_0^\Delta
+e^{-\kappa u}
+[C_2+k_2Q_ea(u)]\,du.
+\]
+
+The structural conditional mean return of asset 2 is approximated by
+
+\[
+m_2(z)=
+\mu_2\Delta+
+k_2\frac{1-\phi_0}{\kappa}z.
+\]
+
+Using public centered spread as a proxy for the fundamental gap is a subjective modeling approximation.
+
+Construct the joint transition as
+
+\[
+\widehat P(z',R_2\mid X)
+=
+\widehat P(z'\mid X)P_0(R_2\mid z',z).
+\]
+
+Generate returns using
+
+\[
+R_2=
+m_2(z)
++\frac{C_0}{\sigma_0^2}(z'-\phi_0z)
++\sigma_\perp Z_2,
+\]
+
+where
+
+\[
+\sigma_\perp^2=
+\sigma_{2,0}^2-\frac{C_0^2}{\sigma_0^2}.
+\]
+
+Then
+
+\[
+R_1=z'-z+hR_2.
+\]
+
+Validate the covariance matrix and conditional variance. Permit correction only for negligible floating-point roundoff, not substantive negative variances.
+
+Use independent standardized innovation scenarios
+
+\[
+Z\in\{-2,-1,0,1,2\},
+\]
+
+with probabilities
+
+\[
+\pi=\left(\frac1{12},\frac16,\frac12,\frac16,\frac1{12}\right).
+\]
+
+This gives 25 nominal joint scenarios before exploiting the factorization described below.
+
+---
+
+# Part VI. Arbitrageur economic optimization
+
+## 18. Risk aversion and discounting
+
+Define fixed monetary risk capital using the existing capital-coefficient convention:
+
+\[
+K_A=c_A(L_1M_{1,0}+L_2M_{2,0}).
+\]
+
+Set
+
+\[
+\gamma_A=\frac1{K_A}.
+\]
+
+The arbitrageur's risk capital is not a funding constraint.
+
+Define the fundamental spread half-life
+
+\[
+T_{1/2}=\frac{\log2}{\kappa}.
+\]
+
+The economic discount factor is
+
+\[
+\beta_A=e^{-\kappa\Delta/\omega_A}
+=\phi_0^{1/\omega_A},
+\]
+
+where \(\omega_A\) is the configurable discount-half-life multiplier.
+
+The default \(\omega_A=1\) gives \(\beta_A=\phi_0\).
+
+The discount factor represents temporal preference. Do not introduce an additional convergence-survival discount factor.
+
+## 19. Recursive entropic certainty-equivalent objective
+
+Implement the continuing discounted Bellman equation
+
+\[
+V(s)=
+\max_{a\in\mathcal A(s)}
+\left[
+-\frac1{\gamma_A}
+\log E\left(
+e^{-\gamma_A[G+\beta_AV(s')]}
+\right)
+\right].
+\]
+
+This is a recursive monetary certainty-equivalent objective, not maximum Sharpe, mean–variance ratio maximization, or expected utility of an independently imposed finite-horizon payoff.
+
+Accumulated P&L is not a Bellman state.
+
+Actual cash, inventories, and realized P&L must still be maintained exactly in the exchange.
+
+Do not introduce an explicit inventory-holding penalty, residual-hedge penalty, target policy shape, or arbitrary entry threshold.
+
+## 20. Continuing convergence trading
+
+There is no separate liquidation phase and no absorbing equilibrium-crossing boundary.
+
+The arbitrageur continuously optimizes across successive positive and negative spread excursions.
+
+When the spread crosses equilibrium, the desired convergence direction reverses, but actual holdings remain unchanged until executions occur.
+
+The optimization must correctly value:
+
+- Entering from a flat position.
+- Holding inventory.
+- Increasing or reducing inventory.
+- Correcting incomplete hedges.
+- Closing positions.
+- Reversing positions.
+- Temporarily retaining previously oriented inventory when immediate reversal is undesirable.
+
+At exactly zero spread, permit a flat target and the no-trade action.
+
+Do not reset inventory or simulate costless liquidation at equilibrium crossings.
+
+Episode boundaries may be recorded for research diagnostics, but they do not reset the economic optimization problem.
+
+## 21. Inventory targets and constraints
+
+At each actual root decision, freeze the current valid reference midprices:
+
+\[
+\overline M_1=M_{1,t},
+\qquad
+\overline M_2=M_{2,t}.
+\]
+
+Define maximum fully cointegration-hedged monetary exposure
+
+\[
+A_{\max}=
+\min\left(
+L_1\overline M_1,
+\frac{L_2\overline M_2}{h}
+\right).
+\]
+
+For target utilization \(\alpha\in[0,1]\), define
+
+\[
+a=-\operatorname{sgn}(z)\alpha A_{\max}.
+\]
+
+The target physical inventories are
+
+\[
+q_1^*=\frac{a}{\overline M_1},
+\]
+
+\[
+q_2^*=-\frac{ha}{\overline M_2}.
+\]
+
+Round targets to admissible physical quantity ticks without violating inventory constraints.
+
+Requested order quantities are based on the difference between actual and target physical holdings.
+
+Include a distinct no-trade action, which retains current physical holdings without rebalancing.
+
+The target action is scalar, but actual holdings are two-dimensional. Preserve both physical inventories throughout the transition.
+
+All orders must comply with existing exchange feasibility rules, including outstanding-order reservations. Do not net opposite-side outstanding orders when determining available inventory capacity.
+
+---
+
+# Part VII. Execution and P&L
+
+## 22. Frozen execution environment
+
+Do not introduce separate stochastic forecasting models for future bid–ask spreads, order-book depth, or fill probabilities.
+
+At each actual tick, freeze the currently observed:
+
+- Bid–ask spreads.
+- Executable depth and modeled price-level distances.
+- Individual reference price scales.
+- Liquidity-demand and latency distributions.
+
+Use the frozen execution environment throughout hypothetical continuation states, with replenishment to the modeled depth at each hypothetical tick.
+
+At subsequent actual ticks, replace these parameters with newly observed conditions.
+
+The true exchange remains dynamic and may depart from the arbitrageur's subjective frozen-book model.
+
+## 23. Competing liquidity demand
+
+The arbitrageur knows the liquidity trader's statistical distribution but not its realized noisy fundamental valuation.
+
+Approximate the unknown latent valuation using the observed reference midpoint:
+
+\[
+\widehat x_i^A=\log\overline M_i.
+\]
+
+Evaluate competing demand using the shared survival function \(H_L\).
+
+This approximation intentionally preserves the arbitrageur's public-information restriction.
+
+For a single executable price level, a requested absolute quantity \(Q_i\), available depth \(D_i\), and competing liquidity demand \(Q_i^L\), model
+
+\[
+|F_i|=
+\min\{Q_i,(D_i-I_iQ_i^L)^+\}.
+\]
+
+Here \(I_i\) represents eligible competing demand arriving before the arbitrageur.
+
+Use the known arrival, direction, price-tolerance, size, and latency distributions to derive the corresponding probabilities.
+
+For multiple price levels, enumerate competing demand quantities and price-eligibility intervals, applying the existing price-priority execution logic.
+
+A liquidity trader has one realized reservation price for its order. Eligibility at different book levels is therefore nested, not independently sampled.
+
+Do not approximate all executions as binary complete-fill/no-fill events. Preserve the full discrete partial-fill distribution.
+
+Use conditional independence across assets in the subjective joint fill model where justified by the configured randomization. If a modeled common event induces dependence, integrate over that event.
+
+Do not grant the arbitrageur knowledge of future realized latency ranks or competing demand draws.
+
+## 24. Actual order submission
+
+Use price-bounded marketable limit orders with TICK expiry.
+
+Determine the price bound from the currently visible executable book:
+
+- Use the worst visible price needed for the requested quantity.
+- If visible depth is insufficient, use the last eligible available level.
+- Do not invent liquidity beyond the observed book.
+
+Preserve the existing exchange's actual order lifecycle, partial executions, latency sequencing, and TICK expiration semantics.
+
+If all admissible actions would produce no executions, skip the actual Bellman solve and wait.
+
+If the arbitrageur is flat and a required entry leg has no executable depth, do not initiate a new two-leg convergence position.
+
+If existing inventory can be reduced or an existing hedge can be repaired on an executable leg, do not prohibit that action solely because the other leg lacks depth.
+
+The statistical estimator must continue updating when valid observations are available even if the trading optimization is skipped.
+
+## 25. Monetary P&L
+
+For signed executions \(f_{i,k}\) at prices \(p_{i,k}\), define modeled execution cost relative to reference midpoint:
+
+\[
+C_{\mathrm{exec}}=
+\sum_{i,k}f_{i,k}(p_{i,k}-\overline M_i)
++\mathrm{Fees}.
+\]
+
+Post-execution physical inventory is
+
+\[
+q_i^+=q_i+F_i.
+\]
+
+Define post-execution monetary spread and residual exposures:
+
+\[
+b^+=\overline M_1q_1^+,
+\]
+
+\[
+u^+=\overline M_2q_2^+
++h\overline M_1q_1^+.
+\]
+
+Within the reduced hypothetical continuation model, use linearized holding-period P&L:
+
+\[
+G=
+b^+(z'-z)+u^+R_2-C_{\mathrm{exec}}.
+\]
+
+This approximation permits fixed reference prices and eliminates the individual asset-price-scale state.
+
+At the actual root, the more precise scenario P&L can be evaluated using
+
+\[
+G_{\mathrm{root}}=
+b^+(e^{R_1}-1)
++(u^+-hb^+)(e^{R_2}-1)
+-C_{\mathrm{exec}}.
+\]
+
+Retain actual observed prices, full visible execution costs, and all 25 joint price scenarios for this exact monetary root calculation.
+
+Actual simulation accounting must always use exact monetary cash flows, actual executed prices, actual fees, and actual physical inventories.
+
+Never substitute linearized hypothetical P&L for realized exchange accounting.
+
+---
+
+# Part VIII. Numerical state-space reduction
+
+## 26. Four-dimensional reduced state
+
+The arbitrageur's economic state is represented by
+
+\[
+s=(z,\eta,q_1,q_2).
+\]
+
+There is no:
+
+- Accumulated wealth dimension.
+- Individual future asset-price-scale dimension.
+- Liquidation-phase dimension.
+- Estimator-parameter dimension.
+
+The current statistical estimates and frozen execution environment parameterize the Bellman operator.
+
+## 27. Hedge-adaptive inventory coordinates
+
+For numerical representation, define signed normalized leg exposures:
+
+\[
+\alpha_1=\frac{q_1\overline M_1}{A_{\max}},
+\]
+
+\[
+\alpha_2=-\frac{q_2\overline M_2}{hA_{\max}}.
+\]
+
+Transform into average signed utilization and residual imbalance:
+
+\[
+m=\frac{\alpha_1+\alpha_2}{2},
+\]
+
+\[
+r=\alpha_1-\alpha_2.
+\]
+
+The inverse is
+
+\[
+\alpha_1=m+\frac r2,
+\qquad
+\alpha_2=m-\frac r2.
+\]
+
+This is an invertible transformation. It does not discard either inventory dimension.
+
+Define effective normalized leg capacities
+
+\[
+C_1=\frac{L_1\overline M_1}{A_{\max}},
+\]
+
+\[
+C_2=\frac{L_2\overline M_2}{hA_{\max}}.
+\]
+
+The feasible region satisfies
+
+\[
+-C_i\le\alpha_i\le C_i.
+\]
+
+For each utilization level m,
+
+\[
+r_{\min}(m)=
+\max[-2(C_1+m),2(m-C_2)],
+\]
+
+\[
+r_{\max}(m)=
+\min[2(C_1-m),2(m+C_2)].
+\]
+
+Construct an adaptive inventory mesh using approximately 21 signed m levels and at most nine r levels per m level.
+
+Concentrate resolution near:
+
+- The flat position.
+- The fully hedged manifold \(r=0\).
+- Small hedge imbalances comparable to likely partial-fill discrepancies.
+- Maximum fully hedged positions.
+- Physical inventory boundaries.
+
+Retain coarse coverage of large residual exposures and inherited inventory orientations.
+
+Do not hardcode the equal-capacity diamond when effective leg capacities differ.
+
+Include the feasible-region corners, flat state, and relevant boundary states. Deduplicate nodes and allow a small deviation from nominal node counts if required for geometric correctness.
+
+Use interpolation that covers the entire feasible physical inventory region, with nonnegative weights summing to one.
+
+A piecewise-linear triangulation is an acceptable implementation.
+
+Exchange-facing inventories and execution quantities must remain on their actual quantity grids.
+
+## 28. Signed predictive grid
+
+Use approximately 17 signed spread points and five predictive momentum points initially.
+
+Concentrate spread resolution near zero without losing adequate tail coverage.
+
+Both positive and negative spread deviations must be represented because the optimization is continuing across equilibrium crossings.
+
+Do not impose symmetry on the value function unless verified from the entire transition and reward specification.
+
+The nominal maximum state count is
+
+\[
+17\times5\times21\times9=16,065.
+\]
+
+When the momentum contribution is identically zero, the exact reduced state count is at most
+
+\[
+17\times21\times9=3,213.
+\]
+
+For small but nonzero momentum contributions, reduce numerical resolution only after assessing its effect on Bellman residuals and policy accuracy.
+
+The original higher-resolution Cartesian grid can be used as a reference on selected numerical test cases.
+
+## 29. Boundary handling
+
+Construct predictive grid domains using the current stable transition model and its innovation scale.
+
+Account for conditional divergence and possible spread overshoots.
+
+Do not silently clip hypothetical spread, momentum, or inventory states.
+
+If a finite numerical domain requires an explicit boundary approximation, document the approximation, preserve nonnegative interpolation weights, record boundary-hit diagnostics, and test sensitivity to domain expansion.
+
+A pointwise stable transition matrix does not automatically guarantee that an arbitrary rectangular grid is forward invariant.
+
+Do not claim that convergence of the discretized Bellman equation establishes accuracy relative to the original continuous-state problem.
+
+---
+
+# Part IX. Computational optimizations
+
+## 30. Factorize independent residual-return uncertainty
+
+For linearized hypothetical P&L,
+
+\[
+G=
+b^+(z'-z)
++u^+\left[
+m_2(z)+
+\frac{C_0}{\sigma_0^2}(z'-\phi_0z)
++\sigma_\perp Z_2
+\right]
+-C_{\mathrm{exec}}.
+\]
+
+Because the reduced continuation state does not depend on \(Z_2\), define
+
+\[
+\overline H_j=
+b^+(z'_j-z)
++u^+\left[
+m_2(z)+
+\frac{C_0}{\sigma_0^2}(z'_j-\phi_0z)
+\right].
+\]
+
+Define
+
+\[
+\mathcal M(c)=\sum_k\pi_ke^{cZ_k}.
+\]
+
+Then the post-decision function is
+
+\[
+B(z,\eta,q_1^+,q_2^+)
+=
+\mathcal M(-\gamma_Au^+\sigma_\perp)
+\sum_j\pi_j
+e^{-\gamma_A[
+\overline H_j+
+\beta_AV(s'_j)
+]}.
+\]
+
+This reduces the number of price-dependent continuation evaluations from 25 to five.
+
+The residual hedge risk remains fully represented within the discrete subjective model.
+
+Use the moment-generating function of the actual discrete innovation distribution. Do not substitute the continuous Gaussian moment-generating function unless deliberately changing the predictive approximation.
+
+Verify numerical equivalence against direct 25-scenario integration.
+
+This factorization does not apply unchanged to the nonlinear exact monetary root P&L.
+
+## 31. Post-decision execution integration
+
+For joint fill outcome f, let \(p_f(s,a)\) denote its probability, \(C_f\) its modeled execution cost, and \(\mathbf q_f^+\) its resulting physical inventory.
+
+Then
+
+\[
+V(s)=
+-\frac1{\gamma_A}
+\log
+\min_a
+\sum_f
+p_f(s,a)e^{\gamma_AC_f}
+B(z,\eta,\mathbf q_f^+).
+\]
+
+Compute and reuse the post-decision continuation function rather than repeatedly performing price-scenario integration for each action.
+
+Precompute reusable execution distributions, interpolation indices and weights, predictive transitions, and residual-risk factors wherever the frozen parameters permit.
+
+Use numerically stable log-sum-exp calculations, preferably retaining log-domain quantities when needed to prevent overflow.
+
+The hedge-adaptive inventory mesh is non-Cartesian. Do not sacrifice correct inventory interpolation merely to impose a separable matrix-contraction representation.
+
+Exploit sparse or factorized execution operators when compatible with the mesh.
+
+## 32. Warm-started value iteration
+
+Solve the continuing entropic Bellman problem using warm-started value iteration.
+
+For the current numerical Bellman operator \(\mathcal T_t\),
+
+\[
+V^{(n+1)}=\mathcal T_tV^{(n)}.
+\]
+
+Initialize using the previous converged value function when compatible.
+
+If the numerical grid changes, interpolate the previous solution onto the new grid using the appropriate physical inventory mapping and predictive-coordinate transformation.
+
+Warm starting must not change the current optimization objective or stopping tolerance.
+
+For bounded numerical states and nonexpansive interpolation,
+
+\[
+\|\mathcal T_tV-\mathcal T_tW\|_\infty
+\le
+\beta_A\|V-W\|_\infty.
+\]
+
+Use the Bellman residual:
+
+\[
+r_B=\|\mathcal T_tV-V\|_\infty.
+\]
+
+The numerical fixed-point error satisfies
+
+\[
+\|V-V_t^*\|_\infty
+\le
+\frac{r_B}{1-\beta_A}.
+\]
+
+For configured monetary accuracy \(\epsilon_V\), terminate when
+
+\[
+r_B\le(1-\beta_A)\epsilon_V.
+\]
+
+Expose the convergence tolerance in configuration. An initial absolute certainty-equivalent tolerance of one cent may be used, subject to numerical performance and sensitivity testing.
+
+If an iteration limit is reached, report nonconvergence explicitly. Do not silently label the result converged.
+
+Do not introduce arbitrary periodic policy refreshes or silently reuse a stale value function under materially changed parameters.
+
+Modified policy iteration may be investigated if ordinary warm-started iteration remains computationally expensive, but is not required for the initial implementation.
+
+## 33. General performance requirements
+
+Prioritize:
+
+- Preallocated arrays.
+- Type-stable Julia implementations.
+- Reusable interpolation structures.
+- Minimal unnecessary allocations.
+- Sparse execution-outcome enumeration.
+- Efficient small-matrix linear algebra.
+- Parallel evaluation of independent states or specialists where appropriate.
+
+Measure performance before introducing more consequential economic approximations.
+
+Invalidate incompatible cached value functions and transition tables when model specifications change.
+
+---
+
+# Part X. Verification and experiments
+
+## 34. Mathematical and numerical tests
+
+Implement tests covering at least the following.
+
+### Liquidity trader
+
+- Analytical survival probabilities against simulated Gaussian-plus-exponential draws.
+- Correct zero-noise limit.
+- Monotonic eligibility probabilities.
+- Stable evaluation for extreme arguments.
+- Correct nested price-level eligibility.
+- Increased expected liquidity selling and decreased expected liquidity buying when both specialist quotes move upward relative to fixed latent valuation.
+- No access to future information.
+
+### Specialist
+
+- CARA state elimination against a small explicit accumulated-P&L reference problem.
+- Equivalence of factorized and brute-force bid–ask calculations.
+- Common root action across latent-price scenarios.
+- Correct conditional treatment of liquidity observation noise.
+- Fee-adjusted quote feasibility after tick rounding.
+- Mandatory quoting when inventory-feasible.
+- Correct behavior at positive and negative inventory limits.
+- Correct GTC reconciliation and outstanding-order feasibility.
+
+### Arbitrageur estimator
+
+- Exact recovery of the structural reference at initialization.
+- Agreement between recursive and batch regularized estimation.
+- Correct innovation-variance calculation.
+- Satisfaction of stability constraints.
+- Correct handling of missing observations.
+- No use of future observations.
+- Correct three-dimensional reduction when \(\widehat\theta_2=0\).
+
+### Arbitrageur optimization
+
+- Exact equivalence of the five-scenario factorization and 25-scenario linearized continuation calculation.
+- Correct full partial-fill distributions.
+- Correct residual exposure following asymmetric execution.
+- Correct transaction-cost and physical-inventory accounting.
+- Correct behavior with zero executable depth.
+- Correct inherited inventory behavior across equilibrium crossings.
+- Ability to close, repair, or reverse positions without an artificial liquidation phase.
+- Agreement of warm-started and cold-started solutions at the same numerical tolerance.
+- Bellman residual convergence.
+- Inventory mesh coverage and interpolation accuracy.
+- Sensitivity to spread, momentum, inventory, and action-grid refinement.
+- Risk-neutral limiting behavior for small risk-aversion coefficients.
+
+Do not assume that the optimal inventory policy is monotonic, smooth, exponential, sigmoid-shaped, or of any other predetermined functional form.
+
+## 35. Controlled simulation experiments
+
+Run controlled experiments using reproducible seeds and common exogenous random streams wherever practical.
+
+Separate the effects of the principal changes.
+
+Suggested experimental sequence:
+
+1. Existing mandatory-quoting specialist baseline, one pair, arbitrageur inactive.
+2. Specialist CARA modification, otherwise unchanged.
+3. Fee-adjusted minimum spread and revised liquidity valuation model, arbitrageur inactive.
+4. Complete revised model with the arbitrageur active.
+
+Where practical, isolate the fee constraint and revised liquidity-demand model in separate comparisons as well.
+
+Use identical underlying latent DGP paths when comparing agent specifications.
+
+Do not regenerate unrelated stochastic paths merely because the new liquidity observation mechanism consumes additional random numbers.
+
+## 36. Diagnostics and outputs
+
+Record and report:
+
+### Computational performance
+
+- Initialization and solver runtimes.
+- Bellman iteration counts.
+- Warm-start versus cold-start performance.
+- Actual grid sizes.
+- Memory allocations.
+- Boundary interpolation diagnostics.
+- Bellman residuals and nonconvergence events.
+- Actual full-simulation runtime.
+
+### Specialist performance
+
+- Gross and net P&L.
+- Fees.
+- Inventory paths.
+- Inventory RMS.
+- Time spent at inventory limits.
+- Quoting coverage.
+- Bid–ask spreads.
+- Fee-adjusted quoted spreads.
+- Predicted versus realized execution statistics.
+- Expected versus realized inventory changes.
+- Quote-center deviations from latent prices.
+
+### Arbitrageur performance
+
+- Net monetary P&L.
+- Fees and execution costs.
+- Physical inventory paths for both legs.
+- Target versus realized inventories.
+- Average utilization and residual imbalance.
+- Residual-hedge exposure and duration.
+- Partial-fill and hedge-repair statistics.
+- Entry, reduction, exit, and reversal activity.
+- Estimated predictive coefficients and innovation variance.
+- Frequency of stability-constraint activation.
+- Frequency of skipped optimization.
+- Conventional calendar-time Sharpe as an evaluation statistic only.
+
+### Market quality and price discovery
+
+Compare simulations with and without the arbitrageur using matched exogenous paths.
+
+Calculate:
+
+- Public log-price deviations from latent log prices.
+- Individual asset pricing MSE.
+- Public spread deviations from the latent spread.
+- Public-versus-latent spread MSE.
+- Public spread persistence.
+- Bid–ask spreads and executable depth.
+- Trading volume.
+- Specialist and liquidity-trader performance.
+
+The arbitrageur's own estimator must not receive the latent-price information used for these ex post research diagnostics.
+
+Do not infer improved fundamental price discovery solely from faster public-spread convergence.
+
+---
+
+# Part XI. Deliverables
+
+Provide:
+
+1. The implemented source-code changes.
+2. Updated configuration files.
+3. Tests and numerical verification results.
+4. Controlled simulation results where computationally feasible.
+5. A summary of the mathematical and computational changes.
+6. A performance comparison against the previous specialist implementation.
+7. A list of outstanding limitations, unresolved bugs, and modeling assumptions.
+
+Explicitly distinguish:
+
+- Exact mathematical reductions.
+- Subjective economic modeling approximations.
+- Numerical discretization approximations.
+- Measured computational improvements.
+- Theoretical computational improvements not yet benchmarked.
+
+The main objective is a correct, economically coherent, computationally tractable first implementation. Do not introduce unrelated strategy mechanisms or change the research objective to obtain more favorable simulated performance.
+
+If computational limitations prevent completing all requested experiments, provide the completed implementation and verified results, identify the bottleneck, and report which tests or simulations remain unexecuted rather than fabricating results.
