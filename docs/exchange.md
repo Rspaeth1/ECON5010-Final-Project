@@ -20,7 +20,7 @@ Only unlimited cash margin is supported. Actual cash and fees are tracked, but `
 
 Each accepted order gets a stable ID, owner, asset, original arrival tick/rank/sequence and separate resting priority. Price leads priority. Equal-price passive priority uses the coordinates at **resting admission**; conversion allocates a fresh exchange sequence at the tick-end boundary. Original taking-arrival coordinates remain unchanged and govern pending retry order. Bootstrap GTC quotes arrive at `(-1,0)`. Partial fills and reductions retain ID, price and priority. Added quantity/repricing requires a new order. Fixed cancel/reduce messages release only live remainders. Inactive late amendments are outcomes; newly infeasible requests are rejected whole without resizing or invoking a policy.
 
-There is no exchange depth cap or one-tick-per-price requirement. The current dealer chooses one desired new bid and ask; retained favorable older orders can occupy additional prices.
+There is no exchange depth cap or one-tick-per-price requirement. The dynamic specialist targets one bid and one ask per asset and cancels its orders at other prices. This is a policy choice. The exchange still accepts multiple orders and price levels.
 
 ## Matching, self orders and pending requests
 

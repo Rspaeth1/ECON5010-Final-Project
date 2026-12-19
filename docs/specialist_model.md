@@ -38,7 +38,9 @@ Root and all hypothetical states require ten desired units per side, capped to r
 
 Candidates include forecast-centered ranges, valuation-adjacent ticks and fee-compatible anchors. Searches refine/expand where needed. An unattainable H-tick positive-fill threshold causes a recorded mandatory-quote fallback, never a no-quote action.
 
-Favorable eligible GTC orders count toward desired outstanding totals. Retained buys are no higher than the desired bid and retained sells no lower than the desired ask, preserving joint fee feasibility. Shared reconciliation retains oldest priority, reduces excess, cancels disqualified orders and adds deficits. Stale fixed requests can be rejected by ordinary venue rules; strategies never change admitted fills or replan intra-tick.
+The dynamic specialist targets one price per feasible side. During candidate evaluation, only eligible GTC orders at that price count toward the desired quantity. The same rule applies when generating messages. An order at any other price is canceled even if it passes the fill threshold. At the selected price, the oldest eligible quantity retains priority, excess is reduced and only the deficit is submitted. An unavoidable threshold conflict can preserve an identical quote to avoid losing priority.
+
+The decision uses the frozen book. Earlier arrivals can fill an old order before cancellation or change the depth available to a replacement. The venue applies its usual capacity and matching rules, so the closing book can differ from the plan.
 
 ## Numerical representation and limitations
 

@@ -1,0 +1,6 @@
+{
+    "julia.NumThreads": "auto",
+    "terminal.integrated.env.windows": {
+        "JULIA_NUM_THREADS": "auto"
+    }
+}

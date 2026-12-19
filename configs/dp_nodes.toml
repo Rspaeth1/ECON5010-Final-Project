@@ -1,0 +1,17 @@
+# Shared resolution settings for the two dynamic programs.
+# The baseline reads this file once per run. Counts are integers.
+# Odd grid sizes allow a central node on symmetric grids.
+
+[dealer.model]
+price_nodes = 21        # Log price in the specialist continuation table
+quote_nodes = 33        # Base candidate prices per side, before extra fee and book prices
+gap_nodes = 5           # Estimated deviation from the equilibrium spread
+distance_nodes = 81     # Quote distance for cumulative fill probabilities
+scenario_count = 5      # Five uses the model's fixed innovation distribution
+
+[arbitrageur]
+spread_nodes = 25       # Public spread deviation
+momentum_nodes = 5      # Predictive effect of the most recent spread movement
+utilization_nodes = 21  # Position size in the two-asset inventory mesh
+imbalance_nodes = 9     # Hedge imbalance in the inventory mesh
+action_nodes = 21       # Budget for depth-adaptive target sizes, plus a separate hold decision

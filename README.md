@@ -21,6 +21,14 @@ Use Julia 1.12. `include("final_project.jl")` also runs from the Julia REPL/VS C
 
 See [exchange rules](docs/exchange.md), [agent interfaces](docs/agents.md), [dynamic specialist mathematics](docs/specialist_model.md), [runtime/data contracts](docs/runtime.md), [DGP/horizon units](docs/model.md), and [specialist verification](docs/specialist_verification.md). See the [CARA/KL requirement audit and results](docs/cara_kl_verification.md).
 
+## Dynamic program grids
+
+Edit [dp_nodes.toml](configs/dp_nodes.toml) to change the specialist and arbitrageur grids. The baseline uses **33 base quote candidates per side** and **25 arbitrageur spread nodes**. Quote sizes stay in the market preset. Changing `scenario_count` from five changes the specialist's innovation distribution.
+
+The bundled market presets specify `dp_nodes_file` relative to the preset. Each invocation reads the grids once for both runs. Inline settings take precedence for custom experiments. Existing single-file configs still load, and saved `config.toml` and `resolved_config.toml` files contain the effective grids so they can be replayed independently. The sensitivity runner accepts parameters such as `dealer.model.quote_nodes` and `arbitrageur.spread_nodes`.
+
+In Julia, use `FinalProject.read_settings(path)` for a merged dictionary or `load_config(path)` for a validated configuration. If you supply a raw dictionary without a file path, relative links resolve from the project's `configs` directory.
+
 ## Current configuration and migration
 
 The editable baseline retains the user's run length and uses **three factors and one pair**, with `max_substep=0.016667` (actual regular spacing 1/60 tick), log-growth input .03, and random latency. These user settings are preserved. Numerical substeps do not add agent decisions or evolve physical time between latency ranks. The dynamic policy is substantially more expensive than the legacy rule; benchmark a shorter run before a long experiment.
@@ -32,12 +40,13 @@ The editable baseline retains the user's run length and uses **three factors and
 | `dealer.policy`, `dealer.horizon` | `"dynamic"`, 10 integer public ticks; `"legacy_as"` is an explicit comparison only |
 | `dealer.model.capital_coefficient` | .10; fixed risk capital = coefficient × effective physical inventory limit × configured initial own price |
 | `dealer.model.minimum_fee_spread`, `minimum_fill_probability` | true: rounded maker roundtrip covers fees; .01 cumulative H-tick fill threshold |
-| Dealer numerical grids | No wealth coordinate; price21, quotes9 per side, gap5, innovations5; starting resolutions, not a convergence claim |
+| Dealer numerical grids | 21 log prices, 33 base quote candidates per side, 5 gaps, 81 fill distances and 5 innovations |
 | `flow.informed_limit` | 200 physical units per asset; total gross capacity is `2N * effective_limit` |
 | `flow.arbitrageur_limit` | 200 physical units per asset; selected-pair continuing entropic DP |
 | `flow.liquidity_limit` | `"unlimited"`; a finite nonnegative bound is optional |
 | `flow.informed_enabled` | `true`; false disables event entries while retaining target-zero liquidation |
 | `flow.informed_lookahead` | 1 public tick, locating the first qualifying nonzero event anywhere inside the window |
+| `flow.informed_hold_ticks` | `"lookahead"` or omitted follows `informed_lookahead`. Set a nonnegative integer for a fixed delay. Zero restores immediate liquidation. |
 | `flow.liquidity_probability` | 1 arrival probability per asset/public tick |
 | `flow.liquidity_buy_probability`, `price_tolerance_rate`, `observation_std` | .5 buy probability; exponential rate100; independent log-observation std .005 |
 | Liquidity size | Uniform over quantity ticks in the physical range 1–3; weighted volumes remain configurable |
@@ -46,9 +55,9 @@ The editable baseline retains the user's run length and uses **three factors and
 | `margin.unlimited` | `true`; false is rejected because funded-mode development is deferred |
 | Latency | Fixed mode uses dealer/liquidity/informed/arbitrageur group order; `mode="random"` draws a fresh uniform per-asset permutation at the start of every public tick; explicit per-asset overrides remain fixed |
 
-The dynamic specialist must maintain positive desired liquidity on every inventory-feasible side. Only the corresponding inventory boundary removes a side; negative marginal utility does not. Favorable eligible GTC quantities are preserved and count toward the ten-unit target. Fill-probability conflicts trigger a candidate-price search and, when unavoidable, a recorded compulsory-quote fallback. Continuation cache version 4 invalidates all previous wealth-state and optional-action values. See the [current equations and reconciliation](docs/specialist_model.md) and [CARA/KL verification](docs/cara_kl_verification.md).
+The dynamic specialist must maintain positive desired liquidity on every inventory-feasible side. Only the corresponding inventory boundary removes a side; negative marginal utility does not. Only eligible GTC quantity at the selected price counts toward the ten-unit target. The specialist cancels orders at other prices and submits the remaining quantity at the selected price. Fill-probability conflicts trigger a candidate-price search and, when unavoidable, a recorded compulsory-quote fallback. Continuation cache version 4 invalidates all previous wealth-state and optional-action values. See the [current equations and reconciliation](docs/specialist_model.md) and [CARA/KL verification](docs/cara_kl_verification.md).
 
-`book.depth`, old liquidity price-distribution/price-weight settings, and `flow.informed_size` are retired. Dealers select one new bid/ask, while favorable retained orders can occupy other prices subject to the fill-probability cancellation rule. Liquidity now submits price-sensitive, explicitly marketable TICK limits. Informed event entries retain their DATE-limit strategy. Taking limit remainders stay pending for the public tick; only surviving GTC/future-DATE quantities become passive at tick end with fresh resting priority. TICK/current-DATE expire first; custom IOC never converts. IOC retains the project's next-asset-latency-step meaning.
+`book.depth`, old liquidity price-distribution/price-weight settings, and `flow.informed_size` are retired. Dynamic specialists target one bid and one ask per asset. Unchanged eligible quotes keep their queue priority. The legacy AS comparison retains its price-bound rule. Liquidity now submits price-sensitive, explicitly marketable TICK limits. Informed event entries retain their DATE-limit strategy. Taking limit remainders stay pending for the public tick; only surviving GTC/future-DATE quantities become passive at tick end with fresh resting priority. TICK/current-DATE expire first; custom IOC never converts. IOC retains the project's next-asset-latency-step meaning.
 
 Dealers now filter noisy own-price observations and use only their paired asset's public BBO midpoint. They do not receive true current references or realized volatility. The .002/.0005 noise defaults and all new preference/numerical defaults are demonstration choices. `gamma`, `sigma`, and `k` affect only `legacy_as`. Dynamic beliefs require fixed cointegration intercepts; the retention example explicitly selects the legacy comparison while preserving the DGP's retention support.
 
@@ -71,7 +80,7 @@ Changing only the reporting horizon leaves generated prices and trading unchange
 
 ```julia
 using TOML
-settings = TOML.parsefile("configs/baseline.toml")
+settings = FinalProject.read_settings("configs/baseline.toml")
 daily_inputs = rebase_settings(settings, 1440.0)
 config = load_config(daily_inputs)
 ```
@@ -99,6 +108,18 @@ julia scripts/run_sensitivity.jl configs/baseline.toml configs/sensitivity.toml 
 
 Each `[[sweep]]` gives a parameter and either `values` or `start/stop/step`. Axes use raw source units: correction values `[10512.0,31536.0]` at the 525600-tick input horizon resolve to `[0.02,0.06]` per tick. Rebase dimensional axes too when rebasing inputs; reporting-only changes need no axis conversion. Compatible agent/exchange cases reuse cached DGP data. Every case saves source/resolved configs, unit metadata and separate flow provenance; sweep metrics use the same indicative-close validity convention as ordinary reporting.
 
+## Paired market comparison
+
+Running `final_project.jl` with the baseline executes one seed twice, first with the arbitrageur and then without. Both markets use the same reference path, trading inputs, and priority draws. The second market starts with fresh books, agents, and accounts. The inactive account retains its place in the arrival roster and sends no messages. An explicitly disabled configuration such as `configs/retention.toml` remains a standalone inactive run. Use a separate output directory for each seed or standalone experiment.
+
+The active run keeps the existing layout in `outputs/garch_ito_baseline/` or the supplied output directory. The inactive run has its own full export in `without_arbitrageur/`. Configuration files on disk stay unchanged. Paired runs collect a decision record every tick for the entry statistics. Both runtime reports list the same one-time reference and trading-input preparation costs.
+
+- `figures/asset_performance.png` and the companion PDF compare average executable bid-ask spread and midpoint RMSE in price units. Each asset uses its own valid two-sided closes in each market.
+- `tables/paper_tables.md` displays both Section 6 tables. Each also has a full-precision CSV and a LaTeX minipage for the draft (`table_1.tex`, `table_2.tex`). The fragments use booktabs and tabularx. Dashes and CSV NaN indicate an undefined mean.
+- Table 1 groups completed decisions from flat inventory by absolute pre-trade deviation and direction. Spread columns use pre-trade ask minus bid. Target and filled percentages condition on attempts, including one-sided fills as zero completed hedge.
+- Table 2 reports active minus inactive. The three pricing errors are mean squared log errors in squared basis points on the intersection of valid two-sided closes for both assets in both markets. Average bid-ask spreads use the figure's samples. Coverage and specialist inventory use all closes.
+- `tables/sample.csv` records the seed, sample sizes, skips, convergence failures, and numerical diagnostics. `tables/agent_pnl.csv` compares terminal net profits. A pair is one observation for a multi-seed study. For that study, average the within-seed differences across independent seeds.
+
 ## Outputs
 
 Missing run, `data/`, and `figures/` directories are created. CSVs go in `data/`, PNGs in `figures/`; source `config.toml`, reloadable per-tick `resolved_config.toml`, unit/flow metadata, environment TOMLs and `summary.txt` stay in the run root. Historical results are not rewritten.
@@ -119,6 +140,6 @@ Agent P&L includes fees and unrealized inventory marked to reference midpoints. 
 
 New researcher-only tables include `dealer_decisions.csv`, `dealer_order_retention.csv`, `informed_decisions.csv`, `informed_orders.csv` and `informed_pnl_decomposition.csv`. Set `dealer.model.diagnostic_interval=0` to disable sampled dealer records. No diagnostic table is a strategy input. See the [requirement audit and measured runtime/convergence results](docs/specialist_verification.md), and run `scripts/benchmark_specialist.jl` / `scripts/check_specialist_numerics.jl` before a long refined-grid experiment.
 
-The active arbitrageur uses fixed capital coefficient .1, KL reference weight100, forgetting factor1, discount half-life multiplier1, and grids spread17/momentum5/utilization21/imbalance9/action21. Set [arbitrageur] enabled=false to isolate the specialist model. Bellman accuracy defaults to .01 currency units; residuals, boundary extensions and nonconvergence are exported. These starting grids are not numerically converged across resolutions. [Arbitrageur mathematics](docs/arbitrageur_model.md) distinguishes the exact reductions from the predictive and numerical approximations.
+The active arbitrageur uses a fixed capital coefficient of 0.1, KL reference weight of 100, forgetting factor of 1 and discount half-life multiplier of 1. The baseline grids have 25 spread nodes, 5 momentum nodes, 21 utilization nodes and 9 imbalance nodes. The default action budget is 21 targets plus hold. Each inventory and spread direction uses both legs' visible depth to select distinct executable sizes. Set [arbitrageur] enabled=false to isolate the specialist model. Bellman accuracy defaults to .01 currency units; residuals, boundary extensions and nonconvergence are exported. These starting grids are not numerically converged across resolutions. [Arbitrageur mathematics](docs/arbitrageur_model.md) distinguishes the exact reductions from the predictive and numerical approximations.
 
 Additional outputs include arbitrageur decisions/realizations, liquidity valuations, closing account states, research performance tables, and arbitrageur/specialist execution PNGs. Calendar annualized Sharpe is an additional evaluation column when physical tick duration is given; it never enters the optimization. The main entry point saves initialization, simulation and allocation measurements in runtime_metadata.toml. Historical verification documents describe superseded versions and are labeled accordingly.

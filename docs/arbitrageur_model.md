@@ -32,7 +32,19 @@ KA=.1*(L1*M1Initial+L2*M2Initial), gammaA=1/KA. The FIRST valid public pair init
 
 V=max_a[-log E exp(-gammaA*(G+beta*VNext))/gammaA] is continuing. There is no liquidation phase, absorbing crossing, extra survival discount or holding penalty. NoTrade holds actual inventory; alpha=0 separately targets flat.
 
-Amax=min(L1*M1,L2*M2/h), a=-sign(z)*alpha*Amax, q1Target=a/M1, q2Target=-h*a/M2, rounded toward zero to quantity ticks. The default alpha grid has21 points in [0,1]. Actual holdings remain two independent coordinates; equilibrium crossings may close, repair or reverse positions.
+Amax=min(L1*M1,L2*M2/h), a=-sign(z)*alpha*Amax, q1Target=a/M1, q2Target=-h*a/M2, rounded toward zero to quantity ticks. Actual holdings remain two independent coordinates. Equilibrium crossings may close, repair or reverse positions.
+
+### Depth-adaptive actions
+
+The live decision and each continuation row build the same menu from the public book, the inventory pair and the sign of z. The parameter `action_nodes` limits the number of utilization targets (default 21, including zero). Hold is always evaluated first, separately from targeting zero inventory. A zero spread leaves just those choices.
+
+For leg i with target sign s, write c = s q_i in quantity ticks. Let D_same be total visible depth available to trade in direction s (asks for a buy, bids for a sell), and D_opposite the depth for a trade in the opposite direction. As alpha increases, the magnitude of the target rises from zero to its size at alpha = 1. A target magnitude k can change the depth-limited request only for
+
+    c - D_opposite < k <= c + D_same.
+
+Intersect this interval with the reachable positive integer ticks. For each tick find the smallest representable alpha that reaches it using the policy's rounding rule. Merge the two legs' thresholds in increasing order, discard repeated executable requests and require executable depth on both legs for entry from flat. Missing-state reductions also consider the former uniform targets and apply the existing risk-reduction test before merging requests. The original signed target determines the submitted quantities and price limits. The frozen book may change before arrival.
+
+When a leg has more thresholds than the budget, sample evenly across its tick ranks, including both endpoints. If the merged list still exceeds the budget, sample across the ordered distinct positive actions, retaining zero and the last reachable action. At budget two only zero and the last action remain when a positive action exists. This is a numerical approximation. Check sensitivity by raising `action_nodes` independently of the inventory triangulation.
 
 Freeze marks, ladders, depth, demand and rank DISTRIBUTIONS. Each hypothetical tick replenishes that frozen execution environment. A customer's before-arbitrageur probability is .5 under independent per-asset random ranks or its configured fixed relative priority. The full size law and nested reservation-price survival intervals determine depletion. Public M proxies latent valuation for this subjective demand belief; customer Y/true S are unavailable.
 

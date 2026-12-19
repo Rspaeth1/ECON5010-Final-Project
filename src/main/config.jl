@@ -97,7 +97,11 @@ struct FlowSpec
     liquidity_tolerance_mean::Float64  # Mean exponential log-price concession per arrival.
     observation_std::Float64  # Independent contemporaneous fundamental log-price noise.
     valuation_model::Symbol  # :fundamental is active; :public_midpoint isolates the historical experiment.
+    informed_hold_ticks::Int  # Public decision ticks to wait after the observed jump.
 end
+# Existing positional callers inherit the same default as a config without a hold override.
+FlowSpec(p,lo,hi,distribution,weights,limit,informed_limit,lookahead,enabled,arb_limit,buy_probability,tolerance_mean,observation_std,valuation_model) =
+    FlowSpec(p,lo,hi,distribution,weights,limit,informed_limit,lookahead,enabled,arb_limit,buy_probability,tolerance_mean,observation_std,valuation_model,lookahead)
 FlowSpec(p,lo,hi,distribution,weights,limit,informed_limit,lookahead,enabled,arb_limit,buy_probability,tolerance_mean) =
     FlowSpec(p,lo,hi,distribution,weights,limit,informed_limit,lookahead,enabled,arb_limit,buy_probability,tolerance_mean,0.005,:fundamental)
 FlowSpec(p,lo,hi,distribution,weights,limit,informed_limit,lookahead,enabled,arb_limit) =
@@ -324,6 +328,8 @@ function validate(config::RunConfig)
     if flow.liquidity_volume_distribution === :weighted
         validate_liquidity_weights(flow.liquidity_volume_weights, length(size_ticks), "liquidity_volume_weights")
     end
+    flow.informed_hold_ticks >= 0 ||
+        throw(ArgumentError("flow.informed_hold_ticks must be nonnegative"))
     flow.informed_lookahead >= 0 ||
         throw(ArgumentError("informed lookahead must be a nonnegative number of periods"))
     isfinite(config.dealer_horizon) && config.dealer_horizon > 0 ||
@@ -404,15 +410,15 @@ function load_latency(settings)
     return LatencySpec(Symbol(mode), group_order, asset_orders, seed)
 end
 
-# Read the TOML sections and turn them into the parameter types used by the simulator.
-function load_config(file::AbstractString)
-    return load_config(TOML.parsefile(file))
-end
+include("dp_nodes.jl")
+
+# Resolve links relative to the input file even when Julia runs in a different directory.
+load_config(file::AbstractString) = load_config(read_settings(file))
 
 # Resolve source units once at this boundary; all runtime constructors and consumers remain per tick.
 function load_config(source::AbstractDict)
     source_time = load_time_scale(source)
-    settings = rebase_settings(source, 1.0)
+    settings = resolve_dp_nodes!(rebase_settings(source, 1.0))
     run = settings["run"]  # Length and random seed
     market = settings["fundamentals"]  # Ordinary market moves and aggregate jump settings
     flow = settings["flow"]  # Customer trading settings
@@ -477,6 +483,9 @@ function load_config(source::AbstractDict)
     get(flow, "informed_enabled", true) isa Bool || throw(ArgumentError("flow.informed_enabled must be true or false"))
     lookahead = get(flow, "informed_lookahead", 1)
     lookahead isa Int && !(lookahead isa Bool) || throw(ArgumentError("flow.informed_lookahead must be an integer tick count"))
+    hold = get(flow, "informed_hold_ticks", "lookahead")
+    isequal(hold, "lookahead") && (hold = lookahead)
+    hold isa Int || throw(ArgumentError("flow.informed_hold_ticks must be a nonnegative integer or \"lookahead\""))
     volume_distribution isa String ||
         throw(ArgumentError("liquidity distributions must be strings"))
     flows = FlowSpec(flow["liquidity_probability"], min_size, max_size,
@@ -488,7 +497,7 @@ function load_config(source::AbstractDict)
         haskey(flow,"price_tolerance_rate") ? inv(checked_unit_number(flow["price_tolerance_rate"],"flow.price_tolerance_rate";positive=true)) :
             checked_unit_number(get(flow,"liquidity_tolerance_mean",0.01),"flow.liquidity_tolerance_mean";positive=true),
         checked_unit_number(get(flow,"observation_std",0.005),"flow.observation_std";nonnegative=true),
-        Symbol(get(flow,"valuation_model","fundamental")))
+        Symbol(get(flow,"valuation_model","fundamental")), hold)
 
     # Store starting bankrolls by the same account names that appear in the fill ledger.
     bankrolls = Dict{Symbol,Float64}(Symbol(id) => bankroll for

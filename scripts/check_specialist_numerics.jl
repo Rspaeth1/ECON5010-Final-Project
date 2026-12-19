@@ -4,10 +4,13 @@ include(joinpath(@__DIR__,"..","src","main","FinalProject.jl"))
 using .FinalProject, TOML
 const F=FinalProject
 function check_specialist_numerics()
-    source=TOML.parsefile(joinpath(@__DIR__,"..","configs","baseline.toml"))
+    source=F.read_settings(joinpath(@__DIR__,"..","configs","baseline.toml"))
     source["run"]["periods"]=0
     println("Julia=",VERSION," CPU=",Sys.CPU_NAME," H=",source["dealer"]["horizon"])
-    for (label,ns,na,nd,solver) in (("starting",21,9,5,"cached"),
+    # Include today's configuration alongside the original fixed comparison grids.
+    current=load_config(source).dealers[1].model
+    for (label,ns,na,nd,solver) in (("configured",current.price_nodes,current.quote_nodes,current.gap_nodes,string(current.solver)),
+        ("starting",21,9,5,"cached"),
         ("refined",41,17,9,"cached"),("further_refined",61,25,13,"cached"),
         ("local_reference",21,9,5,"local_reference"))
         model=source["dealer"]["model"]

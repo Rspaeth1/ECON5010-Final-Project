@@ -11,7 +11,7 @@ tick_duration_seconds = 60.0
 [resolved_dgp]
 initial_price = 100.0
 jump_magnitude_mean = 5.0
-jump_rate = 0.0006849315068493151
+jump_rate = 0.001902587519025875
 jump_scale = 0.01
 jump_up_probability = 0.5
 log_growth = 5.7077625570776255e-8
@@ -30,7 +30,7 @@ schema = 2
         alpha = 0.05
         beta = 0.9
         eta = 0.01
-        initial_variance = 1.0410958904109604e-5
+        initial_variance = 1.1141552511415541e-5
         omega = 4.0e-7
         zeta = 1.0e-7
     [[resolved_dgp.factors]]
@@ -42,7 +42,7 @@ schema = 2
         alpha = 0.05
         beta = 0.9
         eta = 0.005
-        initial_variance = 5.205479452054802e-6
+        initial_variance = 5.570776255707771e-6
         omega = 2.0e-7
         zeta = 5.0e-8
     [[resolved_dgp.factors]]
@@ -54,7 +54,7 @@ schema = 2
         alpha = 0.05
         beta = 0.9
         eta = 0.02
-        initial_variance = 1.8221917808219203e-5
+        initial_variance = 1.9683105022831077e-5
         omega = 8.0e-7
         zeta = 7.0e-8
 

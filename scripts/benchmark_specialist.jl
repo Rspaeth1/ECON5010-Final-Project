@@ -4,7 +4,7 @@ include(joinpath(@__DIR__,"..","src","main","FinalProject.jl"))
 using .FinalProject, TOML, Random, Statistics
 const F=FinalProject
 function benchmark_specialist(periods::Int=120,seed::Union{Nothing,Int}=nothing)
-    source=TOML.parsefile(joinpath(@__DIR__,"..","configs","baseline.toml"))
+    source=F.read_settings(joinpath(@__DIR__,"..","configs","baseline.toml"))
     source["run"]["periods"]=periods
     isnothing(seed) || (source["run"]["seed"]=seed)
     println("Julia=",VERSION," CPU=",Sys.CPU_NAME," CPU_threads=",Sys.CPU_THREADS," Julia_threads=",Threads.nthreads()," seed=",source["run"]["seed"])

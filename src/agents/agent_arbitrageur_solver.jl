@@ -32,44 +32,71 @@ struct ArbitrageurValueSolution
     allocated_bytes::Int
 end
 
-# Aggregating equivalent kernels is exact within the inventory-interpolated discretization.
+# Preserve the original signature comparison, including signed zeros.
+function same_execution_kernel(kernel::ArbitrageurExecutionKernel,ids::Vector{Int},coefficients::Vector{Float64})
+    kernel.indices==ids || return false
+    for i in eachindex(ids)
+        isequal(kernel.log_weights[i],coefficients[ids[i]]) || return false
+    end
+    return true
+end
+
+# Only identical execution rows can be collapsed. Keep the first in action order.
 function arbitrageur_execution_kernels(environment::ArbitrageurExecutionEnvironment,mesh::ArbitrageurInventoryMesh,
                                       model::ArbitrageurPredictiveModel,spec::ArbitrageurSpec)
     rows=Vector{ArbitrageurExecutionKernel}[]
     leg_cache=Dict{Tuple{Int,Int},Vector{ArbitrageurLegFill}}()
     projection_cache=Dict{NTuple{2,Int},Tuple{NTuple{3,Int},NTuple{3,Float64}}}()
-    for direction in (-1,0,1),q in mesh.ticks
-        kernels=ArbitrageurExecutionKernel[];seen=Set{Any}()
-        for alpha in (nothing,range(0.0,1.0;length=spec.action_nodes)...)
-            target=isnothing(alpha) ? q : arbitrageur_target(environment,Float64(direction),alpha)
+    index=ArbitrageurTriangleIndex(mesh)
+    actions=ArbitrageurActionGrid(environment)
+    # Reuse scratch storage across actions, copying only the retained rows.
+    coeff=fill(-Inf,length(mesh.ticks))
+    touched=Int[]
+    used=falses(length(mesh.ticks))
+    for direction in (-1.0,0.0,1.0),q in mesh.ticks
+        alphas=arbitrageur_action_alphas(actions,q,direction,spec)
+        kernels=ArbitrageurExecutionKernel[]
+        for ai in 0:length(alphas)
+            target=ai==0 ? q : arbitrageur_target(environment,direction,alphas[ai])
             request=(target[1]-q[1],target[2]-q[2])
-            first=get!(leg_cache,(1,request[1])) do
-                arbitrageur_leg_fill_distribution(environment,1,request[1])
+            # Capping here only reuses equivalent modeled fill distributions.
+            effective=ntuple(i->clamp(request[i],-actions.sells[i],actions.buys[i]),2)
+            first=get!(leg_cache,(1,effective[1])) do
+                arbitrageur_leg_fill_distribution(environment,1,effective[1])
             end
-            second=get!(leg_cache,(2,request[2])) do
-                arbitrageur_leg_fill_distribution(environment,2,request[2])
+            second=get!(leg_cache,(2,effective[2])) do
+                arbitrageur_leg_fill_distribution(environment,2,effective[2])
             end
             if q==(0,0) && target!=(0,0)
                 all(request[i]!=0 && any(f->f.ticks!=0,i==1 ? first : second) for i in 1:2) || continue
             end
-            coefficients=Dict{Int,Float64}()
+            empty!(touched)
             for a in first,b in second
                 probability=a.probability*b.probability
                 probability>0 || continue
                 post=(q[1]+a.ticks,q[2]+b.ticks)
                 indices,weights=get!(projection_cache,post) do
-                    arbitrageur_inventory_weights(mesh,post)
+                    arbitrageur_inventory_weights(mesh,post,index)
                 end
                 for k in 1:3
                     weights[k]>0 || continue
                     term=log(probability)+model.gamma*(a.cost+b.cost)+log(weights[k])
-                    coefficients[indices[k]]=log_add_exp(get(coefficients,indices[k],-Inf),term)
+                    id=indices[k]
+                    if !used[id]
+                        push!(touched,id)
+                        used[id]=true
+                    end
+                    coeff[id]=log_add_exp(coeff[id],term)
                 end
             end
-            indices=sort!(collect(keys(coefficients)));log_weights=[coefficients[i] for i in indices]
-            signature=(Tuple(indices),Tuple(log_weights))
-            signature in seen && continue
-            push!(seen,signature);push!(kernels,ArbitrageurExecutionKernel(indices,log_weights))
+            sort!(touched)
+            if !any(kernel->same_execution_kernel(kernel,touched,coeff),kernels)
+                push!(kernels,ArbitrageurExecutionKernel(copy(touched),[coeff[i] for i in touched]))
+            end
+            for id in touched
+                coeff[id]=-Inf
+                used[id]=false
+            end
         end
         isempty(kernels) && error("no-trade kernel missing")
         push!(rows,kernels)
@@ -104,12 +131,15 @@ function arbitrageur_workspace(environment::ArbitrageurExecutionEnvironment,mode
     return ArbitrageurWorkspace(grid,model,environment,transitions,kernels,holdings,mgf,signs,hits,overshoot)
 end
 
+# These five quadrature probabilities are fixed across states, sweeps and ticks.
+const FIVE_PRICE_LOG_WEIGHTS = map(log, FIVE_PRICE_WEIGHTS)
+
 # The execution interpolation is a positive projection of the post-decision B function.
 # It is a numerical inventory discretization, not an assumption that both orders fill or that hedges are exact.
-function arbitrageur_bellman!(next::Matrix{Float64},post::Matrix{Float64},values::Matrix{Float64},workspace::ArbitrageurWorkspace)
+function arbitrageur_bellman_columns!(next::Matrix{Float64},post::Matrix{Float64},values::Matrix{Float64},workspace::ArbitrageurWorkspace,columns)
     model=workspace.model;grid=workspace.grid;nq=size(values,1)
-    weights=FIVE_PRICE_WEIGHTS
-    @inbounds for p in axes(values,2)
+    log_weights=FIVE_PRICE_LOG_WEIGHTS
+    @inbounds for p in columns
         z=grid.z[(p-1)%length(grid.z)+1]
         m2=model.mu2+model.correction2*model.decay_integral*z
         for q in 1:nq
@@ -121,7 +151,7 @@ function arbitrageur_bellman!(next::Matrix{Float64},post::Matrix{Float64},values
                     continuation+=transition.weights[k]*values[q,transition.indices[k]]
                 end
                 holding=b*(transition.znext-z)+u*(m2+model.covariance_ratio*(transition.znext-model.phi0*z))
-                total=log_add_exp(total,log(weights[j])-model.gamma*(holding+model.beta*continuation))
+                total=log_add_exp(total,log_weights[j]-model.gamma*(holding+model.beta*continuation))
             end
             post[q,p]=workspace.residual_log_mgf[q]+total
         end
@@ -137,6 +167,22 @@ function arbitrageur_bellman!(next::Matrix{Float64},post::Matrix{Float64},values
             end
             next[q,p]=-best/model.gamma
         end
+    end
+    return nothing
+end
+
+# Read the prior iterate throughout the sweep. Each column owns its post and next
+# entries. Join all workers before the caller measures the residual or swaps arrays.
+function arbitrageur_bellman!(next::Matrix{Float64},post::Matrix{Float64},values::Matrix{Float64},workspace::ArbitrageurWorkspace)
+    np=size(values,2)
+    workers=min(np,Threads.nthreads(:default))
+    if workers==1
+        return arbitrageur_bellman_columns!(next,post,values,workspace,axes(values,2))
+    end
+    Threads.@threads :dynamic for k in 1:workers
+        first_col=fld((k-1)*np,workers)+1
+        last_col=fld(k*np,workers)
+        arbitrageur_bellman_columns!(next,post,values,workspace,first_col:last_col)
     end
     return nothing
 end

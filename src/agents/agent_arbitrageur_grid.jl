@@ -86,26 +86,72 @@ function arbitrageur_inventory_mesh(environment::ArbitrageurExecutionEnvironment
     return ArbitrageurInventoryMesh(ticks,points,arbitrageur_triangulation(points),Dict(q=>i for (i,q) in enumerate(ticks)),environment.limits,qt)
 end
 
+# Each workspace gets its own index. Bins retain triangulation order so a
+# shared edge (including the tolerance band) selects the same first triangle.
+const INVENTORY_WEIGHT_TOLERANCE=1e-11
+struct ArbitrageurTriangleIndex
+    bins::Matrix{Vector{NTuple{3,Int}}}
+end
+
+@inline function arbitrageur_bin(x::Float64,n::Int)
+    return clamp(1+floor(Int,(clamp(x,-1.0,1.0)+1.0)*(n/2)),1,n)
+end
+
+function ArbitrageurTriangleIndex(mesh::ArbitrageurInventoryMesh)
+    n=clamp(ceil(Int,sqrt(length(mesh.triangles)/2)),2,64)
+    bins=[NTuple{3,Int}[] for _ in 1:n, _ in 1:n]
+    for t in mesh.triangles
+        a,b,c=(mesh.points[i] for i in t)
+        area2=abs(triangle_orientation(a,b,c))
+        # In [-1,1]^2 an orientation has absolute error below 64 eps.
+        # Allow for two ratios, subtraction in w3, and the box width.
+        # Unreliable bounds must never prune a possible first match.
+        if area2>128*eps(Float64) && all(v->max(abs(v[1]),abs(v[2]))<=1.0,(a,b,c))
+            pad=8*INVENTORY_WEIGHT_TOLERANCE+4096*eps(Float64)/area2
+            ranges=ntuple(2) do i
+                lo=prevfloat(min(a[i],b[i],c[i])-pad)
+                hi=nextfloat(max(a[i],b[i],c[i])+pad)
+                arbitrageur_bin(lo,n):arbitrageur_bin(hi,n)
+            end
+        else
+            ranges=(1:n,1:n)
+        end
+        for j in ranges[2],i in ranges[1]
+            push!(bins[i,j],t)
+        end
+    end
+    return ArbitrageurTriangleIndex(bins)
+end
+
 # Barycentric weights preserve both inventory coordinates and reproduce affine functions exactly.
-function arbitrageur_inventory_weights(mesh::ArbitrageurInventoryMesh,q::NTuple{2,Float64})
+function arbitrageur_inventory_weights(mesh::ArbitrageurInventoryMesh,q::NTuple{2,Float64},
+                                       index::Union{Nothing,ArbitrageurTriangleIndex}=nothing)
     key=(round(Int,q[1]),round(Int,q[2]))
     if q==(Float64(key[1]),Float64(key[2])) && haskey(mesh.exact,key)
         i=mesh.exact[key];return (i,i,i),(1.0,0.0,0.0)
     end
     p=(q[1]/mesh.limits[1],q[2]/mesh.limits[2])
     abs(p[1])<=1+1e-12 && abs(p[2])<=1+1e-12 || throw(ArgumentError("inventory interpolation outside physical feasibility"))
-    for t in mesh.triangles
+    if isnothing(index)
+        candidates=mesh.triangles
+    else
+        n=size(index.bins,1)
+        candidates=index.bins[arbitrageur_bin(p[1],n),arbitrageur_bin(p[2],n)]
+    end
+    for t in candidates
         a,b,c=(mesh.points[i] for i in t);denominator=triangle_orientation(a,b,c)
         w1=triangle_orientation(p,b,c)/denominator;w2=triangle_orientation(a,p,c)/denominator;w3=1-w1-w2
-        if min(w1,w2,w3)>= -1e-11
+        if min(w1,w2,w3)>= -INVENTORY_WEIGHT_TOLERANCE
             weights=(max(0.0,w1),max(0.0,w2),max(0.0,w3));total=sum(weights)
             return t,ntuple(i->weights[i]/total,3)
         end
     end
+    isnothing(index) || return arbitrageur_inventory_weights(mesh,q)
     error("physical inventory is not covered by the triangulation")
 end
-arbitrageur_inventory_weights(mesh::ArbitrageurInventoryMesh,q::NTuple{2,Int})=
-    arbitrageur_inventory_weights(mesh,(Float64(q[1]),Float64(q[2])))
+arbitrageur_inventory_weights(mesh::ArbitrageurInventoryMesh,q::NTuple{2,Int},
+                              index::Union{Nothing,ArbitrageurTriangleIndex}=nothing)=
+    arbitrageur_inventory_weights(mesh,(Float64(q[1]),Float64(q[2])),index)
 
 # The predictive grid is signed; eta is removed only for an exactly zero momentum coefficient.
 struct ArbitrageurGrid

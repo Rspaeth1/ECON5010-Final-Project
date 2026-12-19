@@ -1,0 +1,17 @@
+\par\noindent\begin{minipage}{\linewidth}
+\refstepcounter{table}\textbf{Table \thetable\quad Pricing accuracy, specialist inventory, and trader profit}\par\smallskip
+\small\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.1}
+\begin{tabularx}{\linewidth}{@{}Xrrr@{}}\toprule
+\textbf{Outcome} & \textbf{Inactive} & \textbf{Active} & \textbf{Change} \\ \midrule
+Asset 1 mean squared error (squared bp) & 1090.05 & 1076.83 & -13.23 \\
+Asset 2 mean squared error (squared bp) & 783.47 & 784.67 & 1.20 \\
+Spread mean squared error (squared bp) & 960.12 & 939.30 & -20.82 \\
+Both books two-sided (\% of closes) & 99.44 & 99.51 & 0.07 \\
+Asset 1 average bid-ask spread (price units) & 2.24671 & 2.24914 & 0.00243 \\
+Asset 2 average bid-ask spread (price units) & 2.25547 & 2.26341 & 0.00794 \\
+Mean absolute specialist position (units) & 26.11 & 21.83 & -4.28 \\
+Arbitrageur net profit (currency) & 0.00 & -42.57 & -42.57 \\
+\bottomrule\end{tabularx}\par
+{\footnotesize\textit{Notes.} Active minus inactive, one seed (5010). Errors use 1432 common two-sided closes out of 1441. Coverage and absolute positions use all closes. Spreads use each asset's two-sided closes. Profit includes fees and terminal holdings marked at fundamentals. 0 failed solves and 10 skipped decisions.\par}
+\end{minipage}\par

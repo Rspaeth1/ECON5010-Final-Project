@@ -1,9 +1,9 @@
-flow_preparation_seconds = 0.5172841
+flow_preparation_seconds = 0.3397886
 full_simulation_completed = true
-initialization_allocated_bytes = 1107968222
-initialization_seconds = 8.6269422
-output_seconds = 20.5261776
+initialization_allocated_bytes = 663397227
+initialization_seconds = 4.4058961
+output_seconds = 6.081695
 public_steps = 1441
-reference_preparation_seconds = 6.1866501
-simulation_allocated_bytes = 61644612190
-simulation_seconds = 1480.5973902
+reference_preparation_seconds = 2.1407308
+simulation_allocated_bytes = 106131301296
+simulation_seconds = 584.3166398

@@ -5,6 +5,9 @@ using TOML
 project_root = dirname(@__DIR__)  # Locate the project even when running from another folder.
 if !isdefined(@__MODULE__, :FinalProject)
     include(joinpath(project_root, "src", "main", "FinalProject.jl"))
+elseif !isdefined(FinalProject, :resolve_dp_nodes!)
+    # A VS Code session can still have the simulator from before the grid file was introduced.
+    Base.include(FinalProject, joinpath(project_root, "src", "main", "dp_nodes.jl"))
 end
 using .FinalProject
 using .FinalProject: first_asset
@@ -64,7 +67,7 @@ end
 
 # Run the full grid, using a fresh copy of the base config for each case.
 function run_sensitivity(base_file, sweep_file, output_parent)
-    base = TOML.parsefile(base_file)
+    base = FinalProject.read_settings(base_file)
     specs = get(TOML.parsefile(sweep_file), "sweep", nothing)
     specs isa AbstractVector && !isempty(specs) && all(spec -> spec isa AbstractDict, specs) ||
         throw(ArgumentError("provide at least one [[sweep]] table"))

@@ -7,6 +7,7 @@ mutable struct Dealer <: TradingAgent
     problem::DealerProblem
     belief::DealerBeliefState
     cache::DealerContinuationCache
+    fill_cache::DealerFillCache
     last_diagnostic::NamedTuple
     last_order_diagnostics::Vector{NamedTuple}
 end
@@ -20,7 +21,7 @@ function Dealer(config::RunConfig,asset::Int)
     original=config.dealers[asset]
     spec=DealerSpec(original.gamma,original.sigma,original.k,original.limit,original.quote_quantity,problem.model)
     return Dealer(Symbol("dealer_$asset"),asset,spec,config.dealer_horizon,problem,belief,
-        DealerContinuationCache(),NamedTuple(),NamedTuple[])
+        DealerContinuationCache(),DealerFillCache(problem),NamedTuple(),NamedTuple[])
 end
 agent_group(::Dealer)=:dealer
 agent_assets(agent::Dealer,::Int)=agent.asset:agent.asset
@@ -52,9 +53,15 @@ function dealer_root_quotes(agent::Dealer,q::Int;context::Union{Nothing,AgentCon
             predicted_model_inventory_change=0.0,predicted_model_bid_probability=0.0,predicted_model_ask_probability=0.0)
     end
     problem.quote_ticks>0 || throw(ArgumentError("mandatory specialist quote quantity must be positive"))
+    fill_cache=agent.fill_cache
+    if fill_cache.time!=state.time || fill_cache.problem!==problem
+        empty!(fill_cache.values)
+        fill_cache.problem=problem
+        fill_cache.time=state.time
+    end
     midpoint=dealer_demand_valuation(agent)
     retention=isnothing(context) ? empty_retention :
-        dealer_order_probabilities(context,problem,agent.asset,state.deviation,midpoint;posterior_variance=state.variance)
+        dealer_order_probabilities(context,problem,agent.asset,state.deviation,midpoint;posterior_variance=state.variance,fill_cache)
     own_ids=isnothing(context) ? () : Tuple(order.id for order in context.own.orders)
     old_probabilities=Dict(row.order_id=>row.cumulative_fill_probability for row in retention[3])
     bbo=isnothing(context) ? Quote(NaN,NaN) : best_bid_ask(observed_book(context,agent.asset))
@@ -86,7 +93,7 @@ function dealer_root_quotes(agent::Dealer,q::Int;context::Union{Nothing,AgentCon
                     end
                     estimate=get!(estimates,(side,price)) do
                         dealer_quote_fill_estimate(context,problem,agent.asset,side,capacity,price,midpoint,
-                            state.deviation,retention,own_ids,old_probabilities,state.variance)
+                            state.deviation,retention,own_ids,old_probabilities,state.variance;fill_cache)
                     end
                     eligible=estimate.covered_by_resting || estimate.probability>=problem.model.minimum_fill_probability && (side,price) ∉ retention[2]
                     eligible || (qualified[i]=-Inf)
@@ -142,7 +149,8 @@ function agent_plan(agent::Dealer,context::AgentContext)
     midpoint=dealer_demand_valuation(agent)
     messages,order_diagnostics=dealer_reconcile(context,agent.problem,agent.asset,result.bid,result.ask,
         agent.belief.deviation,midpoint,result.retention;
-        threshold_conflicts=(result.bid_threshold_conflict,result.ask_threshold_conflict),posterior_variance=agent.belief.variance)
+        threshold_conflicts=(result.bid_threshold_conflict,result.ask_threshold_conflict),posterior_variance=agent.belief.variance,
+        fill_cache=agent.fill_cache)
     reconciled=time_ns()
     agent.last_order_diagnostics=order_diagnostics
     agent.last_diagnostic=(time=context.time,agent=agent.id,asset=agent.asset,

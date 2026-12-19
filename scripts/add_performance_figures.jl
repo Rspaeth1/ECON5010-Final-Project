@@ -95,7 +95,21 @@ if abspath(PROGRAM_FILE)==@__FILE__
     println("Reading saved accounting and price reports..."); flush(stdout)
     inputs=read_performance_inputs(directory)
     println("Writing agent and asset performance figures..."); flush(stdout)
-    write_performance_figures(joinpath(directory,"figures"),inputs.reference_prices,inputs.quotes,inputs.accounts,inputs.fills;
+    # Paired exports should keep the same comparison when figures are refreshed from disk.
+    other_dir = joinpath(directory,"without_arbitrageur")
+    compare = inputs.config.arbitrageur.enabled && isfile(joinpath(other_dir,"config.toml"))
+    if compare
+        expected = FinalProject.TOML.parsefile(joinpath(directory,"config.toml"))
+        get!(expected,"arbitrageur",Dict{String,Any}())["enabled"] = false
+        expected == FinalProject.TOML.parsefile(joinpath(other_dir,"config.toml")) ||
+            error("Saved market configurations differ beyond arbitrageur participation")
+        other = read_performance_inputs(other_dir)
+        inputs.reference_prices == other.reference_prices || error("Saved reference paths differ")
+        include(joinpath(@__DIR__,"comparison_figure.jl"))
+        inactive_assets = FinalProject.asset_performance_metrics(other.quotes,other.reference_prices)
+    end
+    plotted = write_performance_figures(joinpath(directory,"figures"),inputs.reference_prices,inputs.quotes,inputs.accounts,inputs.fills;
         quantity_tick=inputs.config.quantity_tick)
+    compare && write_comparison_figure(joinpath(directory,"figures"),inactive_assets,plotted.assets)
     println("Wrote agent_performance.png and asset_performance.png to ",joinpath(directory,"figures"))
 end

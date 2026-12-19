@@ -1,3 +1,5 @@
+dp_nodes_file = "dp_nodes.toml"
+
 # Source horizon units preserve the previous per-tick model; these are not calibrated annual values.
 [time]
 tick_duration_seconds = 60.0
@@ -60,15 +62,10 @@ minimum_fill_probability = 0.01
 information_precision = 0.0
 specialist_noise_std = 0.002
 integrated_noise_std = 0.0005
-price_nodes = 21
-quote_nodes = 9
-scenario_count = 5
-gap_nodes = 5
 inventory_block_ticks = 10
 price_half_width = 0.03
 gap_half_width = 0.02
 quote_range_multiple = 4.0
-distance_nodes = 81
 cache_entries = 32
 solver = "cached"
 diagnostic_interval = 100  # Zero disables sampled dealer diagnostics.
@@ -90,6 +87,8 @@ liquidity_volume_distribution = "uniform"
 liquidity_limit = "unlimited"
 informed_limit = 200
 informed_lookahead = 1
+# Follow informed_lookahead, or use a fixed number of public ticks (0 starts liquidation at the jump tick).
+informed_hold_ticks = "lookahead"
 
 [margin]
 unlimited = true
@@ -135,10 +134,5 @@ capital_coefficient = 0.1
 discount_halflife_multiplier = 1.0
 reference_weight = 100.0
 forgetting_factor = 1.0
-spread_nodes = 17
-momentum_nodes = 5
-utilization_nodes = 21
-imbalance_nodes = 9
-action_nodes = 21
 value_tolerance = 0.01
 max_iterations = 2000

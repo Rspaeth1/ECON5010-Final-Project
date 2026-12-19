@@ -24,4 +24,8 @@ include("helpers.jl")
     include("specialist_integration.jl")
     include("mandatory_quoting.jl")
     include("cara_kl.jl")
+    include("cpu_optimizations.jl")
+    include("workspace_optimizations.jl")
+    include("paired_experiment.jl")
+    include("dp_nodes.jl")
 end

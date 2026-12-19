@@ -5,6 +5,8 @@ const case_source=abspath(ARGS[1]);const case_stage=ARGS[2];const case_output=ab
 include(joinpath(case_source,"src/main/FinalProject.jl"))
 using .FinalProject
 const F=FinalProject
+# A comparison can load an older simulator that predates shared node settings.
+include(joinpath(@__DIR__,"..","src","main","dp_nodes.jl"))
 function comparison_rows(file,rows)
     open(file,"w") do io
         isempty(rows)&&return
@@ -16,11 +18,11 @@ function comparison_rows(file,rows)
 end
 function compare_case()
     config_file=length(ARGS)>=5 ? abspath(ARGS[5]) : joinpath(case_source,"configs/baseline.toml")
-    s=TOML.parsefile(config_file);s["run"]["periods"]=length(ARGS)>3 ? parse(Int,ARGS[4]) : 240
+    s=read_settings(config_file);s["run"]["periods"]=length(ARGS)>3 ? parse(Int,ARGS[4]) : 240
     s["dealer"]["model"]["diagnostic_interval"]=1
     if case_stage!="previous"
         pop!(s["dealer"]["model"],"wealth_nodes",nothing);pop!(s["dealer"]["model"],"utility_epsilon",nothing)
-        s["arbitrageur"]=Dict("enabled"=>case_stage=="complete")
+        get!(s,"arbitrageur",Dict{String,Any}())["enabled"]=case_stage=="complete"
         s["dealer"]["model"]["minimum_fee_spread"]=case_stage!="cara_only"
         s["flow"]["valuation_model"]=case_stage in ("revised_liquidity","complete") ? "fundamental" : "public_midpoint"
         s["flow"]["observation_std"]=case_stage in ("revised_liquidity","complete") ? .005 : 0.0

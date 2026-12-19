@@ -1,5 +1,7 @@
 # CARA/KL implementation and verification — 2026-12-10
 
+> The results below predate the change to specialist repricing. The [current specialist policy](specialist_model.md) retains eligible orders only at the selected price. The historical comparisons used the earlier price-bound rule.
+
 The authoritative source is the attached **Implement CARA Specialists and a KL-Adaptive Dynamic Cross-Asset Arbitrageur** specification, preserved at `.cache/cara_kl/specification.txt`. The user separately authorized using the last fully observed predictive state for missing-state risk-reducing valuation only, with no new convergence exposure.
 
 The implementation is complete. The mathematical regression suite passes **90,353 assertions** on Julia1.12.7. Controlled comparisons use241 public decisions (ticks0–240), seed5010 and a frozen pre-edit configuration. They do not represent a completed long baseline run. The editable baseline was subsequently changed by the user to1440 ticks and correction inputs6072; those edits are preserved. The experiment DGP remains pinned to the saved earlier configuration, with corrections21024 at the525600-tick source horizon.

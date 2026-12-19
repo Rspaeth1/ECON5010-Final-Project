@@ -17,11 +17,13 @@ function equal_allocation(total::Int, capacities::AbstractVector{Int}, rng::Abst
     return result
 end
 
-# Cache only public observations and the active target allocation, with no live exchange references.
+# Cache public observations, the authorized jump tick and the active allocation.
 mutable struct InformedTrader <: TradingAgent
     id::Symbol
     limit::Float64
     lookahead::Int
+    hold_ticks::Int
+    jump_tick::Int
     enabled::Bool
     spreads::Vector{Float64}
     spread_times::Vector{Int}
@@ -34,7 +36,8 @@ end
 function InformedTrader(config::RunConfig)
     n = 2 * length(config.pairs)
     seed = named_seed(UInt64(config.seed), "agent/informed/allocation")
-    return InformedTrader(:informed, config.flow.informed_limit, config.flow.informed_lookahead, config.flow.informed_enabled,
+    return InformedTrader(:informed, config.flow.informed_limit, config.flow.informed_lookahead,
+        config.flow.informed_hold_ticks, 0, config.flow.informed_enabled,
         fill(NaN, n), fill(-1, n), fill(NaN, n), 0, zeros(Int, n), Xoshiro(seed),NamedTuple[])
 end
 agent_group(::InformedTrader) = :informed
@@ -74,6 +77,11 @@ function agent_plan(agent::InformedTrader, context::AgentContext)
         end
     end
     active = agent.enabled && signal.event_id != 0
+    # A newly visible event supersedes the prior hold. Use the event tick,
+    # so repeated decisions and early fills cannot restart the clock.
+    active && (agent.jump_tick = signal.jump_time)
+    holding = agent.enabled && !active && 0 < agent.jump_tick <= context.time &&
+        context.time - agent.jump_tick < agent.hold_ticks
     if active && agent.allocation_event != signal.event_id
         per_asset = something(actions.limit, tick_count(agent.limit, actions.quantity_tick))
         gross = Int128(n) * per_asset
@@ -85,15 +93,17 @@ function agent_plan(agent::InformedTrader, context::AgentContext)
     empty!(agent.last_diagnostics)
     for asset in 1:n
         if !active
+            # Hold actual fills only. Reconcile stale orders without replenishing a partial entry.
+            target = holding ? actions.inventory[asset] : 0
             push!(agent.last_diagnostics,(time=context.time,asset=asset,event_id=0,event_time=NaN,
-                signal_price=NaN,target_ticks=0,entry_limit=NaN))
-            append!(messages, reconcile_inventory(context, asset, 0; market = true, tif = TICK()))
+                signal_price=NaN,target_ticks=target,entry_limit=NaN,holding=holding && target != 0))
+            append!(messages, reconcile_inventory(context, asset, target; market = true, tif = TICK()))
             continue
         end
         midpoint, spread = agent.midpoints[asset], agent.spreads[asset]
         if !(isfinite(midpoint) && midpoint > 0 && isfinite(spread))
             push!(agent.last_diagnostics,(time=context.time,asset=asset,event_id=signal.event_id,event_time=signal.event_time,
-                signal_price=signal.midpoints[asset],target_ticks=0,entry_limit=NaN))
+                signal_price=signal.midpoints[asset],target_ticks=0,entry_limit=NaN,holding=false))
             # No authorized price history exists yet; cancel stale intentions and await an observation.
             append!(messages, reconcile_sides(context, asset, 0, 0, nothing, nothing, DATE(signal.jump_time - 1)))
             continue
@@ -110,7 +120,7 @@ function agent_plan(agent::InformedTrader, context::AgentContext)
             append!(messages, reconcile_inventory(context, asset, target; price, tif = DATE(signal.jump_time - 1)))
         end
         push!(agent.last_diagnostics,(time=context.time,asset=asset,event_id=signal.event_id,event_time=signal.event_time,
-            signal_price=signal.midpoints[asset],target_ticks=target,entry_limit=entry_limit))
+            signal_price=signal.midpoints[asset],target_ticks=target,entry_limit=entry_limit,holding=false))
     end
     return materialize_plan(agent.id, messages)
 end

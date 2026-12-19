@@ -12,14 +12,15 @@ function check_arbitrageur_numerics()
     asks=ntuple(i->F.ArbitrageurLadder([marks[i]+.01],[10]),2)
     env=F.ArbitrageurExecutionEnvironment(marks,(L,L),1.,1.,20000.,bids,asks,law,(.5,.5),.001)
     q=(20,-19);z=.01;eta=.0001;rows=NamedTuple[]
-    for (label,spec,width) in ((:default,F.ArbitrageurSpec(),1.),(:domain,F.ArbitrageurSpec(),1.5),
+    # Include today's configuration alongside the original fixed comparison grids.
+    for (label,spec,width) in ((:configured,c.arbitrageur,1.),(:default,F.ArbitrageurSpec(),1.),(:domain,F.ArbitrageurSpec(),1.5),
         (:spread,F.ArbitrageurSpec(spread_nodes=33),1.),(:momentum,F.ArbitrageurSpec(momentum_nodes=9),1.),
         (:inventory,F.ArbitrageurSpec(utilization_nodes=33,imbalance_nodes=13),1.),(:actions,F.ArbitrageurSpec(action_nodes=41),1.))
         model=F.ArbitrageurPredictiveModel(ref,estimator,spec,4100.)
         setup=@timed F.arbitrageur_workspace(env,model,spec,q,z,eta;domain_multiplier=width)
         measurement=@timed F.solve_arbitrageur(setup.value,spec);sol=measurement.value
         sol.converged||error("numerical comparison failed to converge")
-        actions=[(alpha=a,outcome=F.arbitrageur_action_distribution(env,q,z,a)) for a in (nothing,range(0.,1.;length=spec.action_nodes)...)]
+        actions=[(alpha=a,outcome=F.arbitrageur_action_distribution(env,q,z,a)) for a in Iterators.flatten(((nothing,),F.arbitrageur_action_alphas(env,q,z,spec)))]
         objective_values=[isnothing(a.outcome) ? -Inf : F.arbitrageur_root_value(sol,q,z,eta,a.outcome.fills) for a in actions]
         k=argmax(objective_values)
         row=(case=label,root=objective_values[k],alpha=isnothing(actions[k].alpha) ? NaN : actions[k].alpha,

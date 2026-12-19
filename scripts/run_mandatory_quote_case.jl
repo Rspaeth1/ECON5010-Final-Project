@@ -11,15 +11,17 @@ const smoke_ticks=length(ARGS)==4 ? parse(Int,ARGS[4]) : length(ARGS)==6 ? parse
 include(joinpath(project_root,"src","main","FinalProject.jl"))
 using .FinalProject
 const F=FinalProject
+include(joinpath(@__DIR__,"..","src","main","dp_nodes.jl"))
 
 function run_comparison_case()
     text=read(config_file,String)
-    if !isnothing(smoke_ticks)
-        settings=TOML.parse(text)
-        settings["run"]["periods"]=smoke_ticks
-        text=sprint(io->TOML.print(io,settings))
+    settings=TOML.parse(text)
+    if haskey(settings,"dp_nodes_file") || !isnothing(smoke_ticks)
+        resolve_dp_nodes!(settings,dirname(config_file))
+        isnothing(smoke_ticks) || (settings["run"]["periods"]=smoke_ticks)
+        text=sprint(io->TOML.print(io,settings;sorted=true))
     end
-    config=load_config(TOML.parse(text))
+    config=load_config(settings)
     config_hash=bytes2hex(sha256(text))
     mkpath(dirname(common_file));mkpath(case_output);mkpath(joinpath(case_output,"data"))
     println("Source=",project_root," cache_version=",F.DEALER_CONTINUATION_VERSION,

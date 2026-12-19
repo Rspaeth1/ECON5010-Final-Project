@@ -110,7 +110,8 @@ function agent_plan(agent::Arbitrageur,context::AgentContext)
     environment=frozen_arbitrageur_environment(context,agent.assets,marks,(limit,limit),reference.hedge_ratio,agent.demand,agent.liquidity_before)
     target_z=state.valid ? state.current_z : z
     actions=NamedTuple[]
-    for alpha in (nothing,range(0.0,1.0;length=agent.spec.action_nodes)...)
+    alphas=arbitrageur_action_alphas(environment,q,target_z,agent.spec;reducing_only)
+    for alpha in Iterators.flatten(((nothing,),alphas))
         outcome=arbitrageur_action_distribution(environment,q,target_z,alpha;reducing_only)
         isnothing(outcome) || push!(actions,merge(outcome,(alpha=alpha,)))
     end

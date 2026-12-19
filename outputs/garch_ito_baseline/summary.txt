@@ -1,6 +1,6 @@
 ECON 5010 market simulation
 
-Julia 1.12.7
+Julia 1.13.5
 Random seed 5010
 The complete experiment configuration is in config.toml.
 Model = project-specific jump-aware GARCH-Ito extension
@@ -23,26 +23,26 @@ Fees use full-precision proportional notional; maker/taker roles are assigned pe
 Full substep CSV export = false
 Full substep trace retained = false
 Display point budget per line = 5000
-Nonzero market events = 1
+Nonzero market events = 5
 Retained nonzero pair events = 0
 
 Implemented participants and fixed planned-message totals
-dealer_1 = Dealer (finite-horizon CARA dynamic programming); messages = 1707
-dealer_2 = Dealer (finite-horizon CARA dynamic programming); messages = 1852
+dealer_1 = Dealer (finite-horizon CARA dynamic programming); messages = 5690
+dealer_2 = Dealer (finite-horizon CARA dynamic programming); messages = 5699
 liquidity_1 = Main.FinalProject.LiquidityTrader; messages = 1441
 liquidity_2 = Main.FinalProject.LiquidityTrader; messages = 1441
-informed = Main.FinalProject.InformedTrader; messages = 3
-arbitrageur = Arbitrageur (KL-adaptive continuing entropic DP); messages = 0
+informed = Main.FinalProject.InformedTrader; messages = 31
+arbitrageur = Arbitrageur (KL-adaptive continuing entropic DP); messages = 4
 Trading-flow root seed = 9426517753294057629
 Trading-flow controlled input = 
 Latency mode = random
 Latency RNG seed = 17240540519076596795
 Random mode redraws a uniform per-asset permutation at the beginning of each public tick; explicit asset overrides remain fixed.
 Actual per-tick ranks are recorded in data/latency_ranks.csv.
-Terminal live orders/requests = 7
+Terminal live orders/requests = 4
 Metrics use indicative closes; executable BBO missingness is exported separately.
-Total fills = 1053
-Venue fees at the last close = 261.82245
+Total fills = 1180
+Venue fees at the last close = 574.44708
 
 The diagnostics compare indicated midpoints/spreads to references; executable comparisons omit missing BBOs.
 Inventory variation and capacity hits can be read alongside these errors.

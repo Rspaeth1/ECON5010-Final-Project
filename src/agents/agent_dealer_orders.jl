@@ -15,8 +15,17 @@ function dealer_queue_ahead(context::AgentContext,asset::Int,side::Int,price::Fl
     return ahead
 end
 
+# Only the scalar probability is reusable. Queue priority, retained quantities and
+# eligibility must still be evaluated against the current book for every decision.
+mutable struct DealerFillCache
+    problem::DealerProblem
+    time::Int
+    values::Dict{Tuple{Int,Float64,Float64,Float64,Int,Int,Float64},Float64}
+end
+DealerFillCache(problem::DealerProblem)=DealerFillCache(problem,-1,Dict{Tuple{Int,Float64,Float64,Float64,Int,Int,Float64},Float64}())
+
 # Estimate a replacement after the same read-only retention calculation used by final reconciliation.
-# A fully covered target needs no new queue entry; its retained orders already passed the criterion.
+# Only eligible quantity at this exact price can cover the candidate without a new queue entry.
 struct DealerQuoteFillEstimate
     probability::Float64
     queue_ahead::Int
@@ -24,12 +33,14 @@ struct DealerQuoteFillEstimate
     covered_by_resting::Bool
 end
 function dealer_quote_fill_estimate(context,problem::DealerProblem,asset::Int,side::Int,target::Int,price::Float64,
-                                    midpoint::Float64,deviation::Float64,retention,own_ids,old_probabilities,posterior_variance::Float64=0.0)
+                                    midpoint::Float64,deviation::Float64,retention,own_ids,old_probabilities,posterior_variance::Float64=0.0;
+                                    fill_cache=nothing)
     if isnothing(context)
-        probability=dealer_cumulative_fill_probability(problem,side,price,midpoint,deviation,0;posterior_variance)
+        probability=dealer_cumulative_fill_probability(problem,side,price,midpoint,deviation,0;posterior_variance,fill_cache)
         return DealerQuoteFillEstimate(probability,0,target,false)
     end
-    orders,quantities=retained_side_orders(context,asset,side,target,price,GTC();retain_order_ids=retention[1])
+    orders,quantities=retained_side_orders(context,asset,side,target,price,GTC();
+                                           retain_order_ids=retention[1],exact_price=true)
     retained=sum(quantities)
     ahead=dealer_queue_ahead(context,asset,side,price;exclude_ids=own_ids)
     minimum_old_probability=1.0
@@ -39,7 +50,7 @@ function dealer_quote_fill_estimate(context,problem::DealerProblem,asset::Int,si
         minimum_old_probability=min(minimum_old_probability,old_probabilities[order.id])
     end
     covered=retained>=target
-    probability=covered ? minimum_old_probability : dealer_cumulative_fill_probability(problem,side,price,midpoint,deviation,ahead;posterior_variance)
+    probability=covered ? minimum_old_probability : dealer_cumulative_fill_probability(problem,side,price,midpoint,deviation,ahead;posterior_variance,fill_cache)
     return DealerQuoteFillEstimate(probability,ahead,max(0,target-retained),covered)
 end
 
@@ -111,7 +122,16 @@ end
 
 # Distance support expands backward by the finite return support. No dense transition matrix is built.
 function dealer_cumulative_fill_probability(problem::DealerProblem,side::Int,price::Float64,midpoint::Float64,
-                                             deviation::Float64,ahead::Int=0;horizon::Int=problem.horizon,posterior_variance::Float64=0.0)
+                                             deviation::Float64,ahead::Int=0;horizon::Int=problem.horizon,posterior_variance::Float64=0.0,
+                                             fill_cache::Union{Nothing,DealerFillCache}=nothing)
+    if !isnothing(fill_cache) && fill_cache.problem===problem
+        # Cache the full posterior integral only. Tick zero can have different
+        # midpoint and deviation at bootstrap and ordinary planning.
+        key=(side,price,midpoint,deviation,ahead,horizon,posterior_variance)
+        return get!(fill_cache.values,key) do
+            dealer_cumulative_fill_probability(problem,side,price,midpoint,deviation,ahead;horizon,posterior_variance)
+        end
+    end
     horizon>=0 || throw(ArgumentError("negative fill horizon"))
     horizon==0 && return 0.0
     price>0 && midpoint>0 || return 0.0
@@ -163,14 +183,15 @@ function dealer_cumulative_fill_probability(problem::DealerProblem,side::Int,pri
 end
 
 # Filter candidate orders at the frozen cutoff, then use the shared target/commitment reconciler.
-function dealer_order_probabilities(context::AgentContext,problem::DealerProblem,asset::Int,deviation::Float64,midpoint::Float64;posterior_variance::Float64=0.0)
+function dealer_order_probabilities(context::AgentContext,problem::DealerProblem,asset::Int,deviation::Float64,midpoint::Float64;
+                                    posterior_variance::Float64=0.0,fill_cache=nothing)
     eligible=Set{Int}()
     low_prices=Set{Tuple{Int,Float64}}()
     diagnostics=NamedTuple[]
     for order in context.own.orders
         order.asset==asset && !isnothing(order.price) || continue
         ahead=dealer_queue_ahead(context,asset,order.side,order.price;order)
-        probability=dealer_cumulative_fill_probability(problem,order.side,order.price,midpoint,deviation,ahead;posterior_variance)
+        probability=dealer_cumulative_fill_probability(problem,order.side,order.price,midpoint,deviation,ahead;posterior_variance,fill_cache)
         allowed=probability>=problem.model.minimum_fill_probability
         allowed ? push!(eligible,order.id) : push!(low_prices,(order.side,order.price))
         push!(diagnostics,(order_id=order.id,side=order.side,price=order.price,queue_ahead=ahead,
@@ -181,7 +202,7 @@ end
 
 # Reconcile compulsory side targets; an unavoidable probability conflict cannot suppress their replacements.
 function dealer_reconcile(context::AgentContext,problem::DealerProblem,asset::Int,bid,ask,deviation::Float64,midpoint::Float64,retention;
-                          threshold_conflicts::Tuple{Bool,Bool}=(false,false),posterior_variance::Float64=0.0)
+                          threshold_conflicts::Tuple{Bool,Bool}=(false,false),posterior_variance::Float64=0.0,fill_cache=nothing)
     !isnothing(bid) && !isnothing(ask) && !dealer_pair_feasible(bid,ask,dealer_spread_fee(problem)) &&
         throw(ArgumentError("dealer desired pair violates the rounded maker-fee spread"))
     eligible,low_prices,diagnostics=retention
@@ -198,7 +219,8 @@ function dealer_reconcile(context::AgentContext,problem::DealerProblem,asset::In
         conflict=threshold_conflicts[order.side>0 ? 1 : 2]
         conflict && order.price==price && order.kind===:limit && push!(keep,order.id)
     end
-    messages=reconcile_sides(context,asset,bid_target,ask_target,bid,ask,GTC();retain_order_ids=keep)
+    messages=reconcile_sides(context,asset,bid_target,ask_target,bid,ask,GTC();
+                             retain_order_ids=keep,exact_price=true)
     removed=Set(message.order_id for message in messages if message isa CancelOrder)
     reductions=Dict(message.order_id=>message.ticks_to_remove for message in messages if message isa ReduceOrder)
     for i in eachindex(diagnostics)
@@ -215,7 +237,7 @@ function dealer_reconcile(context::AgentContext,problem::DealerProblem,asset::In
         if message isa NewOrder
             side=message.order.signed_quantity>0 ? 1 : -1
             ahead=dealer_queue_ahead(context,asset,side,message.order.price;exclude_ids=removed,reductions)
-            probability=dealer_cumulative_fill_probability(problem,side,message.order.price,midpoint,deviation,ahead;posterior_variance)
+            probability=dealer_cumulative_fill_probability(problem,side,message.order.price,midpoint,deviation,ahead;posterior_variance,fill_cache)
             if (side,message.order.price) in low_prices || probability<problem.model.minimum_fill_probability
                 push!(diagnostics,(order_id=0,side=side,price=message.order.price,queue_ahead=ahead,
                     cumulative_fill_probability=probability,reason=:mandatory_threshold_conflict,

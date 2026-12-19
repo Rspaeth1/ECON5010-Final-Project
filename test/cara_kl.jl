@@ -244,7 +244,7 @@ end
         (:actions,F.ArbitrageurSpec(spread_nodes=9,momentum_nodes=3,utilization_nodes=9,imbalance_nodes=5,action_nodes=21,value_tolerance=.002),1.0))
         ws=F.arbitrageur_workspace(env,model,sp,q,z,eta;domain_multiplier=domain);sol=F.solve_arbitrageur(ws,sp)
         @test sol.converged
-        actions=[F.arbitrageur_action_distribution(env,q,z,a) for a in (nothing,range(0.,1.;length=sp.action_nodes)...) ]
+        actions=[F.arbitrageur_action_distribution(env,q,z,a) for a in Iterators.flatten(((nothing,),F.arbitrageur_action_alphas(env,q,z,sp))) ]
         root=maximum(F.arbitrageur_root_value(sol,q,z,eta,a.fills) for a in actions if !isnothing(a))
         push!(sensitivity,(label=label,root=root,states=length(sol.values),iterations=sol.iterations,hits=ws.boundary_hits,residual=sol.residual))
     end

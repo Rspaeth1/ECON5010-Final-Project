@@ -1,6 +1,6 @@
 account,limit,buy_commitment_1,buy_commitment_2,sell_commitment_1,sell_commitment_2
-dealer_1,200.0,10.0,0.0,10.0,0.0
-dealer_2,200.0,0.0,10.0,0.0,9.0
+dealer_1,200.0,20.0,0.0,20.0,0.0
+dealer_2,200.0,0.0,20.0,0.0,20.0
 liquidity_1,unlimited,0.0,0.0,0.0,0.0
 liquidity_2,unlimited,0.0,0.0,0.0,0.0
 informed,200.0,0.0,0.0,0.0,0.0

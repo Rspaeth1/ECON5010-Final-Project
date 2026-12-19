@@ -56,6 +56,7 @@ end
 # Use actual normalized coefficients, including inferred v0, rather than normalizing twice on replay.
 function resolved_settings(config::RunConfig, source::AbstractDict)
     settings = source_settings_copy(source)
+    pop!(settings, "dp_nodes_file", nothing)  # The effective model tables are embedded below.
     map_dgp_fields!(settings; include_missing = true) do table, entry, index, name
         value = entry.scope === :market ? config.fundamentals :
             entry.scope === :factor ? config.fundamentals.factors[index] : config.pairs[index]
@@ -79,6 +80,8 @@ function resolved_settings(config::RunConfig, source::AbstractDict)
     settings["dealer_overrides"]=[Dict("asset"=>asset,"gamma"=>spec.gamma,"sigma"=>spec.sigma,"k"=>spec.k,
         "limit"=>spec.limit,"quote_quantity"=>spec.quote_quantity,"policy"=>string(spec.model.policy),
         "model"=>model_table(spec.model)) for (asset,spec) in enumerate(config.dealers)]
+    settings["flow"]["informed_lookahead"]=config.flow.informed_lookahead
+    settings["flow"]["informed_hold_ticks"]=config.flow.informed_hold_ticks
     settings["flow"]["liquidity_buy_probability"]=config.flow.liquidity_buy_probability
     pop!(settings["flow"],"liquidity_tolerance_mean",nothing)
     settings["flow"]["price_tolerance_rate"]=inv(config.flow.liquidity_tolerance_mean)

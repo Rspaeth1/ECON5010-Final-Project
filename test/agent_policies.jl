@@ -1,3 +1,29 @@
+@testset "Informed holding period defaults, overrides and replay" begin
+    settings = unit_fixture_settings()
+    flow = settings["flow"]
+    delete!(flow, "informed_hold_ticks")
+    for lookahead in (0, 1, 3)
+        flow["informed_lookahead"] = lookahead
+        @test load_config(settings).flow.informed_hold_ticks == lookahead
+    end
+    flow["informed_hold_ticks"] = "lookahead"
+    @test load_config(settings).flow.informed_hold_ticks == 3
+    flow["informed_lookahead"] = 2
+    for (value, expected) in (("lookahead", 2), (0, 0), (5, 5))
+        flow["informed_hold_ticks"] = value
+        config = load_config(settings)
+        @test config.flow.informed_hold_ticks == expected
+        resolved = F.resolved_settings(config, settings)
+        @test resolved["flow"]["informed_hold_ticks"] === expected
+        @test load_config(resolved).flow.informed_hold_ticks == expected
+        @test flow["informed_hold_ticks"] == value
+    end
+    for bad in (-1, true, false, 1.5, "2", "unknown")
+        flow["informed_hold_ticks"] = bad
+        @test_throws ArgumentError load_config(settings)
+    end
+end
+
 @testset "Informed signal uses exact post-event midpoints" begin
     config = dgp_fixture(periods = 2, mutate = settings -> (settings["fundamentals"]["log_growth"] = 0.01))
     event = F.MarketEvent(7, 0.5, 1, 2, 0.02)
@@ -13,7 +39,7 @@
 end
 
 @testset "Informed limits, maker remainders, cached spreads and target-zero liquidation" begin
-    config = dgp_fixture(periods = 2)
+    config = dgp_fixture(periods = 4)
     agent = F.InformedTrader(config)
     market, books = exchange_fixture(; n = 4)
     # Use the baseline account identity with an independent venue fixture.
@@ -50,14 +76,31 @@ end
     @test agent.spread_times == zeros(Int, 4)  # Intra-tick fills/expiry never refresh policy caches.
     empty_signal = F.ShockSignal(2, 0, NaN, 0, ())
     next_context = test_context(market, books, :a; time = 2, information = empty_signal, published = fill(101.0, 4))
-    liquidation = F.agent_plan(agent, next_context)
+    # The default delay holds the filled fifteen units, never the original 200-unit request.
+    for _ in 1:2
+        @test isempty(F.agent_plan(agent, next_context).messages)
+        @test agent.last_diagnostics[1].holding && agent.last_diagnostics[1].target_ticks == 15
+        @test !agent.last_diagnostics[2].holding && agent.last_diagnostics[2].target_ticks == 0
+    end
+    # A new event still takes precedence, even when it reverses the previous target.
+    revised = deepcopy(agent)
+    fresh = F.ShockSignal(2, 12, 3.0, 3, ntuple(_ -> 90.0, 4))
+    reversal = F.agent_plan(revised, test_context(market, books, :a; time = 2, information = fresh))
+    @test any(m -> m isa F.NewOrder && m.asset == 1 && m.order.signed_quantity == -215, reversal.messages)
+    @test revised.jump_tick == 3
+    inactive(t) = test_context(market, books, :a; time = t, information = F.ShockSignal(t, 0, NaN, 0, ()))
+    @test isempty(F.agent_plan(revised, inactive(3)).messages)
+    liquidation = F.agent_plan(agent, inactive(3))
+    @test !agent.last_diagnostics[1].holding
     request = only(filter(message -> message isa F.NewOrder, liquidation.messages))
     @test request.order isa F.MarketOrder && request.order.signed_quantity == -15
     @test request.order.tif isa F.TICK
-    F.execute_message!(market, books[1], :a, 2, 1, 4, request)
+    F.execute_message!(market, books[1], :a, 3, 1, 4, request)
     @test account.inventory[1] == 5 && account.open_asks[1] == 5
-    F.end_latency_step!(market, books[1], 2, 4, 4)
+    F.end_latency_step!(market, books[1], 3, 4, 4)
     @test account.inventory[1] == 5 && account.open_asks[1] == 0
+    retry = only(m for m in F.agent_plan(agent, inactive(4)).messages if m isa F.NewOrder)
+    @test retry.order isa F.MarketOrder && retry.order.signed_quantity == -5
     @test F.informed_entry_price(1.0, 3.0, 1, market.fees, 0.01) === nothing
     @test F.informed_entry_price(100.0, 2.0, -1, F.FeeSchedule(1.0, 1.0), 0.01) === nothing
     check_exchange(market, books)

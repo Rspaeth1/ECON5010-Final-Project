@@ -1,0 +1,13 @@
+\par\noindent\begin{minipage}{\linewidth}
+\refstepcounter{table}\textbf{Table \thetable\quad Entry decisions and execution by pre-trade spread}\par\smallskip
+\scriptsize\setlength{\tabcolsep}{2pt}
+\renewcommand{\arraystretch}{1.1}
+\begin{tabularx}{\linewidth}{@{}Xrrrrrr@{}}\toprule
+\textbf{Absolute deviation} & \textbf{Ticks} & \textbf{Entry (\%)} & \textbf{Target (\%)} & \textbf{Filled (\%)} & \textbf{Avg. spread 1} & \textbf{Avg. spread 2} \\ \midrule
+Below 100 bp, widening & 309 & 0.00 & -- & -- & 2.2521 & 2.2261 \\
+Below 100 bp, closing & 369 & 0.00 & -- & -- & 2.2440 & 2.2304 \\
+At least 100 bp, widening & 117 & 0.85 & 10.36 & 8.80 & 2.1374 & 2.1924 \\
+At least 100 bp, closing & 62 & 0.00 & -- & -- & 2.1587 & 2.2366 \\
+\bottomrule\end{tabularx}\par
+{\footnotesize\textit{Notes.} Active run, seed 5010. Flat positions with consecutive valid observations and a completed decision. Closing includes ties. Entry is the share of nonzero targets (1 of 857). Target and filled average percentages of hedge capacity over attempts, counting one-sided fills as zero. Dashes indicate undefined means. Spreads are mean pre-trade ask minus bid in price units.\par}
+\end{minipage}\par

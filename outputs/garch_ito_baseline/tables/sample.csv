@@ -1,0 +1,2 @@
+seed,seed_count,pair_index,asset_1,asset_2,closes,common_closes,inactive_two_sided,active_two_sided,inactive_valid_1,active_valid_1,inactive_valid_2,active_valid_2,eligible_ticks,entry_attempts,skipped,solves,solver_failures,max_iterations,max_bellman_residual,max_error_bound,max_boundary_overshoot
+5010,1,1,1,2,1441,1432,1433,1434,1434,1435,1436,1436,857,1,10,1431,0,526,0.00022840131160251076,0.00999999362968903,0.011971525276045107

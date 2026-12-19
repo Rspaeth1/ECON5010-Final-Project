@@ -13,9 +13,12 @@
     messages,_=F.dealer_reconcile(context,dealer.problem,1,99.5,100.1,0.0,100.0,retention)
     @test any(m->m isa F.CancelOrder && m.order_id==low,messages)
     @test !any(m->m isa F.NewOrder && m.order.price==200,messages)
+    @test likely in retention[1]
+    @test any(m->m isa F.CancelOrder && m.order_id==likely,messages)
+    @test only(m.order.signed_quantity for m in messages if m isa F.NewOrder && m.order.price==100.1)==-2
     fresh_retention=F.dealer_order_probabilities(context,dealer.problem,1,0.0,100.0)
-    retained,_=F.dealer_reconcile(context,dealer.problem,1,99.5,100.1,0.0,100.0,fresh_retention)
-    @test likely in fresh_retention[1]
+    retained,_=F.dealer_reconcile(context,dealer.problem,1,99.5,100.2,0.0,100.0,fresh_retention)
+    @test only(m.order.signed_quantity for m in retained if m isa F.NewOrder && m.order.price==100.2)==-1
     @test !any(m->m isa F.CancelOrder && m.order_id==likely,retained)
     @test all(row->0<=row.cumulative_fill_probability<=1,retention[3])
     @test F.dealer_queue_ahead(context,1,1,90.0;order=only(o for o in context.own.orders if o.id==bid))==2
@@ -35,6 +38,47 @@
     fixed=F.DealerProblem((field===:moments ? constant : getfield(p,field) for field in fieldnames(F.DealerProblem))...)
     lambda=F.dealer_positive_fill_probability(fixed,1,0.001,0)
     @test F.dealer_cumulative_fill_probability(fixed,1,100exp(-0.001),100.0,0.0)≈1-(1-lambda)^3
+end
+
+@testset "Dynamic specialists screen and post the same quote levels" begin
+    p=F.Dealer(dynamic_fixture(horizon=3),1).problem
+    market,books=exchange_fixture(;n=4,limits=(3.0,200.0,200.0))
+    bid=send!(market,books,:a,F.LimitOrder(2,99.5))
+    ask=send!(market,books,:a,F.LimitOrder(-2,100.5))
+    context=test_context(market,books,:a)
+    retention=F.dealer_order_probabilities(context,p,1,0.0,100.0)
+    @test retention[1]==Set([bid,ask])
+    probabilities=Dict(row.order_id=>row.cumulative_fill_probability for row in retention[3])
+    # The two resting orders are eligible and large enough, but at different prices.
+    for (side,old,desired) in ((1,99.5,99.75),(-1,100.5,100.25))
+        same=F.dealer_quote_fill_estimate(context,p,1,side,2,old,100.0,0.0,retention,(bid,ask),probabilities)
+        changed=F.dealer_quote_fill_estimate(context,p,1,side,2,desired,100.0,0.0,retention,(bid,ask),probabilities)
+        @test same.covered_by_resting && same.replacement_ticks==0
+        @test !changed.covered_by_resting && changed.replacement_ticks==2 && changed.queue_ahead==0
+    end
+    messages,rows=F.dealer_reconcile(context,p,1,99.75,100.25,0.0,100.0,retention)
+    @test length(messages)==4
+    @test Set(m.order_id for m in messages if m isa F.CancelOrder)==Set([bid,ask])
+    @test all(m->m isa F.CancelOrder,messages[1:2])
+    @test all(row->row.action===:cancel,rows)
+    for message in messages
+        F.execute_message!(market,books[1],:a,1,2,4,message)
+    end
+    @test [(o.price,o.quantity) for o in books[1].bids]==[(99.75,2)]
+    @test [(o.price,o.quantity) for o in books[1].asks]==[(100.25,2)]
+    # One unchanged side keeps its ID and priority. Reprice only the other side.
+    old=only(books[1].bids)
+    priority=old.resting_priority
+    context=test_context(market,books,:a;time=2)
+    retention=F.dealer_order_probabilities(context,p,1,0.0,100.0)
+    messages,_=F.dealer_reconcile(context,p,1,99.75,100.5,0.0,100.0,retention)
+    @test length(messages)==2
+    for message in messages
+        F.execute_message!(market,books[1],:a,2,2,4,message)
+    end
+    @test only(books[1].bids).id==old.id && only(books[1].bids).resting_priority==priority
+    @test only(books[1].asks).price==100.5
+    check_exchange(market,books)
 end
 
 @testset "Frozen dynamic information, price concepts and default policy selection" begin
@@ -88,7 +132,10 @@ end
 
 @testset "Controlled signed information events, depth, fees, partial exits and FIFO P&L" begin
     for direction in (-1,1),depth in (1,3),early_competitor in (false,true),fees in (F.FeeSchedule(0,0),F.FeeSchedule())
-        config=dynamic_fixture(horizon=1,mutate=s->(s["flow"]["informed_enabled"]=true))
+        config=dynamic_fixture(horizon=1,mutate=s->begin
+            s["flow"]["informed_enabled"]=true
+            s["flow"]["informed_hold_ticks"]=0  # Preserve the immediate-exit regression.
+        end)
         agent=F.InformedTrader(config);agent.id=:a
         market,books=exchange_fixture(;n=4,fees)
         for level in 0:depth-1
@@ -137,16 +184,17 @@ end
 end
 
 @testset "Actual isolated signed DGP events preserve informed timing under both latency modes" begin
-    for direction in (-1,1),mode in ("fixed","random")
-        config=dgp_fixture(periods=2,mutate=s->begin
+    for direction in (-1,1),mode in ("fixed","random"),(tau,hold) in ((1.5,0),(2.0,1),(1.5,2))
+        config=dgp_fixture(periods=2+hold,mutate=s->begin
             s["flow"]["informed_lookahead"]=2
+            hold==2 || (s["flow"]["informed_hold_ticks"]=hold)
             s["flow"]["liquidity_probability"]=0.0
             s["latency"]["mode"]=mode
         end)
-        event=F.MarketEvent(1,1.5,direction,5,0.05direction)
+        event=F.MarketEvent(1,tau,direction,5,0.05direction)
         path=reference_path(config,zero_brownian!(draw_primitives(Xoshiro(42),config;events=[event])))
         signal=F.informed_jump_signal(path,0,2)
-        @test signal.event_id==1 && signal.event_time==1.5
+        @test signal.event_id==1 && signal.event_time==tau
         @test collect(signal.midpoints)==exp.(path.event_records[1].asset_logs_after)
         runtime=prepare_run(config,path)
         step!(runtime)
@@ -156,6 +204,13 @@ end
         step!(runtime)
         @test all(o->o.owner!==:informed,Iterators.flatten(values(b.active) for b in runtime.books))
         inventory=copy(F.market_account(runtime.market,:informed).inventory)
+        @test config.flow.informed_hold_ticks==hold
+        for _ in 1:hold
+            step!(runtime)
+            @test isempty(only(p for p in runtime.last_plans if p.owner===:informed).messages)
+            @test F.market_account(runtime.market,:informed).inventory==inventory
+        end
+        @test runtime.next_tick==ceil(Int,tau)+hold
         step!(runtime)
         exit=only(p for p in runtime.last_plans if p.owner===:informed)
         @test all(m->!(m isa F.NewOrder) || m.order isa F.MarketOrder && m.order.tif isa F.TICK,exit.messages)
@@ -166,4 +221,25 @@ end
         @test sum(r.net_pnl for r in lots;init=0.0)≈account.cash+sum(account.inventory.*path.reference_prices[:,end]) atol=1e-9
         check_exchange(runtime.market,runtime.books)
     end
+end
+
+@testset "Final jump leaves the held position marked without a synthetic exit" begin
+    config=dgp_fixture(periods=2,mutate=s->begin
+        s["flow"]["informed_lookahead"]=2
+        s["flow"]["liquidity_probability"]=0.0
+    end)
+    event=F.MarketEvent(1,1.5,1,5,0.05)
+    path=reference_path(config,zero_brownian!(draw_primitives(Xoshiro(42),config;events=[event])))
+    runtime=prepare_run(config,path)
+    for _ in 0:config.periods
+        step!(runtime)
+    end
+    account=F.market_account(runtime.market,:informed)
+    @test any(!iszero,account.inventory)
+    @test isempty(only(p for p in runtime.last_plans if p.owner===:informed).messages)
+    lots=F.informed_pnl_decomposition(runtime.market.fills,path.reference_prices)
+    marked=filter(row->!row.realized,lots)
+    @test !isempty(marked)
+    @test all(row->row.exit_fees==0 && row.exit_price==path.reference_prices[row.asset,end],marked)
+    @test sum(row.net_pnl for row in lots) ≈ account.cash+sum(account.inventory.*path.reference_prices[:,end])*account.quantity_tick atol=1e-9
 end

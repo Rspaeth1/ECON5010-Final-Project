@@ -142,6 +142,97 @@ function arbitrageur_risk_reducing(environment::ArbitrageurExecutionEnvironment,
     return reductions || repair
 end
 
+# A target matters only when it changes the request that can reach visible
+# liquidity. Cache each leg's quantity thresholds across inventory rows.
+struct ArbitrageurActionGrid
+    environment::ArbitrageurExecutionEnvironment
+    buys::NTuple{2,Int}
+    sells::NTuple{2,Int}
+    maximum_ticks::NTuple{2,Int}
+    thresholds::NTuple{2,Dict{Int,Float64}}
+end
+function ArbitrageurActionGrid(env::ArbitrageurExecutionEnvironment)
+    return ArbitrageurActionGrid(env,ntuple(i->sum(env.asks[i].depths),2),
+        ntuple(i->sum(env.bids[i].depths),2),abs.(arbitrageur_target(env,1.0,1.0)),
+        (Dict{Int,Float64}(),Dict{Int,Float64}()))
+end
+
+# The venue's tick_count snaps a one-ULP rounding error. Invert the actual
+# target rule so that a borderline quantity does not disappear on either leg.
+function arbitrageur_threshold(grid::ArbitrageurActionGrid,leg::Int,k::Int)
+    return get!(grid.thresholds[leg],k) do
+        # Nonnegative Float64 bit patterns have the same order as their values.
+        lo,hi=reinterpret(UInt64,0.0),reinterpret(UInt64,1.0)
+        while hi-lo>1
+            mid=lo+((hi-lo)>>1)
+            target=arbitrageur_target(grid.environment,1.0,reinterpret(Float64,mid))
+            if abs(target[leg])>=k
+                hi=mid
+            else
+                lo=mid
+            end
+        end
+        reinterpret(Float64,hi)
+    end
+end
+
+# Uniform ranks in reachable quantity changes, including both endpoints.
+# Bound work by the action budget even for large books or fractional lots.
+function arbitrageur_sample_ticks!(alphas,grid,leg,lo,hi,budget)
+    hi<=lo && return
+    n=min(hi-lo,budget)
+    for j in 0:n-1
+        k=lo+1+Int(div(widemul(j,hi-lo-1),max(n-1,1)))
+        push!(alphas,arbitrageur_threshold(grid,leg,k))
+    end
+end
+
+function arbitrageur_action_alphas(grid::ArbitrageurActionGrid,q::NTuple{2,Int},z::Float64,
+                                  spec::ArbitrageurSpec;reducing_only::Bool=false)
+    # Hold is always evaluated separately before flattening (alpha=0).
+    z==0 && return [0.0]
+    env=grid.environment
+    budget=spec.action_nodes
+    alphas=Float64[]
+    for leg in 1:2
+        side=leg==1 ? -Int(sign(z)) : Int(sign(z))
+        along=side>0 ? grid.buys[leg] : grid.sells[leg]
+        opposite=side>0 ? grid.sells[leg] : grid.buys[leg]
+        # In oriented coordinates the leg target increases from 0 to maximum.
+        # Only (current-opposite,current+along] can change the clipped order.
+        current=side*q[leg]
+        limit=grid.maximum_ticks[leg]
+        lo=Int(clamp(widen(current)-opposite,0,limit))
+        hi=Int(clamp(widen(current)+along,0,limit))
+        arbitrageur_sample_ticks!(alphas,grid,leg,lo,hi,budget)
+    end
+    # Admissibility with missing observations also depends on the raw target.
+    # Check the original reduction candidates before collapsing equal fills.
+    reducing_only && append!(alphas,range(0.0,1.0;length=budget))
+    sort!(alphas)
+    function executable(target)
+        ntuple(i->clamp(target[i]-q[i],-grid.sells[i],grid.buys[i]),2)
+    end
+    previous=executable((0,0))
+    result=[0.0]
+    for alpha in alphas
+        target=arbitrageur_target(env,z,alpha)
+        reducing_only && !arbitrageur_risk_reducing(env,q,target) && continue
+        request=executable(target)
+        request==previous && continue
+        previous=request
+        request==(0,0) && continue
+        q==(0,0) && (request[1]==0 || request[2]==0) && continue
+        push!(result,alpha)
+    end
+    length(result)<=budget && return result
+    # Keep flattening and the largest reachable action even at budget two.
+    budget==2 && return [0.0,last(result)]
+    return [0.0;[result[round(Int,i)] for i in range(2,length(result);length=budget-1)]]
+end
+arbitrageur_action_alphas(env::ArbitrageurExecutionEnvironment,q,z,spec;reducing_only=false)=
+    arbitrageur_action_alphas(ArbitrageurActionGrid(env),q,z,spec;reducing_only)
+
 # A no-trade action retains holdings; alpha=0 is a distinct flattening action.
 function arbitrageur_action_distribution(environment::ArbitrageurExecutionEnvironment,q::NTuple{2,Int},z::Float64,
                                           alpha::Union{Nothing,Float64};reducing_only::Bool=false)

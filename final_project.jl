@@ -1,55 +1,65 @@
-# Set up and run the baseline market simulation.
+# Run both markets sequentially with the same exogenous inputs.
 println("Loading simulator and plotting dependencies...")
-flush(stdout)  # Show progress immediately, including when console output is redirected.
-using Random
+flush(stdout)
+using Random, TOML
 import Pkg
 
-project_root = @__DIR__  # Resolve project paths from this file, even in a REPL opened elsewhere.
-
-# Read the simulator from this folder. Reuse it if it is already loaded in the Julia session.
+project_root = @__DIR__
 if !isdefined(@__MODULE__, :FinalProject)
     include(joinpath(project_root, "src", "main", "FinalProject.jl"))
+elseif !isdefined(FinalProject, :resolve_dp_nodes!)
+    # A VS Code session can still have the simulator from before the grid file was introduced.
+    Base.include(FinalProject, joinpath(project_root, "src", "main", "dp_nodes.jl"))
 end
 using .FinalProject
 
-# Activate the project so the output code can find the recorded version of Plots.
-Pkg.activate(project_root; io = devnull)
-include(joinpath(project_root, "scripts", "write_outputs.jl"))
+Pkg.activate(project_root; io=devnull)
+include(joinpath(project_root,"scripts","write_outputs.jl"))
+include(joinpath(project_root,"scripts","paired_run.jl"))
+include(joinpath(project_root,"scripts","paper_metrics.jl"))
+include(joinpath(project_root,"scripts","paper_tables.jl"))
+include(joinpath(project_root,"scripts","comparison_figure.jl"))
 
-# With no arguments, use the baseline settings and save the tables and figures in outputs/garch_ito_baseline.
-config_file = isempty(ARGS) ? joinpath(project_root, "configs", "baseline.toml") : ARGS[1]
-outdir = length(ARGS) < 2 ? joinpath(project_root, "outputs", "garch_ito_baseline") : ARGS[2]
+config_file = isempty(ARGS) ? joinpath(project_root,"configs","baseline.toml") : ARGS[1]
+primary, counterfactual = experiment_settings(read(config_file,String);config_dir=dirname(abspath(config_file)))
+config = primary.config
+paired = !isnothing(counterfactual)
+if paired
+    println("DP grids use ",config.dealers[1].model.quote_nodes," specialist quote nodes and ",
+            config.arbitrageur.spread_nodes," arbitrageur spread nodes.")
+end
+outdir = length(ARGS) < 2 ? joinpath(project_root,"outputs","garch_ito_baseline") : ARGS[2]
 
-config = load_config(config_file)  # Read and check the parameters before drawing anything.
-# Reference data are cached separately from run outputs; fine generation buffers stay inside preparation.
-println("Preparing reference data...")
+println("Preparing reference data and trading inputs...")
 flush(stdout)
-path_seconds = @elapsed reference = prepare_reference_data(config; retain_trace = config.output.write_substep_csv)
+path_seconds = @elapsed reference = prepare_reference_data(config;retain_trace=config.output.write_substep_csv)
 path = reference.dataset.path
-println(reference.reused ? "Reused compatible reference data in " : "Generated reference data in ", round(path_seconds;digits=3), " seconds.")
-println("Preparing trading-flow inputs...")
-flush(stdout)
 flow_seconds = @elapsed flow = draw_trading_inputs(config)
-println("Prepared compact flow inputs in ", round(flow_seconds;digits=3), " seconds.")
-println("Running agents and exchange...")
-flush(stdout)
-initialization_timing = @timed prepare_run(config,path,flow)
-println("Prepared agents and exchange in ",round(initialization_timing.time;digits=3)," seconds. Running public ticks...")
-simulation_timing = @timed simulate(initialization_timing.value;progress=true)
-result = simulation_timing.value
-simulation_seconds = simulation_timing.time
-println("Ran agents and exchange in ", round(simulation_seconds; digits = 3), " seconds.")
+println(reference.reused ? "Reused compatible reference data." : "Generated reference data.")
 
-# Save the original parameter file with the outputs so we can reproduce the run.
+# Each prepare_run creates fresh agents, books, and random streams. Retain the usual
+# result binding for interactive users and keep the original layout for active exports.
+primary_run = run_market_case(config,path,flow,paired ? "1/2 With arbitrageur" : "Without arbitrageur")
+result = primary_run.run
+simulation_seconds = primary_run.simulation.time
+inactive_run = paired ? run_market_case(counterfactual.config,path,flow,"2/2 Without arbitrageur") : nothing
+result_without_arbitrageur = paired ? inactive_run.run : result
+comparison = nothing
+if paired
+    check_matched_runs(result,result_without_arbitrageur)
+    active_metrics = paper_arm(result,path.reference_prices)
+    inactive_metrics = paper_arm(result_without_arbitrageur,path.reference_prices)
+    comparison = paper_comparison(config,path.reference_prices,inactive_metrics,active_metrics,
+                                  FinalProject.arbitrageur_realizations(result))
+end
+
 println("Writing tables and figures...")
 flush(stdout)
-output_seconds = @elapsed write_outputs(outdir, read(config_file, String), config, path, result)
-println("Wrote tables and figures in ", round(output_seconds; digits = 3), " seconds.")
-open(joinpath(outdir,"runtime_metadata.toml"),"w") do io
-    FinalProject.TOML.print(io,Dict("reference_preparation_seconds"=>path_seconds,"flow_preparation_seconds"=>flow_seconds,
-        "initialization_seconds"=>initialization_timing.time,"initialization_allocated_bytes"=>initialization_timing.bytes,
-        "simulation_seconds"=>simulation_seconds,"simulation_allocated_bytes"=>simulation_timing.bytes,
-        "output_seconds"=>output_seconds,"public_steps"=>config.periods+1,
-        "full_simulation_completed"=>result.continuation.next_tick==config.periods+1);sorted=true)
+save_market_case(outdir,primary,path,primary_run,path_seconds,flow_seconds)
+if paired
+    save_market_case(joinpath(outdir,"without_arbitrageur"),counterfactual,path,inactive_run,path_seconds,flow_seconds)
+    write_comparison_figure(joinpath(outdir,"figures"),inactive_metrics.assets,active_metrics.assets)
+    table_dir = write_paper_tables(outdir,comparison)
+    println("Matched ",comparison.sample.common_closes," of ",comparison.sample.closes,
+            " closes. Paper tables in ",abspath(table_dir))
 end
-println("Wrote ", length(result.fills), " fills and the market diagnostics to ", abspath(outdir))

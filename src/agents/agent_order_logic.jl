@@ -42,7 +42,7 @@ end
 
 # Determine which frozen own quantities can remain at a candidate side target, without editing an account.
 function retained_side_orders(context::AgentContext,asset::Int,side::Int,target::Int,price,tif::TimeInForce;
-                              market::Bool=false,retain_order_ids=nothing)
+                              market::Bool=false,retain_order_ids=nothing,exact_price::Bool=false)
     orders=[order for order in context.own.orders if order.asset==asset && order.side==side]
     sort!(orders;by=order->(isnothing(order.price) ? -Inf : side*order.price,
         something(order.resting_priority,(order.time,order.rank,order.sequence))...))
@@ -52,7 +52,9 @@ function retained_side_orders(context::AgentContext,asset::Int,side::Int,target:
         correct_kind=market ? order.kind===:market : order.kind in (:limit,:marketable_limit)
         correct_lifetime=typeof(tif)===typeof(order.tif) && (tif isa GTC ||
             tif isa DATE && order.tif.tick==tif.tick || tif isa TICK && !isnothing(order.expiry) && order.expiry[1]==context.time)
-        price_ok=market || !isnothing(price) && !isnothing(order.price) && (side>0 ? order.price<=price : order.price>=price)
+        # A specialist chooses a quote level. Other policies specify a price bound.
+        price_ok=market || !isnothing(price) && !isnothing(order.price) &&
+            (exact_price ? order.price==price : (side>0 ? order.price<=price : order.price>=price))
         permitted=isnothing(retain_order_ids) || order.id in retain_order_ids
         quantities[i]=correct_kind && correct_lifetime && price_ok && permitted ? min(order.quantity,max(0,target-retained)) : 0
         retained+=quantities[i]
@@ -64,7 +66,8 @@ end
 # Accepted old quantities are retained; newer same-price excess is reduced/canceled before additions.
 function reconcile_sides(context::AgentContext, asset::Int, bid_target::Int, ask_target::Int,
                          bid_price::Union{Nothing,Float64}, ask_price::Union{Nothing,Float64},
-                         tif::TimeInForce; market::Bool = false, retain_order_ids = nothing)
+                         tif::TimeInForce; market::Bool = false, retain_order_ids = nothing,
+                         exact_price::Bool = false)
     own = context.own
     bid_target > 0 && ask_target > 0 && !isnothing(bid_price) && !isnothing(ask_price) && bid_price >= ask_price &&
         throw(ArgumentError("desired side targets would lock or cross the owner's quotes"))
@@ -74,7 +77,7 @@ function reconcile_sides(context::AgentContext, asset::Int, bid_target::Int, ask
     retained = [0, 0]
     for (index, side) in enumerate((1, -1))
         price = side > 0 ? bid_price : ask_price
-        orders,quantities=retained_side_orders(context,asset,side,targets[index],price,tif;market,retain_order_ids)
+        orders,quantities=retained_side_orders(context,asset,side,targets[index],price,tif;market,retain_order_ids,exact_price)
         for (order,desired) in zip(orders,quantities)
             remove = order.quantity - desired
             if remove > 0
